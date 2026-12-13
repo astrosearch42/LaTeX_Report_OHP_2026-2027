@@ -36,9 +36,14 @@
 \usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{makecell}
+\usepackage{multirow}
 \captionsetup[table]{labelfont=bf,labelsep=period}
 \usepackage[round,authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
+
+\author{Maxime Bertrand, Tom Chiesura, Kenda Alomar, Samba Ciss, Adélie Dupuy--Junet, Amélie Rytter, Anton Brodovskyi, Duane Darthenay, Hugo Giret, Jean Lefevre, Mattéo Ceppini, Milo Pageat, Pierre Suaud, Romain Krieger, Titouan Alphonse, Titouan Le-Guillois}
+
+\date{7-12 December 2026}
 
 \begin{document}
 
@@ -179,6 +184,54 @@ Thanks to Christine and the kitchen staff for the good meals. \\
 We thank the Academie Spatiale IDF, Observatoire de Paris, and Observatoire de Strasbourg, and the LUPM for the financial contributions to the eShellIII spectrograph, and the OHP to the refurbishing of the T100, allowing the spectroscopic observations to continue until T152 replacement is available.
 We thank Telecom Physique Strasbourg, the Master of Physics, and PHITEM for supporting this internship.
 
+
+% -------------------------------- Authors Section --------------------------------
+\clearpage
+\section{Authors}
+The report contributions were shared as follows.
+
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{0.32\textwidth}>{\raggedright\arraybackslash}m{0.58\textwidth}}
+\toprule
+\textbf{Author} & \textbf{Main contributions} \\
+\midrule
+
+Maxime Bertrand (IPAG) & \multirow{2}{0.58\textwidth}{T120 MARANA camera description, and NGC~604 analysis.} \\
+Tom Chiesura (IPAG) & \\
+\midrule
+
+Kenda Alomar (IPAG) & \multirow{2}{0.58\textwidth}{General results summary and NGC~40 analysis.} \\
+Mattéo Ceppini (ObAs) & \\
+\midrule
+
+Samba Ciss (IPAG) & \multirow{2}{0.58\textwidth}{Spectroscopic data reduction and M42 analysis.} \\
+Milo Pageat (ObAs) & \\
+\midrule
+
+Adélie Dupuy--Junet (ObAs) & \multirow{2}{0.58\textwidth}{T100 telescope description and NGC~2392 analysis.} \\
+Amélie Rytter (ObAs) & \\
+\midrule
+
+Anton Brodovskyi (ObAs) & \multirow{2}{0.58\textwidth}{eShel~III spectrograph description and IC~443 analysis.} \\
+Hugo Giret (ObAs) & \\
+\midrule
+
+Duane Darthenay (ObAs) & \multirow{2}{0.58\textwidth}{Introduction, conclusion and NGC~4151 analysis.} \\
+Romain Krieger (ObAs) & \\
+\midrule
+
+Jean Lefevre (ObAs) & \multirow{2}{0.58\textwidth}{T120 telescope description and Sh2-125 analysis.} \\
+Titouan Le-Guillois (ObAs) & \\
+\midrule
+
+Pierre Suaud (ObAs) & \multirow{2}{0.58\textwidth}{Imaging data reduction and M82 analysis.} \\
+Titouan Alphonse (ObAs) & \\
+
+\bottomrule
+\end{tabular}
+
+% -------------------------------- Bibliography Section --------------------------------
+\clearpage
 \bibliographystyle{plainnat}
 \bibliography{../LaTeX-CameraT120/references,../LaTeX-NGC604/references,../LaTeX-M42/references,../LaTeX-sh2-125/references,../LaTeX-M82/references,../LaTeX-NGC4151/references,../LaTeX-IC443/references,../LaTeX-NGC40/references}
 
