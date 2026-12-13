@@ -1,0 +1,198 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage[table]{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\graphicspath{
+    {../LaTeX_T120/}
+    {../LaTeX-CameraT120/}
+    {../LaTeX-T100/}
+    {../LaTeX-eShell3/}
+    {../LaTeX-Data_reduction_imaging/}
+    {../LaTeX-DATA_REDUCTION_SPECTRO/}
+    {../LaTeX-NGC604/}
+    {../LaTeX-M42/}
+    {../LaTeX-sh2-125/}
+    {../LaTeX-M82/}
+    {../LaTeX-NGC4151/}
+    {../LaTeX-IC443/}
+    {../LaTeX-NGC2392/}
+    {../LaTeX-Summary/}
+    {../LaTeX-NGC40/}
+}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{makecell}
+\captionsetup[table]{labelfont=bf,labelsep=period}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+% -------------------------------- First Page --------------------------------
+\pagenumbering{Roman}
+\begin{titlepage}
+    \centering
+    \vspace*{0.0cm}
+    \noindent
+    \begin{minipage}[c][2.4cm][c]{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=2.4cm,keepaspectratio]{logo/Logo-OHP2.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c][2.4cm][c]{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=2.4cm,keepaspectratio]{logo/unistra.jpg}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c][2.4cm][c]{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=2.4cm,keepaspectratio]{logo/ipag.png}
+    \end{minipage}
+    \vspace{1.0cm}
+    {\Large\scshape Observatoire de Haute-Provence\par}
+    \vspace{0.8cm}
+    {\color{blue!55!black}\rule{\textwidth}{1.2pt}\par}
+    \vspace{0.8cm}
+    {\Huge\bfseries Observing Campaign Report\par}
+    \vspace{0.3cm}
+    {\LARGE T120 \& T100 Telescope Spectrometry\par}
+    \vspace{0.8cm}
+    {\color{blue!55!black}\rule{\textwidth}{1.2pt}\par}
+    \vfill
+    \includegraphics[width=0.78\textwidth,height=7cm,keepaspectratio]{visual_cp_objects/M1.png}
+    \captionof*{figure}{Messier 1 (Crab Nebula). $\mathrm{H\alpha}$ is shown in red, $\mathrm{[OIII]}$ in green, and $\mathrm{B}$ in blue. Star colors were computed using the RGB images.}
+    \vfill
+    {\Large M2 Astrophysics Grenoble \& Strasbourg\par}
+    \vspace{0.5cm}
+    {\large December 2026\par}
+    \vspace*{1.5cm}
+\end{titlepage}
+
+\pagenumbering{arabic}
+\tableofcontents
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% -------------------------------- Introduction --------------------------------
+\section{Introduction}
+
+Observational astronomy plays an important role in helping us understand the physical processes behind the different objects that make up our Universe. By studying their spectral and structural properties we can learn more about what these objects are. What they are made of, and the processes responsible for their emission.
+
+With this in mind, an observing campaign was organized at the Observatoire de Haute-Provence
+(OHP) as part of the training programme for second-year Master's students in astrophysics from the universities of Strasbourg and Grenoble. The main goal of this campaign was to gain practical experience in astronomical observations and data analysis by studying several objects with emission lines.
+
+The observing programme included a range of different objects such as HII regions, AGNs, stardust or star formation galaxies, planetary nebulae and supernova remnants.
+
+Eight objects were selected for this campaign, covering a wide variety of astrophysical environments: Sh2-125, NGC 604, and M42 are HII regions, M82 is a starburst galaxy, NGC 4151 hosts an active galactic nucleus (AGN), NGC 2392 and NGC 40 are planetary nebulae, and IC 443 is a supernova remnant.
+
+We used the instruments available at the observatory to carry out our observations. Imaging was done with the T120 telescope and spectroscopy was performed using the T100 telescope. Images allowed us to examine the shape, structure and spatial extent of each source, and spectra provided more information about their physical properties through the identification and measurement of emission lines. By analysing these lines we can study the intensity ratios between certain lines and investigate the radial velocities of the objects.
+
+The campaign was scheduled for four nights, and we were fortunate to successfully observe during three consecutive nights. Monday and Tuesday provided the best observing conditions allowing us to carry out our observations successfully, with a seeing of around 1.8-2.0 arcsec Monday and around 2.3-2.5 Tuesday. On Wednesday, clouds considerably limited our observing time and reduced the amount of usable data, accompanied by a degraded seeing reaching up to ~5 arcsec. On Thursday, we did not observe as we had already gathered sufficient observations to conduct our analysis.
+
+We also faced technical issues with the T100 including erratic pointing and tracking, as well as a motor failure on Wednesday night. However, since the T152 is no longer available, we observed with a newly acquired spectrograph mounted on the T100.
+
+This report describes the observations made during our stay, the methods used to process and analyze the data, and the results obtained for each object. Our aim is to better understand the astrophysical properties of these sources and compare our observations with the theoretical knowledge available for each object, as well as with results from previously published studies.
+A montage of images from the campaign is presented in Appendix Figure~\ref{fig:montage-ohp}.
+
+\newcommand{\OHPMASTER}{}
+\newcommand{\OHPfinish}{}
+\newcommand{\OHPobjectsection}[1]{\subsection{#1}}
+\newcommand{\OHPobjectsubsection}[1]{\subsubsection{#1}}
+\newcommand{\OHPobjectsubsubsection}[1]{\paragraph{#1}}
+\newcommand{\OHPobjectsubparagraph}[1]{\subparagraph{#1}}
+\newcommand{\OHPinputwithrefprefix}[2]{%
+    \begingroup
+    \edef\OHPcurrentlabelprefix{#1:}%
+    \let\OHPoriginalref\ref
+    \def\ref##1{\OHPoriginalref{\OHPcurrentlabelprefix##1}}%
+    \input{#2}%
+    \endgroup
+}
+
+
+% --------------------- OHP presentation and reduction Section --------------------------------
+\input{../LaTeX_T120/main}
+\input{../LaTeX-CameraT120/main}
+\input{../LaTeX-T100/main}
+\OHPinputwithrefprefix{eshell3}{../LaTeX-eShell3/main}
+\input{../LaTeX-Data_reduction_imaging/main}
+\input{../LaTeX-DATA_REDUCTION_SPECTRO/main}
+
+
+% -------------------------------- Objects Section --------------------------------
+\clearpage
+\section{Objects}
+\input{../LaTeX-NGC604/main}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{3pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.75}
+\input{../LaTeX-M42/main}
+\input{../LaTeX-sh2-125/main}
+\OHPinputwithrefprefix{m82}{../LaTeX-M82/main}
+\OHPinputwithrefprefix{ngc4151}{../LaTeX-NGC4151/main}
+\OHPinputwithrefprefix{ic443}{../LaTeX-IC443/main}
+\OHPinputwithrefprefix{ngc2392}{../LaTeX-NGC2392/main}
+\OHPinputwithrefprefix{ngc40}{../LaTeX-NGC40/main}
+
+
+% -------------------------------- Conclusion Section --------------------------------
+\section{Conclusion}
+
+Our observing campaign at the Observatoire de Haute-Provence was a great opportunity to put what we had learned during our astrophysics studies into practice and get a first experience of what observational astronomy is really like.
+
+By studying the eight selected objects : Sh2-125, M82, NGC 4151, NGC 2392, NGC 40, NGC 604, M42 and IC 443, we were able to explore a wide range of astrophysical phenomena across very different physical environments and emission mechanisms. Using both imaging and spectroscopy helped us understand how the spatial distribution of the emission is connected to the physical properties of the gas producing it.
+
+Beyond the scientific results themselves this campaign gave us the chance to experience the different stages of observational astronomy. From preparing the observations to processing and analyzing the data, we learned the importance of checking the visibility curves and the correct coordinates of an object on SIMBAD and in the telescope pointing coordinates.
+We also became more aware of the uncertainties and instrumental limitations that can affect our measurements. Working together and making sure that tasks were properly shared within the group were also parts of the experience.
+
+Overall, we were able to study several different types of astrophysical objects and get a better understanding of how imaging and spectroscopy are complementary. This campaign was a good experience and gave us a first view of what working in astronomical research actually is.
+
+\input{../LaTeX-Summary/main}
+
+
+% -------------------------------- Acknowledgements Section --------------------------------
+\section{Acknowledgements}
+
+Thanks to the OHP for welcoming us and providing access to telescopes. \\
+Thanks to our teachers Estelle Moraux, Sylvie Cabrie, Ada Nebot and Pierre Maggi for the support and guidance during the analysing part.\\
+Thanks to Damien Laurent and Jean Balcan the operators for the help during the observations.
+Thanks to Christine and the kitchen staff for the good meals. \\
+We thank the Academie Spatiale IDF, Observatoire de Paris, and Observatoire de Strasbourg, and the LUPM for the financial contributions to the eShellIII spectrograph, and the OHP to the refurbishing of the T100, allowing the spectroscopic observations to continue until T152 replacement is available.
+We thank Telecom Physique Strasbourg, the Master of Physics, and PHITEM for supporting this internship.
+
+\bibliographystyle{plainnat}
+\bibliography{../LaTeX-CameraT120/references,../LaTeX-NGC604/references,../LaTeX-M42/references,../LaTeX-sh2-125/references,../LaTeX-M82/references,../LaTeX-NGC4151/references,../LaTeX-IC443/references,../LaTeX-NGC40/references}
+
+
+% -------------------------------- Appendices Section --------------------------------
+\clearpage
+\appendix
+\section{Observing campaign image montage}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{visual_cp_objects/Montage_OHP.jpg}
+    \caption{Montage of astronomical images from the observing campaign.}
+    \label{fig:montage-ohp}
+\end{figure}
+
+\end{document}
