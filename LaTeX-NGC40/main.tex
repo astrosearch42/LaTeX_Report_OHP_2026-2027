@@ -1,0 +1,436 @@
+\ifdefined\OHPMASTER
+\else
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage[round,authoryear]
+{natbib}
+
+\author{TBD}
+\date{7-12 December 2026}
+
+\newcommand{\OHPobjectsection}[1]{\section{#1}}
+\newcommand{\OHPobjectsubsection}[1]{\subsection{#1}}
+\newcommand{\OHPobjectsubsubsection}[1]{\subsubsection{#1}}
+\newcommand{\OHPfinish}{\end{document}}
+
+\begin{document}
+\fi
+
+\ifdefined\OHPMASTER
+\else
+\let\OHPstandaloneref\ref
+\renewcommand{\ref}[1]{\OHPstandaloneref{ngc40:#1}}
+\fi
+
+\definecolor{primary}{HTML}{1B365D}
+\definecolor{accent}{HTML}{2B6CB0}
+\definecolor{alertrow}{HTML}{FADBD8}
+
+\OHPobjectsection{NGC 40}
+\OHPobjectsubsection{Introduction}
+
+\hspace{0.5cm} NGC 40 is a planetary nebula situated in the constellation Cepheus (Fig. \ref{fig:NGC40fullimage}). Discovered in 1788, it is also known as the Bow-Tie Nebula. Planetary nebulae are the result of a Sun-like star ejecting its outer layers into space during its evolutionary transition from a red giant to a white dwarf. The central star of NGC 40 is a recently formed proto-white dwarf with a surface temperature of about $50{,}000\text{ K}$. The nebula lies at a distance of roughly $1781\text{ pc}$ and, based on its angular extent of approximately $38 \times 35\text{ arcseconds}$, spans about $0.3\text{pc}$ in diameter. 
+
+The main observational parameters from SIMBAD of NGC 40 are summarized below:
+\begin{itemize}
+    \item \textbf{Right Ascension (J2000):} $00^{\text{h}}\,13^{\text{m}}\,01^{\text{s}}$
+    \item \textbf{Declination (J2000):} $+72^\circ\,31'\,20''$
+    \item \textbf{Distance:} $1781\text{ pc}$ \citep{bailerjones2021}
+    \item \textbf{Systemic Radial Velocity ($V_{\text{rad}}$):} $-20.4 \pm 0.9\text{ km/s}$ \citep{durand1998}
+    \item \textbf{Apparent Magnitude:} $11.63$ \citep{acker1992}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/NGC40_RGB.png}
+    \caption{Image of NGC40 taken on December 7th at OHP with T120. he red regions correspond to $\text{H}\alpha$ emission, the green regions correspond to the V filter, and the blue regions correspond to the B filter. North at the bottom and East at the right. The image is the full field of view.}
+    \label{ngc40:fig:NGC40fullimage}
+\end{figure}
+
+\OHPobjectsubsection{Imaging}
+
+\OHPobjectsubsubsection{Observation setup}
+
+\hspace{0.5cm} We conducted our imaging observations on December 7, 2026, starting at 20:00 LT, using the T120 telescope. The air mass was 1.15. After pointing at NGC 40, we acquired 5 exposures per filter across 6 broadband and narrowband filters: B, V, R, I, $\text{H}\alpha$, and $[\text{O\,\textsc{iii}}]$. Table~\ref{tab:imaging_obs} details the exposure time, number of frames, and total integration time for each filter.
+
+\begin{table}[h!]
+    \centering
+    \caption{Summary of T120 imaging observations for NGC 40.}
+    \label{ngc40:tab:imaging_obs}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Filter} & \textbf{Exposure Time (s)} & \textbf{Number of Exposures} & \textbf{Total Time (s)} \\
+        \midrule
+        $\text{H}\alpha$ & 30 & 5 & 150 \\
+        V & 10 & 5 & 50 \\
+        B & 10 & 5 & 50 \\
+        R & 10 & 5 & 50 \\
+        $[\text{O\,\textsc{iii}}]$ & 10 & 5 & 50 \\
+        I & 10 & 5 & 50 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\OHPobjectsubsubsection{Regions of the Planetary Nebula}
+
+\hspace{0.5cm} Narrowband and broadband imaging highlights the ionization stratification characteristic of planetary nebulae (Fig. \ref{fig:NGC40crop}):
+\begin{itemize}
+    \item \textbf{Central star:} Visible at the geometric center of the nebula, particularly prominent in the broadband filters (B, V, R, I), acting as the ultraviolet ionizing source of the surrounding gas.
+    \item \textbf{Inner high-ionization Shell ($[\text{O\,\textsc{III}}]$):} Closer to the hot central star, high-energy UV photons doubly ionize oxygen, tracing the inner, higher-ionization cavity.
+    \item \textbf{Main ionized shell and outer rim ($\text{H}\alpha$ and $[\text{N\,\textsc{II}}]$):} Further outward, lower-energy photons dominate, producing bright recombination emission in $\text{H}\alpha$ ($6563\text{ \AA}$) alongside low-ionization lines.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/NGC40_Halpha.png}
+    \caption{This is a composite image of NGC 40. The red regions correspond to $\text{H}\alpha$ emission, the green regions correspond to $[\text{O\,\textsc{iii}}]$, and the blue regions correspond to the blue filter. North at the bottom and East at the right. The field of view is zoomed from the initial image : 1.66' x 2.59'}
+    \label{ngc40:fig:NGC40crop}
+\end{figure}
+\OHPobjectsubsubsection{Size estimation of NGC 40}
+
+\hspace{0.5cm} Using \textit{SAOImage DS9}, we measured the angular diameter of the main nebular shell to be $57\text{ pixels}$ in the axe mineur. Given the camera pixel scale of $0.63\text{ arcsec/pixel}$, the angular diameter $\theta$ is:
+\[
+\theta = 57 \times 0.63'' \approx 36''
+\]
+\hspace{0.5cm} Converting this angular size into a physical linear diameter $D$ at the nebula's distance
+$d = 1781\text{ pc}$:
+\[
+D = d \times \theta_{\text{rad}} = 1781\text{ pc} \times 36 \approx 0.31 \text{ pc}
+\]
+
+The different shell diameter of the planetary nebula are in the folowing Tab\ref{tab:radius}.
+
+\begin{table}[h!]
+    \centering
+    \caption{Summary of T120 imaging observations for NGC 40.}
+    \label{ngc40:tab:radius}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Part} & \textbf{Angular diameter ('')} & \textbf{Diameter (pc)} \\
+        \midrule
+        Inner shell & 48 & 0.41 \\
+        Outer shell & 36 & 0.31 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\OHPobjectsubsection{Spectroscopy}
+
+\hspace{0.5cm} To probe both the kinematics and physical conditions of NGC 40, we acquired three spectra on the edge (rim) of the inner shell as seen in [\text{O\,\textsc{iii}}] and three spectra centered on the central star using $1 \times 1$ binning converted in $2 \times 2$ binning for the reduction (Fig. \ref{fig:spectre_edge_red}, Fig.\ref{fig:spectre_edge_blue} and Fig. \ref{fig:spectre_star_red}, Fig. \ref{fig:spectre_star_blue}) with an airmass of 1.15 and an exposure time of $3 \times 600s$ for both spectra. For reduction, we recorded dark frames with an exposure time of $600\text{ s}$, flat-field frames with an exposure time of $10\text{ s}$ and for wavelength calibration Thorium-Argon lamp frames with exposure times of $5\text{ s}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/NGC40_edge_spectra_log_scaled.png}
+    \caption{Spectroscopy of the edge of NGC 40 log scaled in the red part}
+    \label{ngc40:fig:spectre_edge_red}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/NGC40_spectra_edge_log_scaled_H_beta.png}
+    \caption{Spectroscopy of the edge of NGC 40 log scaled in the blue part}
+    \label{ngc40:fig:spectre_edge_blue}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/NGC40_spectra_star_log_scaled_H_alpha.png}
+    \caption{Spectroscopy of the nebula by aiming on the central star of NGC 40 log scaled in the red part}
+    \label{ngc40:fig:spectre_star_red}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/NGC40_spectra_star_log_scaled_H_beta.png}
+    \caption{Spectroscopy of the nebula by aiming on the central star of NGC 40 log scaled in the blue part}
+    \label{ngc40:fig:spectre_star_blue}
+\end{figure}
+
+
+\OHPobjectsubsubsection{Spectroscopy of the nebular edge}
+
+\hspace{0.5cm} For the nebular edge, we recorded three $600\text{ s}$ exposures at 23:25 LT at coordinates $\text{RA} = 00^{\text{h}}\,13^{\text{m}}\,01.02^{\text{s}}$, $\text{Dec} = +72^\circ\,31'\,19''$. After reducing the raw spectra with \textit{Demetra}, we extracted spectra orders 30 through 48, covering the optical wavelength range from approximately $4660\text{ \AA}$ to $7600\text{ \AA}$.
+
+We fitted gaussian profiles to each detected emission line to determine the observed centroid wavelength $\lambda_{\text{obs}}$, full width at half maximum $\text{FWHM}_{\text{obs}}$, peak amplitude, and integrated line flux (Table~\ref{tab:edge_spec}). For each line with rest wavelength $\lambda_0$, the observed radial velocity $V_{\text{obs}}$ (Doppler shift) and observed velocity dispersion $\Delta V_{\text{obs}}$ were calculated via:
+\begin{equation}
+V_{\text{obs}} = c \times \frac{\lambda_{\text{obs}} - \lambda_0}{\lambda_0}
+\end{equation}
+\begin{equation}
+\Delta V_{\text{obs}} = c \times \frac{\text{FWHM}_{\text{obs}}}{\lambda_0}
+\end{equation}
+
+Averaging across the selected nebular lines yields a mean observed radial velocity of $\langle V_{\text{obs}} \rangle = -27.5\ \text{km/s}$. Applying the heliocentric correction for Earth's orbital motion ($V_{\text{earth}}$):
+\begin{equation}
+\langle V_{\text{helio}} \rangle = \langle V_{\text{obs}} \rangle - V_{\text{earth}}
+\end{equation}
+we obtain a heliocentric radial velocity of $\langle V_{\text{helio}} \rangle = -33.5 \pm 9.3\ \text{km/s}$ (where the uncertainty combines in quadrature the line-to-line root-mean-square dispersion of $\text{RMS} \approx 6.6\ \text{km/s}$ and the wavelength calibration velocity uncertainty $\sigma_{v,\text{cal}} = c \times \sigma_{\text{cal}} / \lambda_0 \approx 6.53\ \text{km/s}$ for $\sigma_{\text{cal}} = 0.143\ \text{\AA}$ at $\lambda_0 = 6562.79\ \text{\AA}$). This value is slightly more blueshifted than the literature systemic radial velocity of $V_{\text{rad}} = -20.4 \pm 0.9\ \text{km/s}$, which can be attributed to residual wavelength calibration uncertainties, line-to-line scatter across different ionization zones, and local kinematics along the observed nebular line of sight.
+
+To isolate the intrinsic velocity dispersion $\Delta V_{\text{corr}}$ of the emitting gas from the instrumental broadening $\Delta V_{\text{spectro}} = \langle c / R \rangle$ (measured from high signal-to-noise Thorium-Argon calibration lamp lines, where $R = \lambda_0 / \text{FWHM}_{\text{spec}}$), we deconvolved the Gaussian widths:
+\begin{equation}
+\Delta V_{\text{corr}} = \sqrt{\langle \Delta V_{\text{obs}} \rangle^2 - \Delta V_{\text{spectro}}^2}
+\end{equation}
+\hspace{0.5cm} We obtained a mean corrected velocity width of $\langle \Delta V_{\text{corr}} \rangle = 23.63 \pm 5.1\text{ km/s}$. The physical interpretation of $\Delta V_{\text{corr}}$ is in \ref{explanation-vel-disp}. All nebular lines were spectrally resolved ($\Delta V_{\text{corr}} > 0$) except for the $[\text{O\,\textsc{i}}]\,\lambda 5577$ line (highlighted in red in Table~\ref{tab:edge_spec}), which has a positive Doppler shift ($+13.62\text{ km/s}$) and an unresolved width ($\Delta V_{\text{corr}} = 0$), confirming its origin from Earth atmosphere line.
+
+Furthermore, we verified the quality of our flux calibration and line measurements using line doublets originating from the same upper energy level, whose flux ratios are fixed by their Einstein spontaneous emission coefficients $A_{ul}$:
+\[
+\frac{F([\text{O\,\textsc{iii}}]\,\lambda 5007)}{F([\text{O\,\textsc{iii}}]\,\lambda 4959)} = 3.1 \approx 3, \qquad \frac{F([\text{N\,\textsc{ii}}]\,\lambda 6583)}{F([\text{N\,\textsc{ii}}]\,\lambda 6549)} = 3.2 \approx 3
+\]
+\hspace{0.5cm} Both ratios closely match the theoretical value of $\sim 3$, validating our spectroscopic reduction.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/NGC40-edge_ordre34.png}
+    \caption{Spectroscopy of edge (order 34 $\text{H}\alpha$).}
+    \label{ngc40:fig:spec-edge}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/NGC40_edge_fit_ordre_34.png}
+    \caption{Gaussian fit for single emission line (order 34 centered on $\text{H}\alpha$).}
+    \label{ngc40:fig:spec-edge-fit}
+\end{figure}
+
+\begin{table}[h!]
+    \centering
+    \scriptsize
+    \caption{Gaussian fit measurements and kinematic parameters for the nebular edge spectrum (note: $[\text{O\,\textsc{i}}]\,\lambda 5577$ is a line from Earth atmosphere).}
+    \label{ngc40:tab:edge_spec}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{clccccccccc}
+        \toprule
+        \textbf{Order} & \textbf{Line} & $\boldsymbol{\lambda_0}$ & $\boldsymbol{\lambda_{\text{obs}}}$ & \textbf{Doppler Shift} & \textbf{FWHM} & $\boldsymbol{\Delta V_{\text{obs}}}$ & \textbf{Amplitude} & \textbf{Flux} & \textbf{Rel. Flux} & $\boldsymbol{\Delta V_{\text{corr}}}$ \\
+         & \textbf{Name} & \textbf{(\AA)} & \textbf{(\AA)} & \textbf{(km/s)} & \textbf{(\AA)} & \textbf{(km/s)} & \textbf{(ADU)} & \textbf{(ADU$\cdot$\AA)} & \textbf{($\text{H}\alpha=100$)} & \textbf{(km/s)} \\
+        \midrule
+        31 & $[\text{Ar\,\textsc{iii}}]$ & 7135.80 & 7135.1364 & $-27.88$ & 0.7279 & 30.58 & 21.57 & 16.72 & 2.88 & 15.53 \\
+        33 & $[\text{S\,\textsc{ii}}]\,6731$ & 6730.85 & 6730.2555 & $-26.48$ & 0.7589 & 33.80 & 44.68 & 36.09 & 6.22 & 22.09 \\
+        33 & $[\text{S\,\textsc{ii}}]\,6717$ & 6716.47 & 6715.8684 & $-26.85$ & 0.7162 & 31.97 & 27.99 & 21.34 & 3.67 & 19.16 \\
+        34 & $\text{H}\alpha$ & 6562.79 & 6562.2502 & $-24.66$ & 0.8752 & 39.98 & 623.34 & 580.74 & 100.00 & 29.44 \\
+        34 & $[\text{N\,\textsc{ii}}]\,6549$ & 6548.03 & 6547.5051 & $-24.03$ & 0.7389 & 33.83 & 215.09 & 169.17 & 29.13 & 20.32 \\
+        34 & $[\text{N\,\textsc{ii}}]\,6583$ & 6583.41 & 6582.8899 & $-23.68$ & 0.7667 & 34.91 & 670.43 & 547.17 & 94.22 & 22.08 \\
+        34 & $\text{He\,\textsc{i}}$ & 6678.15 & 6677.6308 & $-23.40$ & 0.7715 & 34.63 & 4.74 & 3.90 & 0.67 & 21.63 \\
+        36 & $[\text{O\,\textsc{i}}]\,6300$ & 6300.30 & 6299.3986 & $-42.89$ & 0.6613 & 31.47 & 6.53 & 4.60 & 0.79 & 18.11 \\
+        38 & $\text{He\,\textsc{i}}$ & 5875.67 & 5874.8659 & $-41.03$ & 0.7085 & 36.15 & 17.21 & 12.98 & 2.23 & 25.86 \\
+        39 & $[\text{N\,\textsc{ii}}]\,5755$ & 5754.64 & 5754.1170 & $-27.25$ & 0.6698 & 34.89 & 4.28 & 3.05 & 0.53 & 22.85 \\
+        \rowcolor{alertrow}
+        40 & $[\text{O\,\textsc{i}}]\,5577$ & 5577.34 & 5577.5921 & $+13.62$ & 0.4717 & 25.35 & 2.65 & 1.33 & 0.23 & 0.00 \\
+        45 & $[\text{O\,\textsc{iii}}]\,5007$ & 5006.84 & 5006.4560 & $-22.99$ & 0.6852 & 41.03 & 37.40 & 27.28 & 4.70 & 33.85 \\
+        45 & $[\text{O\,\textsc{iii}}]\,4959$ & 4958.92 & 4958.5526 & $-22.21$ & 0.5993 & 36.23 & 13.44 & 8.58 & 1.48 & 27.84 \\
+        46 & $\text{H}\beta$ & 4861.33 & 4860.9187 & $-25.36$ & 0.6137 & 37.84 & 106.75 & 69.73 & 12.01 & 28.43 \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+\OHPobjectsubsubsection{Spectroscopy of the nebula by aiming on the central star}
+
+\hspace{0.5cm} At 22:45 LT, we observed the central star at coordinates $\text{RA} = 00^{\text{h}}\,13^{\text{m}}\,00^{\text{s}}$, $\text{Dec} = +72^\circ\,31'\,39''$ with three $600\text{ s}$ exposures. Following the same reduction procedure in Demetra, we identified two distinct sets of spectral features:
+\begin{enumerate}
+    \item \textbf{Broad stellar wind emission lines:} Broad lines absent from the nebular edge spectrum, originating from the fast stellar wind of the hot proto-white dwarf central star (Fig. \ref{fig:spec_star_34}). This broad lines shows the spectral type of this star which is a WC8 Wolf-Rayet star, rich in carbon, as we can see in the litterature \citep{toala2019}.
+    \item \textbf{Double-peaked nebular emission lines:} Lines in common with the edge spectrum that appear split into two velocity components—one blueshifted (approaching shell hemisphere) and one redshifted (receding shell hemisphere)—directly tracing the radial expansion of NGC 40 along the line of sight (Fig. \ref{fig:double-gaussian}).
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/NGC40_star_ordre_34.png}
+    \caption{Spectroscopy of central star $\text{H}\alpha$ region with the green arrow showing a broad stellar wind emission line.}
+    \label{ngc40:fig:spec_star_34}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/NGC40_star_fit_Gaussian.png}
+    \caption{Gaussian fit for double emission line (order 34 $\text{H}\alpha$).}
+    \label{ngc40:fig:double-gaussian}
+\end{figure}
+
+\hspace{0.5cm} We fitted a two-gaussian profile to each split nebular line and organized the measurements into two tables corresponding to the blueshifted first component (Table~\ref{tab:star_comp1}) and the redshifted second component (Table~\ref{tab:star_comp2}).
+
+\begin{table}[h!]
+    \centering
+    \scriptsize
+    \caption{Gaussian fit parameters for the blueshifted (approaching) nebular component along the central star line of sight.}
+    \label{ngc40:tab:star_comp1}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{clcccccccccc}
+        \toprule
+        \textbf{Order} & \textbf{Line} & $\boldsymbol{\lambda_0}$ & $\boldsymbol{\lambda_{\text{obs}}}$ & \textbf{Doppler Shift} & \textbf{FWHM} & $\boldsymbol{\Delta V_{\text{obs}}}$ & \textbf{Amplitude} & \textbf{Flux} & \textbf{Rel. Flux} & $\boldsymbol{\Delta V_{\text{corr}}}$ & $\boldsymbol{\Delta V_{\text{spectro}}}$ \\
+         & \textbf{Name} & \textbf{(\AA)} & \textbf{(\AA)} & \textbf{(km/s)} & \textbf{(\AA)} & \textbf{(km/s)} & \textbf{(ADU)} & \textbf{(ADU$\cdot$\AA)} & \textbf{($\text{H}\alpha=100$)} & \textbf{(km/s)} & \textbf{(km/s)} \\
+        \midrule
+        31 & $[\text{Ar\,\textsc{iii}}]$ & 7135.80 & 7134.58 & $-51.26$ & 0.47 & 19.75 & 1.28 & 0.64 & 3.14 & 0.00 & 26.35 \\
+        33 & $[\text{S\,\textsc{ii}}]\,6731$ & 6730.85 & 6729.60 & $-55.68$ & 0.59 & 26.28 & 2.32 & 1.46 & 7.14 & 5.99 & 25.59 \\
+        33 & $[\text{S\,\textsc{ii}}]\,6717$ & 6716.47 & 6715.28 & $-53.12$ & 0.53 & 23.66 & 1.33 & 0.75 & 3.67 & 0.00 & 25.59 \\
+        34 & $\text{H}\alpha$ & 6562.79 & 6561.68 & $-50.71$ & 0.69 & 31.52 & 27.80 & 20.42 & 100.00 & 16.18 & 27.05 \\
+        34 & $[\text{N\,\textsc{ii}}]\,6549$ & 6548.03 & 6546.95 & $-49.45$ & 0.62 & 28.39 & 10.14 & 6.69 & 32.77 & 8.61 & 27.05 \\
+        34 & $[\text{N\,\textsc{ii}}]\,6583$ & 6583.41 & 6582.33 & $-49.18$ & 0.60 & 27.32 & 31.63 & 20.20 & 98.94 & 3.87 & 27.05 \\
+        38 & $\text{He\,\textsc{i}}$ & 5875.67 & 5874.31 & $-69.39$ & 0.53 & 27.04 & 1.07 & 0.60 & 2.96 & 9.67 & 25.26 \\
+        45 & $[\text{O\,\textsc{iii}}]\,5007$ & 5006.84 & 5005.96 & $-52.69$ & 0.50 & 29.94 & 6.75 & 3.59 & 17.59 & 18.95 & 23.18 \\
+        45 & $[\text{O\,\textsc{iii}}]\,4959$ & 4958.92 & 4958.03 & $-53.81$ & 0.51 & 30.83 & 1.63 & 0.88 & 4.33 & 20.33 & 23.18 \\
+        46 & $\text{H}\beta$ & 4861.33 & 4860.51 & $-50.57$ & 0.53 & 32.68 & 5.09 & 2.87 & 14.06 & 21.08 & 24.98 \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+\begin{table}[h!]
+    \centering
+    \scriptsize
+    \caption{Gaussian fit parameters for the redshifted (receding) nebular component along the central star line of sight.}
+    \label{ngc40:tab:star_comp2}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{clcccccccccc}
+        \toprule
+        \textbf{Order} & \textbf{Line} & $\boldsymbol{\lambda_0}$ & $\boldsymbol{\lambda_{\text{obs}}}$ & \textbf{Doppler Shift} & \textbf{FWHM} & $\boldsymbol{\Delta V_{\text{obs}}}$ & \textbf{Amplitude} & \textbf{Flux} & \textbf{Rel. Flux} & $\boldsymbol{\Delta V_{\text{corr}}}$ & $\boldsymbol{\Delta V_{\text{spectro}}}$ \\
+         & \textbf{Name} & \textbf{(\AA)} & \textbf{(\AA)} & \textbf{(km/s)} & \textbf{(\AA)} & \textbf{(km/s)} & \textbf{(ADU)} & \textbf{(ADU$\cdot$\AA)} & \textbf{($\text{H}\alpha=100$)} & \textbf{(km/s)} & \textbf{(km/s)} \\
+        \midrule
+        31 & $[\text{Ar\,\textsc{iii}}]$ & 7135.80 & 7135.86 & $+2.52$ & 0.67 & 28.15 & 1.66 & 1.18 & 9.51 & 9.91 & 26.35 \\
+        33 & $[\text{S\,\textsc{ii}}]\,6731$ & 6730.85 & 6730.89 & $+1.78$ & 0.67 & 29.84 & 2.17 & 1.55 & 12.43 & 15.35 & 25.59 \\
+        33 & $[\text{S\,\textsc{ii}}]\,6717$ & 6716.47 & 6716.46 & $-0.45$ & 0.74 & 33.03 & 0.77 & 0.61 & 4.87 & 20.88 & 25.59 \\
+        34 & $\text{H}\alpha$ & 6562.79 & 6562.84 & $+2.28$ & 0.75 & 34.26 & 15.60 & 12.45 & 100.00 & 21.02 & 27.05 \\
+        34 & $[\text{N\,\textsc{ii}}]\,6549$ & 6548.03 & 6548.11 & $+3.66$ & 0.69 & 31.59 & 9.51 & 6.98 & 56.08 & 16.32 & 27.05 \\
+        34 & $[\text{N\,\textsc{ii}}]\,6583$ & 6583.41 & 6583.49 & $+3.64$ & 0.66 & 30.05 & 29.96 & 21.05 & 169.01 & 13.10 & 27.05 \\
+        38 & $\text{He\,\textsc{i}}$ & 5875.67 & 5875.39 & $-14.29$ & 0.65 & 33.16 & 0.91 & 0.63 & 5.06 & 21.49 & 25.26 \\
+        45 & $[\text{O\,\textsc{iii}}]\,5007$ & 5006.84 & 5006.97 & $+7.78$ & 0.50 & 29.94 & 7.78 & 4.14 & 33.25 & 18.94 & 23.18 \\
+        45 & $[\text{O\,\textsc{iii}}]\,4959$ & 4958.92 & 4959.01 & $+5.44$ & 0.47 & 28.41 & 2.15 & 1.08 & 8.64 & 16.43 & 23.18 \\
+        46 & $\text{H}\beta$ & 4861.33 & 4861.35 & $+1.23$ & 0.54 & 33.30 & 5.08 & 2.92 & 23.45 & 22.02 & 24.98 \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+\hspace{0.5cm} Moreover, for the broad emission lines, a lot of them are present giving the opportunity to find the velocity dispersion of these lines as we can see on the $\text{H}\alpha$ region (Fig. \ref{fig:spectre_star_red}) giving the following table (Tab. \ref{tab:star_wind}) \citep{crowther1998}.
+
+\begin{table}[h!]
+    \centering
+    \scriptsize
+    \caption{Gaussian fit measurements for the broad stellar wind emission lines of the central star (WC8).}
+    \label{ngc40:tab:star_wind}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{clcccccc}
+        \toprule
+        \textbf{Order} & \textbf{Line} & $\boldsymbol{\lambda_0}$ & \textbf{FWHM} & $\boldsymbol{\Delta V_{\text{obs}}}$ & \textbf{Amplitude} & \textbf{Flux} & $\boldsymbol{\Delta V_{\text{corr}}}$ \\
+         & \textbf{Name} & \textbf{(\AA)} & \textbf{(\AA)} & \textbf{(km/s)} & \textbf{(ADU)} & \textbf{(ADU$\cdot$\AA)} & \textbf{(km/s)} \\
+        \midrule
+        38 & $\text{He\,\textsc{i}}\,5876$ & 5876 & 23.11 & 1179.07 & 1.01 & 24.85 & 1178.77 \\
+        38 & $\text{C\,\textsc{iv}}\,5808$ & 5808 & 20.30 & 1047.83 & 6.57 & 141.97 & 1047.52 \\
+        39 & $\text{C\,\textsc{iii}}\,5696$ & 5696 & 20.00 & 1052.64 & 5.50 & 117.09 & 1052.29 \\
+        48 & $\text{He\,\textsc{ii}}\,4686$ & 4686 & 26.00 & 1663.38 & 1.30 & 35.98 & 1663.16 \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+During the spectral analysis, we identified broadened emission lines matching features reported in the literature and exhibiting higher amplitudes than the surrounding lines, consistent with a carbon-rich central star. These lines also show large velocity dispersions, confirming their origin in a fast stellar wind. After correcting and averaging the velocity dispersions, we obtain $\langle \Delta V_{\text{corr}} \rangle = 1235 \pm \ \text{km/s}$.
+
+
+\OHPobjectsubsubsection{Calculation of the expansion velocity}
+
+\hspace{0.5cm} The expansion velocity ($v_{\text{exp}}$) cannot be derived from the emission-line spectrum of the nebular edge alone, because at the limb of a spherical shell the expansion motion is perpendicular to the line of sight. The edge Doppler shift therefore reflects only the systemic radial velocity of the nebula. To determine $v_{\text{exp}}$ rigorously:
+\begin{enumerate}
+    \item We analyzed the spectrum centered on the central star, where the line of sight intersects both the front (approaching) and back (receding) walls of the shell.
+    \item We fitted a two-Gaussian profile to the double-peaked emission lines to measure the velocity separation $\Delta v = V_{\text{red}} - V_{\text{blue}}$ between the two peaks.
+    \item Using the relation for a radially expanding shell:
+    \begin{equation}
+        \Delta v = 2 v_{\text{exp}} \implies v_{\text{exp}} = \frac{\Delta v}{2}
+    \end{equation}
+    we obtained an expansion velocity of $v_{\text{exp}} = 24.5\text{ km/s}$ close to $25\text{ km/s}$, as can be found in the literature \citep{rodriguez2022}.
+\end{enumerate}
+
+\OHPobjectsubsubsection{Dynamical age of the Planetary Nebula}
+
+Assuming a constant expansion velocity $v_{\text{exp}} = 24.5\text{ km/s}$ and using the physical radius $R = D/2 \approx 0.15\text{ pc}$ ($4.7 \times 10^{12}\text{ km}$) derived from our imaging observations, we estimate the dynamical age $t_{\text{dyn}}$ of NGC 40:
+\begin{equation}
+t_{\text{dyn}} = \frac{R}{v_{\text{exp}}} \approx 6024\text{ years}
+\end{equation}
+This young dynamical age is consistent with the evolutionary status of the central star as a recently formed proto-white dwarf \citep{rodriguez2022}.
+
+\OHPobjectsubsubsection{Origin of the velocity dispersion}
+\label{ngc40:explanation-vel-disp}
+
+\hspace{0.5cm} To identify the physical mechanism responsible for the intrinsic velocity dispersion $\Delta V_{\text{corr}}$ observed in the nebular edge spectrum ($\Delta V_{\text{corr}} \approx 27\text{ km/s}$), we compare our measurements against the characteristic broadening mechanisms for an ionized nebula. Because NGC 40 is an expanding planetary nebula with $v_{\text{exp}} = 24.5\text{ km/s}$ ($2v_{\text{exp}} = 49.0\text{ km/s}$), the observed line widths satisfy $\Delta V_{\text{corr}} \le 2 v_{\text{exp}}$ and $\Delta V_{\text{corr}} \approx v_{\text{exp}}$. The velocity dispersion is therefore dominated by geometric projection effects across the finite fibre aperture intercepting the expanding shell ($\Delta V_{\text{corr}} \le 2 v_{\text{exp}}$) and internal radial velocity gradients driven by wind-shell interactions and shocks ($\Delta V_{\text{corr}} \approx v_{\text{exp}}$).
+
+\OHPobjectsubsubsection{Electron density estimation}
+
+\hspace{0.5cm} The $[\text{S\,\textsc{ii}}]\,\lambda 6716 / \lambda 6731$ doublet serves as a sensitive diagnostic of the electron density $n_e$: the two upper levels lie very close in energy and have closely spaced wavelengths. Using the flux ratio $R_{[\text{S\,\textsc{ii}}]} = F(6717)/F(6731) = 21.34 / 36.09 \approx 0.591$ from Table~\ref{tab:edge_spec}, we apply the empirical relation (valid at $T_e \approx 10^4\text{ K}$):
+\begin{equation}
+n_e = \frac{R_{[\text{S\,\textsc{ii}}]} - 1.49}{5.62 - 12.8\,R_{[\text{S\,\textsc{ii}}]}} \times 10^4\ \text{cm}^{-3}
+\end{equation}
+Substituting our measured ratio gives $n_e \approx 5000\text{ cm}^{-3}$ similar to what we can find in the literature \citep{rodriguez2022}. This value confirms that the shell of NGC 40 is near the high-density regime.
+
+\OHPobjectsubsubsection{Spectral type estimation}
+To estimate the ionizing photon rate $Q(\text{H}^0)$ associated with the central [WC8] star of NGC~40 and compare it with the literature reference \citep{smith2002} ($\log_{10} Q_0 \approx 49.2$, in $\text{s}^{-1}$), we apply the Str\"omgren sphere relation:
+\begin{equation}
+Q(\text{H}^0) = \frac{4}{3}\pi r_{\text{S}}^3 n_{\text{H}}^2 \alpha_{\text{B}}
+\end{equation}
+using the inner-shell radius $r_{\text{S}} = 0.15\ \text{pc} \approx 4.63 \times 10^{17}\ \text{cm}$, a hydrogen/electron number density $n_{\text{H}} = n_{\text{e}} = 5000\ \text{cm}^{-3}$, and a Case~B recombination coefficient $\alpha_{\text{B}} = 2.6 \times 10^{-13}\ \text{cm}^3\,\text{s}^{-1}$:
+\begin{align}
+Q(\text{H}^0) &= \frac{4}{3}\pi \left(4.63 \times 10^{17}\ \text{cm}\right)^3 \left(5000\ \text{cm}^{-3}\right)^2 \left(2.6 \times 10^{-13}\ \text{cm}^3\,\text{s}^{-1}\right) \nonumber \\
+&\approx 2.6\text{--}2.7 \times 10^{48}\ \text{s}^{-1}
+\end{align}
+Taking the base-10 logarithm yields:
+\begin{equation}
+\log_{10}\!\left[Q(\text{H}^0) / \text{s}^{-1}\right] \approx 48.4
+\end{equation}
+This value is lower than the literature reference value ($\log_{10} Q_0 \approx 49.2$), indicating an underestimate when only the inner-shell radius ($r_{\text{S}} = 0.15\ \text{pc}$) is adopted, as the nebula also possesses a larger outer component.
+
+
+
+
+
+\OHPobjectsubsubsection{Summary of results}
+
+\begin{table}[H]
+    \centering
+    \caption{Summary of physical and kinematic parameters derived for NGC 40.}
+    \label{ngc40:tab:summary_results}
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{Parameter} & \textbf{Measured value} & \textbf{Diagnostic / Method} \\
+        \midrule
+        Angular diameter ($\theta$) & $36''$ ($57\text{ pixels}$) & T120 imaging (\textit{SAOImage DS9}) \\
+        Linear diameter ($D$) & $0.3\text{ pc}$ ($R \approx 0.15\text{ pc}$) & Distance $d = 1781\text{ pc}$ \\
+        Heliocentric radial velocity ($\langle V_{\text{helio}} \rangle$) & $-33.5 \pm 6.0\text{ km/s}$ & Edge emission lines and heliocentric correction. \\
+        Uncorrected velocity width ($\langle \Delta V_{\text{obs}} \rangle$) & $35.17 \pm 3.9\text{ km/s}$ & Gaussian FWHM of edge lines \\
+        Expansion velocity ($v_{\text{exp}}$) & $24.5\text{ km/s}$ & Double-gaussian split on central star \\
+        Electron density ($n_e$) & $4612.88\text{ cm}^{-3}$ & $[\text{S\,\textsc{ii}}]\,\lambda 6717 / \lambda 6731$ ratio \\
+        Dynamical age ($t_{\text{dyn}}$) & $\approx 6024\text{ years}$ & $R / v_{\text{exp}}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/NGC40_riesgo_excitation.png}
+        \caption{Excitation diagnostic}
+        \label{ngc40:fig:polcaro_a}
+    \end{subfigure}\hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/NGC40_riesgo_densite.png}
+        \caption{Density diagnostic}
+        \label{ngc40:fig:polcaro_b}
+    \end{subfigure}
+    \caption{Polcaro diagrams for NGC 40.}
+    \label{ngc40:fig:polcaro}
+\end{figure}
+
+\ifdefined\OHPMASTER
+\else
+\bibliographystyle{plainnat}
+\bibliography{references}
+\fi
+\OHPfinish

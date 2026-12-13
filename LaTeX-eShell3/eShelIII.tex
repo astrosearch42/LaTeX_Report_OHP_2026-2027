@@ -1,0 +1,71 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage[justification=centering]{caption}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=2.2cm}
+
+\title{OHP Report}
+\author{Anton Brodovskyi \\ Hugo Giret}
+\date{11 December 2026}
+
+\begin{document}
+
+  \maketitle
+
+  \section{eShel III}
+
+    \subsection{Principle of Echelle Spectroscopy}
+
+      \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{images/Eshell_spectrum.png}
+        \caption{Example echelle spectrum (colorized).}
+        \label{fig:spectrum}
+      \end{figure}
+
+      Echelle spectroscopy achieves high spectral resolving power across a broad wavelength range in a single exposure. An echelle grating works at high diffraction orders to disperse light finely in one direction. Because adjacent orders overlap in wavelength, a cross-disperser separates the orders spatially perpendicular to the primary dispersion direction. The detector therefore records a two-dimensional spectogram containing multiple spectral orders side by side (Fig.~\ref{fig:spectrum}, orders are separated vertically), which can be extracted, wavelength-calibrated, and combined during data reduction.
+
+      \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth,height=0.24\textheight,keepaspectratio]{images/eshell.jpg}
+        \caption{eShel III spectrograph.}
+        \label{fig:echelle}
+      \end{figure}
+
+    \subsection{Specifications of the eShel III Spectrograph}
+
+      The instrument used is a Shelyak eShel III echelle spectrograph (Fig.~\ref{fig:echelle}). It is paired with a cooled ZWO ASI 2600 MM Pro camera with a monochrome Sony IMX571 CMOS sensor ($6248 \times 4176$ pixels of $3.76\ \mu\text{m}$, regulated cooling). The main specifications of the instrument are as follows:
+      \begin{itemize}
+        \item Resolution: $R = \lambda/\Delta\lambda \approx 10{,}000$.
+        \item Wavelength coverage: approximately $370\text{ nm}$ to $910\text{ nm}$ ($3{,}700\text{ \AA}$ to $9{,}100\text{ \AA}$).
+      \end{itemize}
+
+    \subsection{Optics of the eShel III Spectrograph}
+
+      \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\linewidth]{images/Eshel_schema.png}
+        \caption{eShel III optical architecture.}
+        \label{fig:schema}
+      \end{figure}
+
+      The Shelyak eShel III spectrograph, as its name indicates, performs echelle spectroscopy, so it follows the same basic principle.
+
+      Light enters the side of the spectroscope via a 50 µm optical fiber connected to the T100's Fiber Injection and Guiding Unit (FIGU) (Fig.~\ref{fig:t100}). It then passes through a 125 mm collimator lens that focus the beam on the Echelle grating. The Echelle grating then disperses this beam into overlapping spectral orders along one axis. Ligth then passes through prism cross-disperser which separates those orders along the perpendicular axis so they stack cleanly without overlapping. Finally, a 122 mm objective lens disperses the light to the ZWO ASI2600MM-Pro located at the top of the spectroscope.
+
+      \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth,height=0.24\textheight,keepaspectratio]{images/Eshell_T100.jpg}
+        \caption{Base of the T100 (Optic fiber leaving the guiding unit for the Eshell III spectrograph is in the center).}
+        \label{fig:t100}
+      \end{figure}
+      
+\end{document}
+    

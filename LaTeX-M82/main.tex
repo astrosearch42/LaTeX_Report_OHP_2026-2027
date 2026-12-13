@@ -1,0 +1,399 @@
+\ifdefined\OHPMASTER
+\else
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{bm}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{multicol}
+\usepackage{lipsum}
+\usepackage{makecell}
+\usepackage[round,authoryear]{natbib}
+
+\author{TBD}
+\date{7-12 December 2026}
+
+
+\newcommand{\OHPobjectsection}[1]{\section{#1}}
+\newcommand{\OHPobjectsubsection}[1]{\subsection{#1}}
+\newcommand{\OHPfinish}{\end{document}}
+
+\begin{document}
+\fi
+
+\ifdefined\OHPMASTER
+\else
+\let\OHPstandaloneref\ref
+\renewcommand{\ref}[1]{\OHPstandaloneref{m82:#1}}
+\fi
+
+\OHPobjectsection{M82}
+M82 is a spiral galaxy, SC type in the Hubble sequence, located at [RA: 09h55m52.430s; Dec: +69°40'46.93"], at a distance of approximately 8.3 Mpc \citep{abazajian2009seventh}. The inclination angle of the galaxy is $77^{\circ} \pm 3^{\circ}$ \citep{mayya2005discovery}, meaning that we observe it nearly in the rotation plane. The apparent magnitude is 8.4 in the V band. M82 is located in a region in proximity with two other galaxies: M81 and NGC307, which interact between each other and exchange through streams. This interaction can be seen in the Figure~\ref{fig:m81_hi_mosaic}.\
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/M82_HI M82.png}
+    \caption{Neutral hydrogen (HI, blue) distribution overlaid on an SDSS color optical image of the M81 triplet. The HI map shows the robust-weighted zeroth-moment (21 cm integrated intensity, cut off at $5.5 \times 10^{19}$ cm$^{-2}$) from a VLA C+D mosaic ($24.3'' \times 20.0''$ beam, $\approx 0.43 \times 0.35$ kpc at 3.63 Mpc), revealing extensive tidal bridges and filaments connecting M81 (center), M82 (north), NGC3077 (southeast), and NGC2976 (bottom right). Adapted from \citep{de2018high} (their Figure 6).}
+    \label{m82:fig:m81_hi_mosaic}
+\end{figure}
+\OHPobjectsubsection{Imaging}
+
+
+Images were taken in 4 different filters: R, V, B, with equal exposure times, and $H\alpha$ where we increased it significantly to study more in detail the structure of the star forming regions. We then combined R or $H\alpha$, V and B images, to create RGB images.
+
+ \begin{table}[hbt!]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        Filter & Exposures (sec) & \makecell[t]{Total exposure \\ time (sec)} & \makecell[t]{Observation time \\ (UTC)} & Darks (sec) & Flats (sec)\\
+        \hline
+        R & $3\times60$  &  180 & 2h36 & $10\times60$ & $10\times0.5$  \\
+        V & $3\times60$ &  180 & 2h40 & $10\times60$ & $10\times0.5$ \\
+        B & $8\times60$ &  480 & 2h45 & $10\times60$ & $10\times0.5$ \\
+        $H\alpha$ & $5\times600$ &  3000 & 2h48 & $3\times600$ & $5\times60$ \\
+        \hline
+    \end{tabular}
+    \caption{Exposures table of M82 using the T120, taken the 09/12/2026}
+    \label{tab:attributes}
+\end{table}
+
+\begin{figure}[hbt!]
+  \centering
+  \begin{subfigure}[b]{0.31\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/M82_R_data.png}
+    \caption{R filter}
+    \label{fig:R_data}
+  \end{subfigure}%
+  \hfill%
+  \begin{subfigure}[b]{0.31\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/M82_V_data.png}
+    \caption{V filter}
+    \label{fig:V_data}
+  \end{subfigure}%
+  \hfill%
+  \begin{subfigure}[b]{0.31\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/M82_B_data.png}
+    \caption{B filter}
+    \label{fig:B_data}
+  \end{subfigure}
+  \caption{Photometric data across R, V, and B filters}
+  \label{fig:RVB_data}
+\end{figure}
+
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/M82_RGB.png}
+    \caption{Combined RGB image in filters R, V and B.}
+    \label{fig:RGB}
+\end{figure}
+
+Calibration frames, biases, flats, and darks were taken at the beginning of the night. Exposure times for flats were adjusted to be in the linear response of the camera (Max ADU values at 70 \% of the histogram). Exposure times for the darks were chosen to match the exposure times of our M82 frames in each filter. \\
+We took our 600 sec darks for the $H\alpha$ images the day after, at 15h UTC. Figure~\ref{fig:Ha_dark_bias} shows the reduced image. When subtracting only the bias, some vertical artifacts and blobs remain in the side of the image due to the fact that the thermal noise, drifted along all of the image when pixel are readout, is not removed. This would be solved by removing the dark instead of the bias. However, we took our dark images at a different time than our science images. As a result, the strips of the readout noise drift in the $x$ axis and the dark subtraction is not as satisfactory as expected: some bands are over subtracted and others not subtracted at all. In addition, we can see that two other, fainter vertical stripes, were subtracted near the galaxy itself. \\
+We discussed some solutions. We used 600 sec dark taken a month before, but the readout noise was not aligned with the stripes of the images We could also don't subtract the dark signal but only the bias. This leaves the artifact untouched but the contrast is well worst. Finally, we choose to subtract the dark, even if this leaves some artifacts. \\
+
+
+\begin{figure}[hbt!]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/M82_Ha_bias.png}
+    \caption{$H\alpha$ bias subtracted}
+    \label{fig:Ha_bias}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/M82_Ha_dark.png}
+    \caption{$H\alpha$ dark subtracted}
+    \label{fig:Ha_dark2}
+  \end{subfigure}
+  \caption{Difference between two different calibration image subtraction for $H\alpha$}
+  \label{m82:fig:Ha_dark_bias}
+\end{figure}
+
+\paragraph{$H\alpha$ component and continuum subtraction} If we want to study the $H\alpha$ emission, we have to consider that there is still a component of the continuum that passes through the bandwidth of the filter (3.5 nm). \\
+To subtract the continuum from the $H\alpha$ image, we use the following procedure:
+
+\begin{enumerate}
+    \item Subtract the background in the $H\alpha$ and R. This subtraction is made by a map of 2D pixels using Background2D of photutils.
+    \item Detect the stars in the two images using DAOStarFinder. Find the locations that matches in the two images to create a catalog of stars.
+    \item Using a circle, with a radius based of the FWHM of the stars, we can compute the ratio $\frac{\text{Brightness}(H\alpha)}{\text{Brightness}(R)}$.
+    \item We can deduce a coefficient k to apply to R to match the brightness of the $H\alpha$ image, in a way that the stars disappears in the $H\alpha - k\times R = H\alpha_{\text{continuum subtracted}}$.
+\end{enumerate}
+
+
+\begin{figure}[hbt!]
+  \centering
+  \begin{subfigure}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/M82_Ha_dark.png}
+    \caption{Reduced $H\alpha$}
+    \label{fig:Ha_dark}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/M82_Ha_true.png}
+    \caption{$H\alpha$ continuum subtracted}
+    \label{fig:Ha_true}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/M82_HaRGB.png}
+    \caption{$H\alpha$RGB}
+    \label{fig:HaRGB}
+  \end{subfigure}
+  \caption{Subtraction of the continuum in the $H\alpha$ band}
+  \label{m82:fig:HaRBG}
+\end{figure}
+
+\noindent We observe two $H\alpha$ outflows which are cone-shaped, perpendicular to the galaxy disc and on both sides. Using the AstroImageJ tools, we measured the opening angle of the cones to $\approx$ 55° (see Figure~\ref{fig:imagej}). Combining the data from the spectroscopy, we will see that we will be able to access to the velocity of this outflows, and others parameters characterizing the galaxy. The origin of this outflows will be discussed in the next part in regard of the data we obtained, but the outflows are formed by the presence of strong stellar winds from the big star formation in the galaxy and shocks in the galaxy disc \citep{beirao2015spatially}. Moreover the reason why the outflows mainly come from the center of the galaxy and are oriented perpendicularly from the galaxy disc, may be because the $H\alpha$ emission is blocked by the galaxy disc by dust and stars.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/M82_imagej.png}
+    \caption{Illustration of the selection of the opening angle.}
+    \label{m82:fig:imagej}
+\end{figure}
+
+\paragraph{Contours and isophotes} In order to study the morphology of M82, and particularly the morphology of the outflows. Indeed, when plotting the isocontours of the R and $H\alpha$ images (see Figures~\ref{fig:contour_R} and \ref{fig:contour_Halpha}), we can see that for the R filter, the isocontours follow ellipsoid, while the $H\alpha$ isocontours follow a less regular pattern with a growth at the perpendicular to the galaxy disk. This is a supplementary confirmation that the $H\alpha$ follows outflows that propagate perpendicular to the disk, but the contours contained in the galaxy disk near the center are still ellipsoidal at the edge: this confirms that the line is emitted in all directions but is blocked inside the disk plane. Results for the V and B images give similar results than for the R image.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/M82_contour_R.png}
+    \caption{Isocontours of the R image.}
+    \label{m82:fig:contour_R}
+\end{figure}
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/M82_contour_Halpha.png}
+    \caption{Isocontours of the $H\alpha$ image.}
+    \label{m82:fig:contour_Halpha}
+\end{figure}
+
+\noindent A last analysis allowed by isocontours is the size of the galaxy: by taking the last isocontours and measuring its semimajor and semiminor axis $a$ and $b$ in pixel (see Figure~\ref{fig:ab}), it is possible to translate it in parsecs and obtain both the size and the inclination $\cos{i}=\frac{b}{a}$. The measurement gives $a\approx657$ pixels and $b\approx 221$ pixels. The final values of $a$ is $a \, \text{(in pc}) = 2D\tan{\left(\frac{a \, \text{(in $^{\circ}$})}{2}\right)} \approx  D \times a \, \text{(in $^{\circ}$})$ where $D = 3.61$ Mpc is the distance of M82 from the observer, and $a \, \text{(in $^{\circ}$}) = \frac{0.6266}{3600}a \, \text{(in pc})$. The final result is $a \approx 7.21$ kpc and $b \approx 4.2$ kpc, which gives $i \approx 70^{\circ}$, which is in agreement with \citep{mayya2005discovery}.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/M82_ab.png}
+    \caption{Semimajor and semimajor axis of M82}
+    \label{m82:fig:ab}
+\end{figure}
+
+\noindent Regarding isophotes, for the $H\alpha$ images, we can see in Figure~\ref{fig:isophote_rep_Halpha} that the isophotes don't follow the disk but a wider non-planar region (which is again consistent with outflows). More precisely, we can observe spikes in the position angle for isophotes with a semimajor axis between 40 and 65 in Figure~\ref{fig:isophote_prop_Halpha}. We could assume that the upper values (between 40 and 65 pixels) correspond to the outflow, and the values for a semimajor lesser than 40 pixel may correspond to the gap of $H\alpha$ emission that can be observed in the south outflow in Figure~\ref{fig:HaRBG}, but the size in pixel of the outflow is underestimated, leading to set aside a large part of the outflow. On the other hand, for the R image, we can see a discontinuity in the position of the center in Figure~\ref{fig:isophote_prop_R} and the shift of the isophotes in Figure~\ref{fig:isophote_rep_R}. That may be explained by the presence of an absorption area, which can be seen both in the image and the isocontours and which cut the isophotes. Thus, the bumps observed in Figure~\ref{fig:isophote_prop_R} for the position angle, the mean intensity and the eccentricity may only be due to the shift and not a physical property.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/M82_isophotes1_Halpha.png}
+    \caption{Isophotes properties for the $H\alpha$ image.}
+    \label{m82:fig:isophote_prop_Halpha}
+\end{figure}
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images/M82_isophotes2_Halpha.png}
+    \caption{Isophotes representation for the $H\alpha$ image.}
+    \label{m82:fig:isophote_rep_Halpha}
+\end{figure}
+
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/M82_isophotes1_R.png}
+    \caption{Isophotes properties for the R image.}
+    \label{m82:fig:isophote_prop_R}
+\end{figure}
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images/M82_isophotes2_R.png}
+    \caption{Isophotes representation for the R image.}
+    \label{m82:fig:isophote_rep_R}
+\end{figure}
+
+
+
+\clearpage
+\newpage
+
+\OHPobjectsubsection{Spectroscopy}
+
+\paragraph{Observations} Much information can be extracted from the spectroscopic analysis of M82. We observed the central region of M82 to obtain properties about the star formation rate and the classification of the galaxy. The observations were performed using the T100 with the observation characteristics described in Table~\ref{tab:spectro_observation} and an air mass of 1.11 for the M82 spectra. During the acquisition, the fiber position was drifting so a manual guidance targeted to the most brilliant patch near the center was required. Even though the result gave satisfactory results, it could have affected the data and reduce the precision of the results.
+
+ \begin{table}[hbt!]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        Image type & Exposures (sec) & \makecell[t]{Total exposure \\ time (sec)} & Observation time (UTC)\\
+        \hline
+        M82 image & $3\times600$0 &  1800 & 4h20 (09/12/2026)\\
+        Dark & $6\times600$ &  3600 & 22h55 (08/12/2026)\\
+        Flat & $5\times5$ &  25 & 23h55 (08/12/2026)\\
+        Bias & $25\times0$ & 0 & 23h55 (08/12/2026)\\
+        Calibration & $5x600$ &  3000 & 3h47 (09/12/2026)\\
+        \hline
+    \end{tabular}
+    \caption{Observation characteristics using the T100}
+    \label{m82:tab:spectro_observation}
+\end{table}
+
+\paragraph{Reduced spectrum} From the raw images, we applied the procedure described in the previous dedicated section for orders ranging from 32 to 50, which corresponds to a wavelength ranging from 4420 \AA{} to 7170 \AA{}. The mean spectrum presents several emission lines: $H\alpha$, $H\beta$, [NII]6549, [NII]6583, [SII]6717 and [SII]6730 (see Figure~\ref{fig:spectra}). Even though a cosmic ray appears in the $H\beta$ line, the line profile can still be treated by removing manually the cosmic ray.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images/M82_spectres.png}
+    \caption{Spectra for orders 33, 34 and 46 obtained from Demetra.}
+    \label{m82:fig:spectra}
+\end{figure}
+
+\noindent For each order, Demetra calibrates the spectrum, resulting in an RMS related to the calibration. Moreover, the same reduction process can be applied for a Thorium-Argon spectrum: using gaussian fits on several emission lines provides the average dispersion in radial velocity from the spectrograph $\Delta V_{\text{spectro}}$ for all the considered orders. The results are provided in Table~\ref{tab:RMS_calib}.
+
+ \begin{table}[hbt!]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Order &  \makecell[t]{Calibration RMS \\ (in \AA)} & \makecell[t]{$\Delta V_{\text{spectro}}$ \\ (in km/s)} \\
+        \hline
+        33 & 0.011 & 23.69 \\
+        34 & 0.012 & 24.65 \\
+        46 & 0.474 & 27.07 \\
+        \hline
+    \end{tabular}
+    \caption{Observation characteristics using the T100}
+    \label{m82:tab:RMS_calib}
+\end{table}
+
+\paragraph{Gaussian fits and velocity } The emission lines are fitted using a gaussian profile. For each line, the fit results in the fitted centroid (observed wavelength $\lambda_{\text{obs}}$), the FWHM, and the amplitude of the peak (the continuum value is also taken into account and fitted). The results are provided in Table~\ref{tab:fit} and Figures~\ref{fig:spectra_HaHb}, \ref{fig:spectra_NII} and \ref{fig:spectra_SII} (the errors are obtained directly from the fit, except for $\lambda_{\text{obs}}$ where the spectrograph error is also taken into account). It can be noted that, as expected with the imaging, the $H\alpha$ emission is dominant in the spectrum.
+
+\begin{table}[hbt!]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        Line & $\lambda_{\text{rest}}$ (in \AA) & $\lambda_{\text{obs}}$ (in \AA) & FWHM (in \AA) & Peak amplitude (in ADU) \\
+        \hline
+        $H\alpha$ & 6562.79 & $6568.30 \pm 0.01$ & $2.88 \pm 0.01$ & $16.19 \pm 0.06$ \\
+        $H\beta$ & 4861.33 & $4861.28 \pm 0.05$ & $2.8 \pm 0.1$ & $0.68 \pm 0.02$ \\
+        \text{[NII]6549} & 6548.03 & $6553.53 \pm 0.02$ & $2.78 \pm 0.05$ & $2.24 \pm 0.04$ \\
+        \text{[NII]6583} & 6583.41 & $6589.06 \pm 0.01$ & $2.85 \pm 0.02$ & $8.72 \pm 0.05$ \\
+        \text{[SII]6717} & 6716.47 & $6721.4 \pm 0.5$ & $2.97 \pm 0.01$ & $1.69 \pm 0.05$ \\
+        \text{[SII]6730} & 6730.85 & $6735.9 \pm 0.5$ & $2.64 \pm 0.01$ & $1.94 \pm 0.05$ \\
+        \hline
+    \end{tabular}
+    \caption{Fitted parameters for the emission lines.}
+    \label{m82:tab:fit}
+\end{table}
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/M82_HalphaHbeta.png}
+    \caption{Gaussian fits for the $H\alpha$ and $H\beta$ lines.}
+    \label{m82:fig:spectra_HaHb}
+\end{figure}
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/M82_NII.png}
+    \caption{Gaussian fits for the [NII]6549 and [NII]6583 lines.}
+    \label{m82:fig:spectra_NII}
+\end{figure}
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/M82_SII.png}
+    \caption{Gaussian fits for the [SII]6717 and [SII]6730 lines.}
+    \label{m82:fig:spectra_SII}
+\end{figure}
+
+
+\noindent Then, using the observed wavelength, the observed radial velocity of the galaxy $V_{\text{obs}}$ is computed from the Doppler shift, the dispersion in radial velocity $\Delta V_{\text{obs}}$ is computed from the FWHM and the flux is computed from the amplitude and the FWHM. Finally, $\Delta V_{\text{obs}}$ is corrected using $\Delta V_{\text{spectro}}$ into the intrinsic velocity dispersion $\Delta V_{\text{corr}}$, and the barycentric correction is applied to $V_{\text{obs}}$ to obtain the final radial velocity $V_{\text{rad}}$. The results are provided in Table~\ref{tab:doppler_dispersion} and the computed errors are propagated to take into account both the error from the gaussian fit and the spectrograph.
+
+\begin{table}[hbt!]
+    % \centering
+    \hspace{-0.75cm}
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        Line & $V_{\text{obs}}$ (in km/s) & $V_{\text{rad}}$ (in km/s) & Flux (in ADU$\cdot$\AA) & $\Delta V_{\text{obs}}$ (in km/s) & $\Delta V_{\text{corr}}$ (in km/s) \\
+        \hline
+        $H\alpha$ & $251.6 \pm 0.6$ & $232.3 \pm 0.6$ & $46.0 \pm 0.3$ & $129.7 \pm 0.5$ & $127.2 \pm 0.5$ \\
+        $H\beta$ & $243 \pm 3$ & $224 \pm 3$ & $1.86 \pm 0.09$ & $171 \pm 6$ & $170 \pm 6$ \\
+        \text{[NII]6549} & $251 \pm 1$ & $232 \pm 1$ & $6.2 \pm 0.1$ & $127 \pm 2$ & $125 \pm 2$ \\
+        \text{[NII]6583} & $257.1 \pm 0.6$ & $238 \pm 0.6$ & $24.9 \pm 0.2$ & $129.8 \pm 0.9$ & $127.4 \pm 0.9$ \\
+        \text{[SII]6717} & $218 \pm 21$ & $198 \pm 21$ & $5.0 \pm 0.2$ & $132 \pm 5$ & $129 \pm 5$ \\
+        \text{[SII]6730} & $197 \pm 21$ & $178 \pm 21$ & $5.1 \pm 0.2$ & $117 \pm 4$ & $114 \pm 4$ \\ 
+        \hline
+    \end{tabular}
+    \caption{Results derived from the gaussian fit.}
+    \label{m82:tab:doppler_dispersion}
+\end{table}
+
+\noindent By averaging the results for all lines and computing the RMS, we obtain the final velocity dispersion of M82 $\Delta V_{corr} = 132 \pm 19$ km/s and its radial velocity $V_{\text{rad}} = 217 \pm 23$ km/s, which is close to the value of 219 km/s provided by Simbad \citep{abazajian2009seventh}.
+
+
+\paragraph{Flux ratio} From the results presented in Table~\ref{tab:doppler_dispersion}, it is possible to derive some properties of M82. The first values to check are the ratio between the lines. Indeed, the ratio between the fluxes of the lines [NII]6549 and [NII]6583 is supposed to be constant and equal to 3. In our results, the ratio is actually equal to $3.98 \pm 0.10$, however, the error is underestimated the because it only relies on the gaussian fit and the wavelength calibration, and not the noise of the continuum. To solve that issue, we need to obtain upper and lower values of the ratio considering the noise. To do so, instead of fitting the gaussian profile with the continuum, we fix the continuum value to $H_{\text{fit}} \pm \sigma_{H}$, where $H_{\text{fit}}$ is the value previously fitted of the continuum and $\sigma_{H}$ is the standard deviation of a continuum region defined on the side of the emission line, and we fit again the gaussian profile: this allows to obtain 2 bounds for the flux using $H_{\text{fit}}+\sigma_{H}$ and $H_{\text{fit}}-\sigma_{H}$. Using this process, we obtain that the value of flux ratio between [NII]6549 and [NII]6583 is between $2.99$ and $5.21$. Therefore, $\frac{F(\text{[NII]6549})}{F(\text{[NII]6583})} \approx 4\pm 1$ and the value of 3 actually lies within the error bar.
+
+\bigskip
+
+\noindent The SII doublet can also provide information about the galaxy. Indeed, if we assume either the low or high density limit, it is possible to derive the electronic density from the flux ratio between [SII]6717 and [SII]6730. Assuming the low or high density limit corresponds to having $\frac{F(\text{[SII]6717})}{F(\text{[SII]6730})}$ close to 1.5 and 0.44 respectively. However, in our analysis, the value of the ratio is equal to $0.97 \pm 0.27$, so assumption is not validated, and we can't infer the electronic density.
+
+\noindent Ratios between line fluxes can finally provide what type of galaxy M2 actually is. Indeed, starburst (or star forming) galaxies and Active Galactic Nuclei (or AGN) don't have the same spectroscopic properties: while starburst galaxies produce a lot of $H{\alpha}$ emission in comparison to other lines because of the star formation, AGN produce more SII or NII emission for example. Considering also the ratio between OIII and $H{\beta}$ emissions, it is possible to created the so called BPT diagrams comparing flux ratios such as the one presented in Figures~\ref{fig:BPT1} and \ref{fig:BPT2} in order to discriminate between starburst galaxies and AGN (when the wavelength of the emission line is not specified, for example only [SII], it means that fluxes for emission lines [SII]6717 and [SII]6730 are summed up).
+
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/M82_BPT1.png}
+    \caption{BPT diagram for $\frac{\text{[NII]6583}}{H\alpha}$ and $\frac{\text{[OIII]5007}}{H\beta}$ taken from \citep{veilleux1987spectral}.}
+    \label{m82:fig:BPT1}
+\end{figure}
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images/M82_BPT2.png}
+    \caption{BPT diagrams for $\frac{\text{[NII]}}{H\alpha}$, $\frac{\text{[SII]}}{H\alpha}$, $\frac{\text{[OI]}}{H\alpha}$ and $\frac{\text{[OIII]}}{H\beta}$ taken from \citep{sanchez2018sdss}.}
+    \label{m82:fig:BPT2}
+\end{figure}
+
+\noindent From our results, we obtain the values for these ratios: $\log_{10} \left( \frac{F(\text{[NII]6583})}{F(H\alpha)} \right) = -0.27 \pm 0.01$, $\log_{10} \left( \frac{F(\text{[NII]})}{F(H\alpha)} \right)= -0.17 \pm 0.01$ and $\log_{10} \left( \frac{F(\text{[SII]6583})}{F(H\alpha)}\right) = -0.66 \pm 0.03$. However, we don't have access to the [OIII] line. Indeed, as seen in Figure~\ref{fig:spectra_OIII}, the peak can barely stand out from the noise and the signal is actually probably only noise. 
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/M82_OIII.png}
+    \caption{Gaussian fits for the [OIII]4959 line.}
+    \label{m82:fig:spectra_OIII}
+\end{figure}
+
+\noindent Even though we can't measure to the exact value, it is possible to set an upper bound by considering that the OIII emission has the same FWHM as the rest of emission lines, and that its amplitude is $3\sigma_{H}$. Since we have access to the $H\beta$ line, this leads to $\log_{10} \left(\frac{F(\text{[OIII]})}{F(H\beta)}\right) < - 0.33$. With any value lower than this upper bound, and with the value of the flux ratios between [NII] and [SII] and $H\alpha$, M82 is either at the edge or completely inside the star forming galaxies region. The line corresponding to M82 in Figures~\ref{fig:BPT1} and \ref{fig:BPT2} actually corresponds to the constraint computed from our analysis. This indicates that M82 is most likely a starburst galaxy, which is corroborated by the literature \citep{shopbell1998asymmetric}. Moreover, the logarithm of the equivalent width of the $H\alpha$ emission is equal to 1.8, which indicates that its production of $H\alpha$ emission is very present in comparison to the continuum, and places it on the down left region of Figure~\ref{fig:BPT2}. This is coherent with the imaging part: M82 has a prominent $H\alpha$ component in the outflows which is most likely due to its star forming aspect.
+
+
+\paragraph{Study of the outflows} The high activity in $H\alpha$ indicates that M82 is particularly star forming: this may be explained by the gas transfer between M81 and NGC3077, which could be refueling M82. This is corroborated by \citep{schreiber2003nature} which states that a sequence of starburst would likely by due to this kind of interaction. Moreover, the $H\alpha$ are going out through the outflows but the ionized gas is projected on all direction. However, when projected along the galaxy disc, the gas interact with the molecular clouds and can't get through: the gas are expending perpendicular to the disk and create the outflow. This hypothesis can be enhanced by the study of $\Delta V$ (which will denote $\Delta V_{corr}$ from now). Indeed, if we consider that the gas is expanding through the outflows, the $H\alpha$ is expanding at the velocity of the gas $V_{\text{exp}}$. This velocity can be deduced from $\Delta V$: the outflows are propagating in a cone whose height is perpendicular to the line of sight, therefore, half of $\Delta V$ corresponds to the velocity of the outflow at the edge of the cone. This results in the following relation between $\Delta V$ and $V_{\text{exp}}$ \citep{leroy2015multi}:
+
+\begin{equation}
+    \Delta V = 2 V_{\text{exp}}\sin{(i) \sin{\left(\frac{\theta}{2}\right)}}
+\end{equation}
+
+\noindent Where $i \approx 77^{\circ}$ is the inclination of the galaxy (measured by \citep{mayya2005discovery}), and $\theta \approx 55^{\circ}$ is the opening angle of the outflow cone previously measured using AstroImageJ. Since we have access to the $\Delta V$ value, this results in $V_{\text{exp}} \approx 198$ km/s. This computed value implies that $\Delta V
+\lesssim V_{\text{exp}}$, which means that the velocity dispersion is dominated by internal velocity gradients. This is consistent with the presence of outflows and with a $H_{\alpha}$ emitted out of the center and blocked in the galaxy plane (which leads to wind acceleration for example). However, the value found for the velocity of ionized gas is underestimated in comparison to the one found in literature (600 km/s \citep{yoshida2011spectropolarimetry}), that may be explained by the fact that the ionized gas only represents a small mass fraction in comparison to the molecular gas (which doesn't appear on the spectrum). In addition to the velocity of the outflows, it is also possible using imaging to compute the distance traveled by them, which ultimately results in the time by which they were firstly ejected, during a high star formation period. To obtain the distance traveled by the outflows, we use the images sampling to obtain the equivalent angle value of one pixel. Then, knowing the distance of the galaxy with Simbad \citep{abazajian2009seventh}, it is possible to deduce the real distance between two points of the image. With this method, we obtain a traveled distance of 4.00 kpc, the time of "emission" results in approximately $30 \times 10^{6}$ years, a value consistent with \citep{schreiber2003nature} where it is stated that each starburst episode last a few million years.
+
+\ifdefined\OHPMASTER
+\else
+\bibliographystyle{plainnat}
+\bibliography{references}
+\fi
+\OHPfinish

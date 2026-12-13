@@ -1,0 +1,297 @@
+\ifdefined\OHPMASTER
+\else
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage[justification=centering]{caption}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage[round,authoryear]{natbib}
+
+\newcommand{\OHPobjectsection}[1]{\section{#1}}
+\newcommand{\OHPobjectsubsection}[1]{\subsection{#1}}
+\newcommand{\OHPobjectsubsubsection}[1]{\subsubsection{#1}}
+\newcommand{\OHPfinish}{\end{document}}
+
+\title{OHP Report}
+\author{Anton Brodovskyi \\ Hugo Giret}
+\date{11 December 2026}
+
+\begin{document}
+
+\maketitle
+\fi
+
+\ifdefined\OHPMASTER
+\else
+\let\OHPstandaloneref\ref
+\renewcommand{\ref}[1]{\OHPstandaloneref{ic443:#1}}
+\fi
+
+\OHPobjectsection{IC 443}
+
+IC443, also known as the Jellyfish Nebula, is a Supernova Remnant (SNR) located in the Gemini constellation near the star Propus ($\eta$~Geminorum) (Fig.~\ref{fig:gemini_ic443}). One of the interesting features of this object is its interaction with surrounding molecular clouds such as Sh2-249 and the SNR G189.6+3.3 in its southeast. It has an integrated apparent magnitude of around 12 and is spread out over a large $45'\times25'$ field \cite{pihlstrom2014}, making its surface brightness heavily uneven and dependent on the specific location observed. Because the T120 camera targets a $10'\times10'$ field of view, photometry and spectroscopy were focused on the brightest regions, specifically a filament in the northeastern corner (Fig.~\ref{fig:ic443_dss2}).
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.92\linewidth]{images/IC443_Gemini.png}
+    \caption{Field map of the Gemini region (IC443 is within the red circle).}
+    \label{ic443:fig:gemini_ic443}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.92\linewidth]{images/IC443_DSS2.png}
+    \caption{IC443 from the DSS2 sky survey.}
+    \label{ic443:fig:ic443_dss2}
+  \end{minipage}
+\end{figure}
+
+\OHPobjectsubsection{Imaging}
+
+Imaging was carried out on 09/12 around 1:00~am UT when the target was near culmination. Acquisition conditions are described in the table below (Table~\ref{tab:t120_obs}) The odd exposure times were chosen to keep the median signal near two-thirds of the detector's saturation limit, maximizing signal-to-noise ratio while preserving a safety margin against saturation. Because these exposure times were non-standard, dark frames were acquired the following day.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c c c} 
+ \hline
+  Object & Filter & Exposure time & Airmass & Binning \\ [0.5ex] 
+ \hline\hline
+ IC 443 & B & $5\times6\text{ s}$ & 1,1 & 2 \\ 
+ IC 443 & R & $5\times130\text{ s}$ & 1,1 & 2 \\
+ IC 443 & V & $5\times5\text{ s}$ & 1,1 & 2 \\
+ IC 443 & H$\alpha$ & $5\times99\text{ s}$ & 1,1 & 2 \\
+ IC 443 & [OIII] & $5\times83\text{ s}$ & 1,1 & 2 \\
+ IC 443 & I & $5\times3\text{ s}$ & 1,1 & 2 \\[1ex] 
+ \hline
+\end{tabular}
+\caption{Acquisition conditions at the T120.}
+\label{ic443:tab:t120_obs}
+\end{table}
+
+The resulting frames (Fig.~\ref{fig:raw_ha}) were calibrated, stacked, and combined into a color composite (Fig.~\ref{fig:rgb_pretty}). Given that the sky background accounts for more than 30\% of the total image signal, an initial background subtraction was performed by subtracting the 30th percentile of the pixel-value distribution from each pixel in the image. In the color composite (Fig.~\ref{fig:rgb_pretty}), distinct regions of H$\alpha$ and [OIII] emission can begin to be distinguished.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/IC443_Raw_Ha.png}
+    \caption{Raw H$\alpha$ frame (99~s exposure) of IC443.}
+    \label{ic443:fig:raw_ha}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.9\linewidth]{images/IC443_Ha_and_OIII.png}
+    \caption{Calibrated, stacked, and color-composited (R:H$\alpha$, G:[OIII], B:[OIII]) image of IC443.}
+    \label{ic443:fig:rgb_pretty}
+  \end{minipage}
+\end{figure}
+
+ The shocked gas of the SNR collides with the surrounding ISM. These collision shape the nature of IC443 emissions. In the northeastern area, the ISM is mainly composed of $\text{H\,\textsc{i}}$ clouds \cite{lee2008}. This interaction heats and compresses the gas, directly influencing the H$\alpha$ and [OIII] emission. Behind the SNR shockwave temperature is high enough to keep the gas ionised. With the expansion the shock temperature decreases, which causes deexitation. Deexcitation of the doubly-ionised oxygen emits the [OIII] emission that can be detected. This means that [OIII] line traces the cooling process of the shock.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.9\linewidth]{images/IC443_Ha.png}
+    \caption{H$\alpha$ map after red continuum subtraction.}
+    \label{ic443:fig:clean_ha}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.94\linewidth]{images/IC443_OIII.png}
+    \caption{OIII map after green continuum subtraction.}
+    \label{ic443:fig:clean_oiii}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.58\linewidth]{images/IC443_OIII_Ha.png}
+    \caption{Continuum-subtracted OIII/H$\alpha$ ratio map of IC443.}
+    \label{ic443:fig:oiii_ha}
+\end{figure}
+
+On these figures we can see the intensities of different emission lines from which the temperature of the filaments can be inferred. We can see on the image (Fig.~\ref{fig:oiii_ha}) that [OIII] emission at the front of the shocked gas is more intense than in its interior part. Therefore, based on Cox et al \cite{Cox1971}, temprature in regions where [OIII] is dominant can be estimated. [OIII] is the main cooling line in the optical for temperature of $10^5$ K.
+
+\OHPobjectsubsection{Spectroscopy}
+
+Spectroscopy was carried out in the northeastern region of the nebula ($\text{RA} = 6^{\text{h}}18^{\text{m}}17^{\text{s}}$, $\text{Dec} = +22^\circ 41' 52''$) near a guide star bright enough (TYC~1878-1378-1) for autoguiding with the T100. Owing to the faintness of the emission, the total exposure was increased from $3\times600\text{ s}$ to $5\times600\text{ s}$ (Table~\ref{tab:t100_obs}).
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c c} 
+ \hline
+  Object & Exposure time & Airmass & Binning \\ [0.5ex] 
+ \hline\hline
+ IC 443 & $5\times600\text{ s}$ & 1,2434 & $2\times2$ \\ [1ex] 
+ \hline
+\end{tabular}
+\caption{Spectroscopic observation parameters for IC443.}
+\label{ic443:tab:t100_obs}
+\end{table}
+
+The raw spectrum was very faint, but reduction in Demetra revealed four emission lines across orders~33 and~34 (Figs.~\ref{fig:order33_ic443} and~\ref{fig:order34_ic443}).
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.95\linewidth]{images/IC443_Order33.png}
+    \caption{Reduced spectrum of IC443 (6650 to 6900~\AA).}
+    \label{ic443:fig:order33_ic443}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.95\linewidth]{images/IC443_Order34.png}
+    \caption{Reduced spectrum of IC443 (6450 to 6700~\AA).}
+    \label{ic443:fig:order34_ic443}
+  \end{minipage}
+\end{figure}
+
+Each emission line was fitted with a Gaussian profile to measure its center wavelength, width ($\text{FWHM}$), and peak amplitude. The individual fits are shown on the Fig.~\ref{fig:Ha_fit} - Fig.~\ref{fig:SII-II_fit}. Due to low statistical data in the spectra, the parameters of the fits to the lines [NII]6583, [SII]6717 and [SII]6731 have bigger uncertainty, while [NII]6549 is too faint to be detected. The parameters are shown in the Table~\ref{table:lines}.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.95\linewidth]{images/IC443_Ha_fit.png}
+    \caption{Gaussian fit to the H$\alpha$ line.}
+    \label{ic443:fig:Ha_fit}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.95\linewidth]{images/IC443_NII_fit.png}
+    \caption{Gaussian fit to the [NII] line.}
+    \label{ic443:fig:NII_fit}
+  \end{minipage}
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.95\linewidth]{images/IC443_SII6717_fit.png}
+    \caption{Gaussian fit to the [SII]6717 line.}
+    \label{ic443:fig:SII-I_fit}
+  \end{minipage}
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.95\linewidth]{images/IC443_SII6731_fit.png}
+    \caption{Gaussian fit to the [SII]6731 line.}
+    \label{ic443:fig:SII-II_fit}
+  \end{minipage}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c c c}
+ \hline
+ Line & $\lambda_{\text{rest}}$ (\AA) & $\lambda_{\text{obs}}$ (\AA) & FWHM (\AA) & Peak amp. (ADU) \\ [0.5ex]
+ \hline\hline
+ H$\alpha$ & 6562,79 & 6562,21 & 1,765 & 4,967 \\
+ \text{[S\,II]}6717 & 6716,47 & 6715,82 & 1,603 & 3,913 \\
+ \text{[S\,II]}6731 & 6730,85 & 6729,87 & 1,728 & 2,988 \\
+ \text{[N\,II]}6583 & 6583,41 & 6582,76 & 1,710 & 1,522 \\ [1ex]
+ \hline
+\end{tabular}
+\caption{Measured emission-line parameters from Gaussian fits.}
+\label{ic443:table:lines}
+\end{table}
+
+Integrating over the fitted Gaussian profiles gives the total line fluxes and relative fluxes normalized to H$\alpha = 100$ (Table~\ref{tab:line_fluxes}). These relative intensities agree broadly with measurements in a nearby area (7" ra) by Bak{\i}\c{s} et al.\ \cite{bakis2024}, who report relative fluxes near $79$ for [SII]6717 and $19$ for [NII] a few arcseconds away, compared with $71$ and $29$ measured here.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c}
+ \hline
+ Line & Flux (ADU\,\AA) & Rel. flux (H$\alpha=100$) \\ [0.5ex]
+ \hline\hline
+ H$\alpha$ & 9,33 & 100 \\
+ \text{[S\,II]}6717 & 6,68 & 71,55 \\
+ \text{[S\,II]}6732 & 5,50 & 58,90 \\
+ \text{[N\,II]}6583 & 2,77 & 29,69 \\ [1ex]
+ \hline
+\end{tabular}
+\caption{Measured emission-line fluxes and fluxes relative to H$\alpha = 100$.}
+\label{ic443:tab:line_fluxes}
+\end{table}
+
+Using the flux ratios $F(\text{[SII]6717})/F(\text{[SII]6732})$, $F(\text{H$\alpha$})/F(\text{[SII]})$, and $F(\text{H$\alpha$})/F(\text{[NII]})$, we place the object on emission-line diagnostic diagrams following Riesgo \& L\'opez \cite{riesgo2006} (Figs.~\ref{fig:diag_sii} and~\ref{fig:diag_nii}). While only [NII]6583 was detected, the H$\alpha$/[NII] can still be computed because the ratio [NII]6583/[NII]6549 is a fixed value equals to 2,92. Thanks to this correction the H$\alpha$/[NII] ratio both falls closer to the SNR zone of the diagnostic. The fact it doesn't falls perfectly could due to the low signal of our spectrums. But overall, considering the  H$\alpha$/[SII] ratio, the diagnostics confirm the SNR classification.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.95\linewidth]{images/IC443_SNR_1.jpeg}
+    \caption{Diagnostic diagram plotting $\log(\text{H$\alpha$}/\text{S[II]})$ against the [SII] diagnostic plane \cite{riesgo2006}.}
+    \label{ic443:fig:diag_sii}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.90\linewidth]{images/IC443_SNR_2.jpeg}
+    \caption{Diagnostic diagram plotting $\log(\text{H$\alpha$}/\text{[SII]})$ versus $\log(\text{H$\alpha$}/\text{[NII]})$ \cite{riesgo2006}.}
+    \label{ic443:fig:diag_nii}
+  \end{minipage}
+\end{figure}
+
+From the line ratio $F(\text{[SII]6717})/F(\text{[SII]6731}) = 1{,}215$ in Table~\ref{tab:line_fluxes}, the inferred electron density is $\approx 227\text{ cm}^{-3}$, consistent with the $100\text{--}500\text{ cm}^{-3}$ range reported for IC443 \cite{fesen1980}.
+
+From the Doppler shifts and line widths, we also derived radial velocities and velocity dispersions (Table~\ref{tab:line_kinematics}), corrected for Earth's motion and instrumental spectrograph broadening. The heliocentric radial velocities ($\approx -40\text{ km\,s}^{-1}$ mean) lie within the $-20$ to $-80\text{ km\,s}^{-1}$ ($V_{\text{LSR}}$) shocked $\text{H\,\textsc{i}}$ velocity range observed in this overlap region \cite{bakis2024}, and the line widths ($\sim 73\text{--}81\text{ km\,s}^{-1}$) match shock speeds reported for the northeast ($\approx 80\text{ km\,s}^{-1}$ in \cite{bakis2024}; $65\text{--}100\text{ km\,s}^{-1}$ in \cite{fesen1980}).
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c c}
+ \hline
+ Line & $\Delta v$ ($\text{km\,s}^{-1}$) & $\Delta v_{\text{corr}}$ ($\text{km\,s}^{-1}$) & Doppler shift ($\text{km\,s}^{-1}$) \\ [0.5ex]
+ \hline\hline
+ H$\alpha$ & 80,63 & 75,81 & $-35,11$ \\
+ \text{[S\,II]}6717 & 71,55 & 66,90 & $-37,51$ \\
+ \text{[S\,II]}6732 & 76,97 & 76,97 & $-52,15$ \\
+ \text{[N\,II]}6583 & 77,87 & 72,87 & $-38,07$ \\ [1ex]
+ \hline
+ \textbf{Mean} & \textbf{76,75} & \textbf{73,14} & \textbf{$-40,71$} \\ [0.5ex]
+ \hline
+\end{tabular}
+\caption{Measured line widths ($\Delta v$), instrumental-broadening-corrected widths ($\Delta v_{\text{corr}}$), and Doppler shifts.}
+\label{ic443:tab:line_kinematics}
+\end{table}
+
+From the width of the lines we can make the assumption the mean broadening-corrected line width $\overline{\Delta v}_{\text{corr}} = 73{,}14\text{ km\,s}^{-1}$ corresponds to two times the expansion speed $v_{\text{exp}}$. From Table~\ref{tab:line_kinematics}, we get $v_{\text{exp}} \approx \overline{\Delta v}_{\text{corr}}/2 \approx 36{,}57\text{ km\,s}^{-1}$. We can then assume the expansion speed is directly connected to the explosion of the supernova and is equal to the shocked gas velocity.
+
+Moreover, the position we selected for spectroscopy is sitting at roughly $d \lesssim 2'$ along the radius from the border of the SNR (estimated through RA and Dec on Aladin because we do not have access to a full picture of the object). Because IC~443 is not a clear circle, we rely on existing literature to estimate its radius: Lee et al.~\cite{lee2008} provide a radius of $R = 15'$ for IC~443, which implies a limb inclination angle of
+\begin{equation}
+i = \arcsin\!\left(\frac{R - d}{R}\right) \gtrsim 60^\circ.
+\end{equation}
+The deprojected shocked gas velocity is then equal to:
+\begin{equation}
+v_s = \frac{v_r}{\cos i} \gtrsim \frac{36{,}57\text{ km\,s}^{-1}}{\cos(60^\circ)} \approx 73{,}1\text{ km\,s}^{-1}.
+\end{equation}
+Using the angular radius $\theta_R = 15'$ and adopting a distance of $D \approx 1600\text{ pc}$ ~\cite{zucker2020}, the physical radius of the shell is:
+\begin{equation}
+R = D \cdot \theta_R = 1600\text{ pc} \times \left(15' \times \frac{\pi}{180 \times 60}\right) \approx 6{,}98\text{ pc} \approx 2{,}15 \times 10^{14}\text{ km}.
+\end{equation}
+Because of the expected old age of the IC443 SNR (its filaments are well dispersed), we can use the Taylor-Von-Neumann-Sedov model for blast wave. This model applies well to shockwave and shocked gas slowing down through the ISM which is the case for IC443. Substituting $v_s \gtrsim 73{,}1\text{ km\,s}^{-1}$ and $R \approx 6{,}98\text{ pc}$ ($\approx 2{,}15 \times 10^{14}\text{ km}$) into the Sedov-Taylor relation $t = \frac{2}{5}\frac{R}{v_s}$ yields a dynamical age upper limit of:
+\begin{equation}
+t \lesssim \frac{2}{5}\,\frac{2{,}15 \times 10^{14}\text{ km}}{73{,}1\text{ km\,s}^{-1}} \approx 3{,}7 \times 10^{4}\text{ yr}.
+\end{equation}
+Inclination angles higher than $60^\circ$ could result in higher shocked gas speeds and younger ages. Furthermore, because optical filaments trace slower radiative shocks driven into denser gas rather than the faster blast wave in the ambient medium, this calculation provides an upper bound on the age of IC~443 (typically estimated between $8{,}000\text{ yr}$ \cite{ustamujic2021} and $30{,}000\text{ yr}$ \cite{giordano2011}).
+
+
+
+
+\ifdefined\OHPMASTER
+\else
+\bibliographystyle{plainnat}
+\bibliography{references}
+\fi
+\OHPfinish

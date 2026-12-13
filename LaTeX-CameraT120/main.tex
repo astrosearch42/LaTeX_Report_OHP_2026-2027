@@ -1,0 +1,148 @@
+\ifdefined\OHPMASTER
+\else
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{array}
+\usepackage{caption}
+\captionsetup[table]{labelfont=bf,labelsep=period}
+
+\title{MARANA Camera}
+\author{Maxime Bertrand, Tom Chiesura}
+\date{7-12 December 2026}
+
+\begin{document}
+\maketitle
+\newcommand{\OHPfinish}{\end{document}}
+\fi
+
+\section{CameraT120}
+\subsection{Camera Marana}
+\subsubsection{Specificities}
+The camera installed at the focal plane of the T120 telescope is an Andor \href{https://andor.oxinst.com/products/scmos-camera-series/marana-scmos}{Marana 4.2B-11} (see Figure~\ref{fig:CAMERAT120_images1}), product code \texttt{MARANA-4BV11} (model 4BV11). It is a scientific monochromatic camera equipped with a back-illuminated sCMOS sensor built by \href{https://gpixel.com/public/uploads/admin/file/pdf-fb70ab79393a133347e2154f7a42a4ac.pdf}{GPixel}\footnote{First backside illuminated CMOS image sensor in the world.}. It is optimized for visible and near-infrared (VIS/NIR) wavelengths. Unlike a CCD (Charged Coupled Device), the sCMOS (scientific Complementary Metal-Oxide-Semiconductor) sensor provides fast image readout while maintaining low read noise thanks to the rolling shutter architecture.
+
+The main specifications of this model, as provided on the camera's performance
+sheet and reported by Apergis et al.~\cite{Apergis2025}, are summarized in
+Table~\ref{tab:camera-specifications}.
+
+\begin{table}[H]
+    \centering
+    \caption{Specifications and T120 operating settings of the Andor Marana CMOS camera.}
+    \label{tab:camera-specifications}
+    \begin{tabular}{
+        >{\raggedright\arraybackslash}p{0.42\textwidth}
+        >{\centering\arraybackslash}p{0.43\textwidth}
+    }
+        \hline\hline
+        \textbf{Camera} & \textbf{Andor CMOS} \\
+        \hline
+        Model & Marana-4BV11 \\
+        Chip & GSENSE400BSI \\
+        Active pixels (unbinned) & \(2048 \times 2048\) \\
+        Binning used at the T120 & \(2 \times 2\) \\
+        Image size at \(2 \times 2\) binning & \(1024 \times 1024\) \\
+        Pixel size & \(11 \times 11~\mu\mathrm{m}\) \\
+        Plate scale at \(2 \times 2\) binning & \(0.6''/\mathrm{pixel}\) \\
+        Sensor size & \(22.5 \times 22.5~\mathrm{mm}\) \\
+        Peak QE & \(95\,\%\) at \(570~\mathrm{nm}\) \\
+        Readout mode used & \(100~\mathrm{MHz}\) at 16-bit \\
+        Shutter type & Rolling shutter \\
+        Gain & \(1.12~\mathrm{e^-}/\mathrm{ADU}\) at 16-bit \\
+        Pixel well depth & \(67995~\mathrm{e^-}\) at 16-bit \\
+        Linearity & \(>99.7\,\%\) \\
+        Read noise & \(1.57~\mathrm{e^-}\) at 16-bit \\
+        Cooling temperature used at the T120 & \(-25~^\circ\mathrm{C}\) \\
+        Dark current (estimated at \(-25~^\circ\mathrm{C}\)) & \(\sim 0.74~\mathrm{e^-}/\mathrm{pixel}/\mathrm{s}\) \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The dark current is estimated from the median signal in the T120 dark frames
+with exposure times from \(0.3\) to \(130~\mathrm{s}\), acquired at
+approximately \(-25.3~^\circ\mathrm{C}\). A linear fit of signal versus
+exposure time gives approximately \(2.64~\mathrm{ADU}/\mathrm{s}\) per
+\(2 \times 2\) binned pixel. Using the 16-bit gain above and dividing by four
+sensor pixels per binned pixel gives approximately
+\(0.74~\mathrm{e^-}/\mathrm{pixel}/\mathrm{s}\). This is an estimate from the
+observing data, rather than the manufacturer's dark-current specification.
+
+The \texttt{4BV11} code identifies the back-illuminated VIS/NIR version, as
+opposed to the \texttt{4BU11} version, which is optimized for ultraviolet
+applications. The shared camera performance sheet is available
+\href{https://nuage.osupytheas.fr/s/EqCjW7qRmXXYZ5N/download}{here}. The model
+identification is also documented in the
+\href{https://andor.oxinst.com/manuals/cameras/sonamarana-11/introduction/camera_model_options.htm}{Andor
+manual on product codes}.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[c]{0.27\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/CAMERAT120_camera_back.jpg}
+        \subcaption{Back of the camera}
+        \label{fig:CAMERAT120_images1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[c]{0.27\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/CAMERAT120_master_dark_600s.jpg}
+        \subcaption{Master dark 600s image made the 8 December 2026}
+        \label{fig:CAMERAT120_images2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[c]{0.35\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/CAMERAT120_side-cut-camera.png}
+        \subcaption{Cross-sectional view of the camera showing the sensor and cooling system (source: \cite{AndorHardwareGuide})}
+        \label{fig:CAMERAT120_images3}
+    \end{subfigure}
+    \caption{Andor MARANA 4.2B-11 camera and its components}
+    \label{fig:CAMERAT120_images}
+\end{figure}
+
+\subsubsection[Sensor issues]{Sensor issues \cite{Apergis2025}}
+
+CMOS cameras exhibit amplifier glow, which may be caused by photons that are emitted by the electronics situated in the periphery of the sensor or from the excess of infrared photons emitted from the Source Follower amplifier \cite{Janesick1985}, see Figure \ref{fig:CAMERAT120_images2}. Additionally, glow structures can be associated with other electronic circuits \cite{Wang2015}. Amplifier glow can be a major issue for certain CMOS devices and can emerge as the primary noise source in low-light imaging, thereby compromising their sensitivity. The impact is particularly notable in astronomical applications using CMOS sensors, including optical \cite{Wang2020}, X-ray \cite{TownsendRose2023}, and ultraviolet \cite{Greffe2022} astronomy. One proposed approach to address amplifier glow is to deactivate electronic amplifiers that are not in use during exposure \cite{Greffe2022}.
+
+As we did not know the exact cause of the glow in our camera and had not deactivated the amplifiers, we decided to use a master dark frame (see PARTIE DE PIERRE) to correct for this effect. These master dark frames include both the glow and the dark current.
+
+\subsection{Filters}
+
+The T120 is equipped with a set of broadband and narrowband filters, mounted in a filter wheel. Table~\ref{tab:filters} summarizes the filters used in this study and their wavelength coverage.
+
+\begin{table}[H]
+    \centering
+    \caption{Wavelength specifications of the T120 telescope filters.}
+    \label{tab:filters}
+    \begin{tabular}{
+        >{\raggedright\arraybackslash}p{0.20\textwidth}
+        >{\centering\arraybackslash}p{0.38\textwidth}
+        >{\centering\arraybackslash}p{0.25\textwidth}
+    }
+        \hline\hline
+        \textbf{Filter} & \textbf{Wavelength range / central wavelength} & \textbf{Bandwidth} \\
+        \hline
+        B & \(380\mbox{--}480~\mathrm{nm}\) & \(\sim100~\mathrm{nm}\) \\
+        V & \(480\mbox{--}610~\mathrm{nm}\) & \(\sim130~\mathrm{nm}\) \\
+        R & \(560\mbox{--}680~\mathrm{nm}\) & \(\sim120~\mathrm{nm}\) \\
+        I & \(700\mbox{--}\sim1000~\mathrm{nm}\) & \(\sim300~\mathrm{nm}\) \\
+        H$\alpha$ & \(656~\mathrm{nm}\) (central) & \(3.5~\mathrm{nm}\) \\
+        \([O\,\mathrm{III}]\) & \(500~\mathrm{nm}\) (central) & \(4~\mathrm{nm}\) \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\ifdefined\OHPMASTER
+\else
+\bibliographystyle{unsrt}
+\bibliography{references}
+\fi
+\OHPfinish

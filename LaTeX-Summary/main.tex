@@ -1,0 +1,119 @@
+\ifdefined\OHPMASTER
+\else
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{float}
+
+\definecolor{primary}{HTML}{1B365D}
+\definecolor{accent}{HTML}{2B6CB0}
+\newcommand{\OHPfinish}{\end{document}}
+
+\author{TBD}
+\date{7-12 December 2026}
+
+
+\begin{document}
+\fi
+
+\section{Summary}
+
+\subsection{Contributions of imaging and spectroscopy}
+
+Understanding complex astrophysical systems requires probing both their spatial structure on the plane of the sky and their internal physical and dynamical state along the line of sight. Neither observational technique alone is sufficient; instead, imaging and spectroscopy provide orthogonal, complementary diagnostics:
+
+\subsubsection{Multi-band imagery: 2D spatial morphology and ionization structure}
+Broadband (B, V, R, I) and narrowband ($\text{H}\alpha$, $[\text{O\,\textsc{iii}}]$) imaging maps the two-dimensional projected light distribution of an astronomical target:
+\begin{itemize}
+    \item \textbf{Morphology and angular extent:} Imaging reveals the global geometry of the source (spherical shells, bipolar outflows, disks, or spiral arms) and provides precise measurements of its angular size $\theta$. When combined with distance estimates $d$, this gives physical linear dimensions ($D = d \times \theta$).
+    \item \textbf{Stellar content and ionization stratification:} Broadband filters isolate continuum sources such as central ionizing stars or stellar populations, while narrowband filters trace the spatial distribution of specific ions, highlighting excitation gradients and layered gas structures.
+    \item \textbf{Photometric calibration and target selection:} Imaging identifies regions of interest (bright rims, nuclei, HII regions) and establishes exact coordinates for follow-up spectroscopic observations.
+\end{itemize}
+
+\subsubsection{High-resolution spectroscopy: kinematics diagnostics}
+By dispersing light into individual wavelengths across orders, spectroscopy unlocks the physical conditions and internal motions of the emitting or absorbing gas:
+\begin{itemize}
+    \item \textbf{Line-of-sight kinematics:} Doppler shifts of spectral lines relative to their rest wavelengths ($\lambda_0$) yield radial velocities ($V_{\text{obs}} = c(\lambda_{\text{obs}} - \lambda_0)/\lambda_0$), which, after barycentric correction, trace systemic motion, galactic rotation, or radial shell expansion and therefore find dynamical mass or age.
+    \item \textbf{Velocity dispersion and broadening mechanisms:} Deconvolving the observed line width ($\Delta V_{\text{obs}}$) from the instrumental profile ($\Delta V_{\text{spectro}}$) isolates the intrinsic velocity dispersion ($\Delta V_{\text{corr}}$), distinguishing thermal broadening, sonic turbulence, macroscopic velocity gradients, and fast stellar winds.
+\end{itemize}
+
+\subsection{Synthesis}
+
+The true scientific value of the campaign lies in coupling imaging and spectroscopic measurements across diverse astrophysical objects:
+
+\begin{table}[h!]
+    \centering
+    \caption{Summary of how imaging and spectroscopy combine to derive key physical parameters.}
+    \label{summary:tab:synergy_summary}
+    \begin{tabular}{p{3.8cm}p{4.8cm}p{6.2cm}}
+        \toprule
+        \textbf{Derived property} & \textbf{Imaging input} & \textbf{Spectroscopic input} \\
+        \midrule
+        \textbf{3D structure \& slit targeting} & 2D morphology, identification of core, rim, or off-center regions & Spatial separation of stellar continuum/winds from extended nebular or galactic gas \\
+        \textbf{Dynamical age ($t_{\text{dyn}}$)} & Angular radius $\theta \rightarrow$ physical radius $R$ & Double-peaked line splitting $\rightarrow$ expansion velocity $v_{\text{exp}}$ ($t_{\text{dyn}} = R / v_{\text{exp}}$) \\
+        \textbf{Dynamical mass ($M_{\text{dyn}}$)} & Galactocentric radius $R$ and inclination angle $i$ & Off-center Doppler shift $\rightarrow$ rotational velocity $V_{\text{rot}}$ ($M \propto V_{\text{rot}}^2 R / G$) \\
+        \textbf{Excitation \& ionization balance} & Spatial mapping of $\text{H}\alpha$ and $[\text{O\,\textsc{iii}}]$ emission zones & Diagnostic line ratios ($[\text{N\,\textsc{ii}}]/\text{H}\alpha$, $[\text{O\,\textsc{iii}}]/\text{H}\beta$, $n_e$, $T_e$) identifying ionization sources \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\subsection{Diagnostic diagrams}
+
+To compare the physical conditions and dominant ionization mechanisms across all observed targets, our spectroscopic line ratios (red markers) are overlaid onto standard emission-line diagnostic diagrams:
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/Summary_fig1_riesgo_excitation_rouge.png}
+        \caption{Excitation diagram: $\log I(\text{H}\alpha)/I([\text{N\,\textsc{ii}}])$ vs.\ $\log I(\text{H}\alpha)/I([\text{S\,\textsc{ii}}])$.}
+        \label{summary:fig:riesgo_excitation}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/Summary_fig2_riesgo_densite_rouge.png}
+        \caption{Electron density vs.\ excitation: $I(6717)/I(6731)$ vs.\ $\log I(\text{H}\alpha)/I([\text{S\,\textsc{ii}}])$.}
+        \label{summary:fig:riesgo_density}
+    \end{subfigure}
+    \caption{Projection of the observed targets (red markers) onto the Riesgo \& L\'opez (2006) diagnostic diagrams separating planetary nebulae (PNe), $\text{H\,\textsc{ii}}$ regions, and supernova remnants (SNR).}
+    \label{summary:fig:riesgo_diagrams}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/Summary_fig3_bpt_vo87_nii_rouge.png}
+        \caption{$\log([\text{O\,\textsc{iii}}]\,\lambda 5007/\text{H}\beta)$ vs.\ $\log([\text{N\,\textsc{ii}}]\,\lambda 6583/\text{H}\alpha)$.}
+        \label{summary:fig:bpt_vo87_nii}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/Summary_fig4_bpt_vo87_sii_rouge.png}
+        \caption{$\log([\text{O\,\textsc{iii}}]\,\lambda 5007/\text{H}\beta)$ vs.\ $\log([\text{S\,\textsc{ii}}]\,\lambda\lambda 6716+6731/\text{H}\alpha)$.}
+        \label{summary:fig:bpt_vo87_sii}
+    \end{subfigure}
+    \caption{Projection of the observed targets (red markers) onto the Veilleux \& Osterbrock (1987) BPT diagnostic diagrams distinguishing photoionization by hot stars from AGN/Seyfert and shock excitation.}
+    \label{summary:fig:bpt_vo87}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/Summary_fig5_bpt_3panels_rouge.png}
+    \caption{Three-panel BPT diagnostic diagram showing $\log_{10}([\text{O\,\textsc{iii}}]/\text{H}\beta)$ against $\log_{10}([\text{N\,\textsc{ii}}]/\text{H}\alpha)$ (left), $\log_{10}([\text{S\,\textsc{ii}}]/\text{H}\alpha)$ (middle), and $\log_{10}([\text{O\,\textsc{i}}]/\text{H}\alpha)$ (right), with our sample overlaid in red across the star-forming, Seyfert/AGN, and LINER regimes.}
+    \label{summary:fig:bpt_3panels}
+\end{figure}
+
+\OHPfinish

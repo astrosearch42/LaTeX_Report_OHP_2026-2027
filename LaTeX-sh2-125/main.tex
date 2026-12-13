@@ -1,0 +1,332 @@
+\ifdefined\OHPMASTER
+\else
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.75}
+\newcommand{\OHPobjectsection}[1]{\section{#1}}
+\newcommand{\OHPobjectsubsection}[1]{\subsection{#1}}
+\newcommand{\OHPobjectsubsubsection}[1]{\subsubsection{#1}}
+\newcommand{\OHPfinish}{\end{document}}
+
+\author{TBD}
+\date{7-12 December 2026}
+
+\begin{document}
+\fi
+\OHPobjectsection{The Cocoon Nebula (SH2-125)}
+
+% ------------------------------------------------------------
+\OHPobjectsubsection{Overview}
+
+The Cocoon Nebula, also cataloged under the names IC~5146 and Sh2-125, is a diffuse nebula located in the constellation Cygnus. It shines both in emission, due to ionized gas, and in reflection, due to starlight scattered by the surrounding dust. With an apparent magnitude of about $+7$ in the visible band and an angular extent of approximately $17'$ on the sky, it is a relatively faint object, invisible to the naked eye but well suited for telescopic imaging and spectroscopy.
+
+From a physical standpoint, Sh2-125 is a relatively compact and young H\,\textsc{ii} region: a cloud of gas, mainly hydrogen, ionized by the ultraviolet radiation of a young, forming open cluster. Located at a distance of about $800 \pm 80\text{ pc}$ \citep{garcia-rojas_cocoon_2014}
+($\alpha = 21^\mathrm{h}53^\mathrm{m}29^\mathrm{s}$,
+$\delta = +47^\circ15'24''$, J2000), it lies at the eastern end of a vast filamentary molecular cloud, making it a prime laboratory for studying the early stages of star formation and the interaction between young stars and the interstellar medium.
+
+The ionization of the nebula is primarily driven by a massive central B0.5 V ionizing star BD+46$^\circ$3474 \citep{garcia-rojas_cocoon_2014} of the cluster that provides most of the complex's ionizing photons. Several characteristic structures can be distinguished in the region, notably a central emission core surrounded by an envelope, as well as the dark nebula Barnard~168 (B168), a long dark filament of dense dust.
+
+These characteristics make Sh2-125 a particularly suitable target for our study. Its spectrum exhibits numerous emission lines characteristic of low- to medium-excitation H\,\textsc{ii} regions (H$\alpha$, H$\beta$, [N\,\textsc{ii}], [S\,\textsc{ii}], as well as [O\,\textsc{iii}]). The spatial distribution of these lines should furthermore reveal the ionization stratification around the center of the cluster, as well as the differential extinction induced by the dust within the complex.
+
+% ------------------------------------------------------------
+\OHPobjectsubsection{Tracking and Data Acquisition}
+
+\paragraph{Joint preparation.}
+Before the mission, the visibility of Sh2-125 was evaluated using the online tool Staralt, which plots the object's altitude above the horizon as a function of time for the OHP site. From the observatory's latitude ($43.9^\circ$~N), Sh2-125 culminates around 17:30 at $86^\circ$ (local time) in early December. We therefore chose to observe it at the beginning of the night.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{images/sh2-125_staralt_sh2.png}
+  \caption{Staralt plot for Sh2-125.}
+\end{figure}
+
+\OHPobjectsubsubsection{Imaging (T120).}
+The images of Sh2-125 were acquired with the 120~cm telescope starting at 20:00 (local time) on December 9, 2026 ($1.14$ airmass, $61.7^\circ$ altitude). The Moon, close to its new moon phase, did not interfere with the observations, and the night of December 9 to 10, 2026 benefited from partly cloudy skies and a seeing around $3''$. The telescope was slewed to the nebula by manually adjusting it in right ascension and declination. The camera was then used in continuous acquisition mode to visualize the field in real time, and finding charts made it possible to identify the visible stars in order to confirm the pointing and center the framing on the central cluster of the nebula. A star in the field was subsequently selected for guiding: the system automatically tracked it and corrected the telescope's drifts during the exposures. Image acquisition and autoguiding were controlled using the MaxIm~DL software.
+
+The images were obtained using an Andor Marana~4.2B-11 camera equipped with an sCMOS sensor. The sensor was cooled to $-25\,^\circ$C to minimize dark current, and readout was performed in 100~MHz mode with $2\times2$ binning, yielding $1024\times1024$~pixel images. Table~\ref{tab:sh2125_poses_imagerie} summarizes the filter characteristics and exposures acquired on Sh2-125.
+
+\begin{table}[htbp]
+   \centering
+   \begin{tabular}{lccccc}
+       \toprule
+       Filter & Wavelength range & Bandwidth & Number of exposures & Exposure time & Total time \\
+       \midrule
+       R (Red) & $560$--$680$~nm & $120$~nm & 5 & $30$~s & $2$~min~$30$~s \\
+       V (Green) & $480$--$610$~nm & $130$~nm & 5 & $10$~s & $50$~s \\
+       B (Blue) & $380$--$480$~nm & $100$~nm & 5 & $10$~s & $50$~s \\
+       H$\alpha$ & $656$~nm (central) & $3.5$~nm & 5 & $180$~s & $15$~min \\
+       {[O\,\textsc{iii}]} & $500$~nm (central) & $4$~nm & 5 & $180$~s & $15$~min \\
+       \bottomrule
+   \end{tabular}
+   \caption{Filter characteristics and exposures for Sh2-125 astrophotography.}
+   \label{tab:sh2125_poses_imagerie}
+\end{table}
+
+The very short exposure times were chosen based on test exposures to avoid saturating the stars of the central cluster.
+
+The calibration images were shared among the groups that observed at T120 that night:
+\begin{itemize}
+   \item 20 bias frames (0~s exposures);
+   \item 60 dark frames ranging from 0.3 to 180~s (10 at 0.3~s, 10 at 0.5~s, 10 at 5~s, 5 at 10~s, 5 at 30~s, 10 at 60~s, and 5 at 180~s), ensuring that every Sh2-125 science image and flat-field frame has a matching dark frame of the same exposure time;
+   \item flat-field frames in each filter: 10 in B and R (0.5~s), 10 in V (0.3~s), 5 in [O\,\textsc{iii}] (5~s), and 5 in H$\alpha$ (60~s).
+\end{itemize}
+The flats were taken using a uniform light source with adjustable intensity (flat lamp), rather than the twilight sky. The calibrations from this night are recorded in the T120 observation log.
+
+\OHPobjectsubsubsection{Spectroscopy (T100).}
+Spectra were acquired on December 9, 2026 (during the night of December 9 to 10) on the T100 telescope at the Haute-Provence Observatory using the eShel III spectrograph, which records multiple orders of diffraction. Light is provided to the spectrograph through an optical fiber. Data were acquired by the ZWO QSI 2600 MM Pro camera with the Demetra software. A second camera, a ZWO ASI 114 Mini, is supposed to ensure automatic guiding. However, because the stars in the immediate target area were too faint to lock the autoguiding onto, the operator had to guide the telescope manually.
+
+The pointing started around 20h50 (local time) on December 9. The field was scanned to identify the nebula, and the center with the optical fiber was positioned on a bright part far enough from the central star. The coordinates were $\alpha = 21^\mathrm{h}53^\mathrm{m}29^\mathrm{s}$ and $\delta = +47^\circ15'24''$. Sh2-125 was observed at 20h53 with an airmass of $1.26$ (elevation of $52.8^\circ$). Data were acquired with 3 poses of 600~s; due to the faintness and size of the object, only a small part of the cloud was observed. Figure~\ref{fig:sh2125_spectro_place} shows the observed field.
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}
+   \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=0.55\textwidth]{images/sh2-125_RVB_H_OIII-cut.png}};
+   \node[anchor=north west, inner sep=8pt] at (img.north west) {\includegraphics[width=1.4cm]{images/sh2-125_compass.png}};
+   \node[anchor=south west, inner sep=8pt] at (img.south west) {\includegraphics[width=0.484\textwidth]{images/sh2-125_echelle_pc.png}};
+ \end{tikzpicture}
+ \captionsetup{justification=centering}
+ \caption{Part of sh2-125 where the spectrograph was pointed}
+ \label{fig:sh2125_spectro_place}
+\end{figure}
+
+The wavelength calibration was done with 11 poses of 2 seconds using the thorium-argon lamp, with a maximum value around $57\,000$~ADU. In addition, 25 biases were acquired, 5$\times$5~s flats and $6\times600$~s darks (same as the exposure time used for the object). The flats were done with a tungsten lamp and a blue LED (used to complete the spectrum in blue orders).
+
+The reduction actions were completed fully with Demetra, including the flats correction, wavelength calibration, and order detection. The acquired spectrum was really noisy before reduction; we forced the detection of order 34 using visual recognition of the H$\alpha$ in the object spectrum. The order detection was done for order 32 to order 47 with a primary calibration at order 34 and a secondary calibration at order 47. Most of the RMS for the calibration are around $0.01$ with an exceptional maximum at $0.264$ at order 38. The blaze correction is applied to every order but causes huge noise on the edges of several orders.
+
+% ============================================================
+\OHPobjectsubsection{Imaging}
+\OHPobjectsubsubsection{Data reduction}
+
+The 25 images of Sh2-125 were reduced using the calibrations from the night of December 9 to 10 by subtracting the matching master dark (including bias) and dividing by the filter's normalized master flat, both obtained by pixel-by-pixel median.
+
+For our broadband exposures ($10$~s in R and V, $30$~s in B), the dark frame remains dominated by the bias level: the $0.5$~s master dark averages $98.8 \pm 1.6$~ADU, and the dark current ($\approx 2.4$~ADU/s) contributes only about $24$~ADU in R and V, and $72$~ADU in B. In contrast, for the long $180$~s narrowband exposures in H$\alpha$ and [O\,\textsc{iii}], the dark current accumulates to approximately $430$~ADU, exceeding the bias level by more than a factor of four and making accurate dark subtraction essential.
+
+The main spatial correction is provided by the flat-field division (Figure~\ref{fig:sh2125_flats}): several dust rings locally reduce the sensitivity by $3$ to $5\,\%$, and a dark corner appears in the upper-right portion of the field. Vignetting remains low, below $2\,\%$ in B, V, R, and [O\,\textsc{iii}], but reaches approximately $8\,\%$ in H$\alpha$ along the right edge.
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.4\textwidth]{images/sh2-125_master_flat_R.png}
+   \caption{R-band master flat showing dust rings and a dark upper-right corner.}
+   \label{fig:sh2125_flats}
+\end{figure}
+
+Unlike bright targets whose intensity spans several orders of magnitude, Sh2-125 has a relatively low surface brightness; consequently, these few-percent flat-field corrections and dark-current subtractions are clearly visible when comparing a raw frame to its reduced counterpart, effectively removing the background gradient and dust rings across the faint outer regions of the nebula.
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.4\textwidth]{images/sh2-125_180-Ha_raw.png}
+   \includegraphics[width=0.4\textwidth]{images/sh2-125_180-Ha_reduced_align.png}
+   \caption{Single $180$~s exposure of Sh2-125 in H$\alpha$: raw frame (left) and calibrated frame after bias, dark, and flat-field corrections (right).}
+   \label{fig:sh2125_brute_reduite}
+\end{figure}
+
+\OHPobjectsubsubsection{Alignment and Stacking}
+
+Between consecutive exposures, the field drifts by 0 to 2.5~pixels due to tracking imperfections. Within each filter, all reduced exposures were therefore aligned to the first exposure of the same filter using \texttt{astroalign}~\citep{beroiz_astroalign_2020}, which detects field stars and computes the geometric transformation between images. Performing the alignment within each individual filter avoids the failures encountered in H$\alpha$ and [O\,\textsc{iii}] when aligning directly onto an R-band frame: in these narrowband filters, nebular emission dominates and the detected star patterns differ. All 25 exposures of Sh2-125 were aligned in this manner.
+
+The aligned exposures were then combined via pixel-by-pixel median stacking, which removes cosmic rays and transient artifacts affecting individual frames. The signal-to-noise ratio (SNR) is improved by a factor of approximately $1.78$ across all five filters (B, V, R, H$\alpha$, and [O\,\textsc{iii}], each comprising 5~exposures), accounting for the asymptotic efficiency of the median, which is lower than that of the mean by a factor of $\sqrt{\pi/2}$.
+
+To register the different filters relative to one another, the stacked master frames were compared: the H$\alpha$ and [O\,\textsc{iii}] stacks were already aligned to within roughly one pixel and were used as-is, whereas the remaining broadband stacks were registered onto the reference stacked frame using \texttt{astroalign}.
+
+\OHPobjectsubsubsection{Obtained Images}
+
+Figures below present the final stacked images of Sh2-125, oriented with north up and east to the left. The field of view covers $10.75' \times 10.75'$, corresponding to a physical extent of approximately $2.5 \times 2.5\text{ pc}$ at a distance of $800\text{ pc}$~\citep{garcia-rojas_cocoon_2014}.
+
+\paragraph{Broadband color composite.} To build the first color image (Figure~\ref{fig:sh2125_rvb}), the stacked Red (R), Visual/Green (V), and Blue (B) frames are assigned to the red, green, and blue channels, respectively, after aligning V and B onto R using \texttt{astroalign}. Each channel is normalized independently between its $1\text{st}$ and $99.8\text{th}$ percentiles, followed by a square-root stretch to bring out faint outer structures, and weighted using channel coefficients of $(1,1,1)$ for (R, V, B). No photometric color calibration was performed; the resulting hues are purely illustrative. The reddish glow of the nebula arises primarily from H$\alpha$ (and [N\,\textsc{ii}]) emission falling within the R band, while the bluish component traces starlight scattered by surrounding dust.
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}
+   \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=0.75\textwidth]{images/sh2-125_Reduced_RGB_image.png}};
+   \node[anchor=north east, inner sep=0, xshift=-55pt, yshift=-10pt] at (img.north east) {\includegraphics[width=1.4cm]{images/sh2-125_compass.png}};
+   \node[anchor=south west, inner sep=0, xshift=+55pt, yshift=+10pt] at (img.south west) {\includegraphics[width=0.253\textwidth]{images/sh2-125_echelle_pc.png}};
+ \end{tikzpicture}
+ \captionsetup{justification=centering}
+ \caption{Broadband R/V/B composite of Sh2-125 weighted with $(1, 1, 1)$ coefficients (T120, median stacks).}
+ \label{fig:sh2125_rvb}
+\end{figure}
+
+The main morphological features of this young H\,\textsc{ii} region are clearly visible:
+\begin{itemize}
+ \item the massive central B0.5\,V ionizing star BD+46$^\circ$3474 at the core of the young open cluster, driving the photo-ionization of the nebula;
+ \item the bright central ionized core surrounded by a more diffuse, roughly spherical emission envelope;
+ \item dark dust lanes and absorption filaments overlapping the interior of the nebula, visually illustrating the differential extinction caused by the dense dust of the surrounding molecular cloud against the bright ionized background;
+ \item the surrounding reflection nebulosity, most prominent along the outer periphery where dust scatters blue starlight;
+ \item the eastern tip of the dark molecular cloud Barnard~168 (B168), which borders and obscures the outer edge of the emission region.
+\end{itemize}
+
+\paragraph{Narrowband-enhanced composite and emission maps.} To produce a more visually balanced and detailed color representation (Figure~\ref{fig:sh2125_ha_oiii}), a second composite was constructed by blending the H$\alpha$ and [O\,\textsc{iii}] narrowband stacks ($180$~s per exposure) into the broadband channels. Adding the H$\alpha$ signal sharpens the filamentary structure of the ionized hydrogen gas, while the [O\,\textsc{iii}] component highlights the higher-excitation zone immediately surrounding the central star. As expected for a low- to medium-excitation H\,\textsc{ii} region, H$\alpha$ emission extends across almost the entire field of view, whereas [O\,\textsc{iii}] emission remains much more compact and concentrated near the central ionizing star. This spatial stratification is analyzed quantitatively in the following section.
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}
+   \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=0.55\textwidth]{images/sh2-125_RVB_H_OIII.png}};
+   \node[anchor=north east, inner sep=8pt] at (img.north east) {\includegraphics[width=1.4cm]{images/sh2-125_compass.png}};
+   \node[anchor=south west, inner sep=8pt] at (img.south west) {\includegraphics[width=0.253\textwidth]{images/sh2-125_echelle_pc.png}};
+ \end{tikzpicture}
+ \captionsetup{justification=centering}
+ \caption{Narrowband-enhanced R/V/B composite of Sh2-125 combining the broadband continuum with H$\alpha$ (red) and [O\,\textsc{iii}] (cyan), weighted to emphasize H$\alpha$ emission (T120, median stacks).}
+ \label{fig:sh2125_ha_oiii}
+\end{figure}
+
+\paragraph{Sky background.}
+Because Sh2-125 and its surrounding emission envelope fill the entire field of view, no empty sky region is available to reliably estimate the background level. Consequently, no sky background subtraction was performed during reduction. Only the minimum baseline level—estimated using the $1\text{st}$ percentile of each image—is subtracted for display purposes. The size and structural measurements presented in the following section therefore remain relative to the local nebular background.
+
+\OHPobjectsubsubsection{Analyse}
+
+\paragraph{The ionized region}
+
+The size of the nebula was computed visually. We determined a visible size of approximately 3.92', computed with the image mainly using light from the red filter. Using the distance of 800pc computed in \citet{garcia-rojas_cocoon_2014} and the angular size of the picture ($10.75' \times 10.75'$) we computed the real size of the nebula, finding a radius of 0.92pc.
+
+The measured size on our picture is consistent with the angular size that can be measured on software like Aladin.
+
+
+
+\OHPobjectsubsection{Spectroscopy}
+
+\OHPobjectsubsubsection{Emission lines}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{images/sh2-125_all_spectrum.png}
+    \caption{The reduced spectrum of sh2-125}
+    \label{fig:sh2125_spectrum}
+\end{figure}
+
+The whole spectrum is computed by Demetra software (see Figure~\ref{fig:sh2125_spectrum}). We succeed to identify 8 emission lines. We used a gaussian fit with scipy.curve\_fit to get the main parameters for each emission line, including the amplitude, the wavelength and the FWHM and the corresponding errors (Figure~\ref{fig:sh2125_all_fits}).
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{images/sh2-125_all_fits.png}
+    \caption{The 8 Gaussian fits for the sh2-125 emission lines}
+    \label{fig:sh2125_all_fits}
+\end{figure}
+
+For each emission line the fit are used to compare their wavelength to the rest wavelength in the air to compute the Doppler shift $v_{obs}$ and the dispersion velocity $\Delta V$ (see Table~\ref{tab:sh2125_raw}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Gaussian fit of the emission lines of Sh2-125 (fit uncertainties).
+  $v_\mathrm{obs}=c\,(\lambda_\mathrm{obs}-\lambda_\mathrm{ref})/\lambda_\mathrm{ref}$ is the
+  Doppler shift before any correction, and $\Delta V=c\,\mathrm{FWHM}/\lambda_\mathrm{obs}$ is
+  the observed line width, before the correction of the instrumental width.}
+  \label{tab:sh2125_raw}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccrrrr}
+    \toprule
+    Line & Order & $\lambda_\mathrm{ref}$ (\AA) & $\lambda_\mathrm{obs}$ (\AA)
+         & FWHM (\AA) & Amplitude (ADU)
+         & $v_\mathrm{obs}$ (km\,s$^{-1}$) & $\Delta V$ (km\,s$^{-1}$) \\
+    \midrule
+    H$\beta$                  & 46 & 4861.000 & $4861.345 \pm 0.010$ & $0.497 \pm 0.025$ & $1.102 \pm 0.047$ & $\phantom{-}21.278 \pm 0.924$ & $30.625 \pm 1.547$ \\
+    {[}O\,\textsc{i}{]} 5577  & 40 & 5577.339 & $5577.366 \pm 0.005$ & $0.498 \pm 0.013$ & $2.466 \pm 0.054$ & $\phantom{-0}1.468 \pm 0.654$ & $26.785 \pm 0.692$ \\
+    {[}O\,\textsc{i}{]} 6300  & 35 & 6300.300 & $6300.030 \pm 0.015$ & $0.299 \pm 0.037$ & $1.377 \pm 0.145$ & $-12.835 \pm 0.925$ & $14.247 \pm 1.757$ \\
+    {[}N\,\textsc{ii}{]} 6548 & 34 & 6548.030 & $6548.142 \pm 0.027$ & $0.640 \pm 0.068$ & $0.820 \pm 0.072$ & $\phantom{-0}5.131 \pm 1.317$ & $29.320 \pm 3.098$ \\
+    H$\alpha$                 & 34 & 6562.790 & $6562.894 \pm 0.004$ & $0.708 \pm 0.011$ & $8.110 \pm 0.104$ & $\phantom{-0}4.747 \pm 0.498$ & $32.325 \pm 0.503$ \\
+    {[}N\,\textsc{ii}{]} 6583 & 34 & 6583.410 & $6583.516 \pm 0.005$ & $0.563 \pm 0.012$ & $2.966 \pm 0.055$ & $\phantom{-0}4.810 \pm 0.509$ & $25.623 \pm 0.565$ \\
+    {[}S\,\textsc{ii}{]} 6717 & 33 & 6716.470 & $6716.759 \pm 0.030$ & $0.773 \pm 0.077$ & $0.907 \pm 0.074$ & $\phantom{-}12.912 \pm 1.660$ & $34.500 \pm 3.421$ \\
+    {[}S\,\textsc{ii}{]} 6731 & 33 & 6730.850 & $6730.940 \pm 0.062$ & $0.606 \pm 0.155$ & $0.663 \pm 0.141$ & $\phantom{-0}4.023 \pm 2.931$ & $27.009 \pm 6.901$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+We corrected the Doppler shift according to the earth velocity and rotation and the sun velocity. This radial velocity correction is computed with astropy and gives a correction of $-17.51\ km\,s^{-1}$. The corrected velocity is then : $v_{corr} = v_{obs} - 17.51\ km\,s^{-1}$. The flux is computed with $1.065 \times peak \times FWHM$. The errors of the fits report in the doppler velocity, giving Doppler errors of about 0.5 to 2.9 $km\,s^{-1}$.
+
+The velocity dispersion is calculated with the FWHM and the observed wavelength, giving a maximum value of $34.5\ km\,s^{-1}$. However, the computation of $\Delta V$ gives values around $30\ km\,s^{-1}$. The values are too close, meaning that the peaks are not resolved enough to compute a precise velocity dispersion. Moreover, four outliers in $v_{obs}$, namely H$\beta$, {[}O\,\textsc{i}{]} 5577, {[}O\,\textsc{i}{]} 6300, and {[}S\,\textsc{ii}{]} 6717, are due to a poor Gaussian fitting and a low signal-to-noise ratio for these species. For the four remaining lines with a good signal-to-noise ratio ({[}N\,\textsc{ii}{]} 6548, H$\alpha$, {[}N\,\textsc{ii}{]} 6583, and {[}S\,\textsc{ii}{]} 6731), we obtain a consistent mean observed velocity of $\langle v_{obs} \rangle = 4.68\ km\,s^{-1}$ (i.e.\ $\langle v_{corr} \rangle = -12.83\ km\,s^{-1}$) (see Table~\ref{tab:sh2125_computed}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Doppler shift corrected by $-17.51\ \mathrm{km\,s^{-1}}$ (barycentric correction),
+  line fluxes and relative fluxes (H$\alpha=100$).
+  Flux $=\sqrt{\pi/(4\ln 2)}\;A\,\mathrm{FWHM}$.}
+  \label{tab:sh2125_computed}
+  \begin{tabular}{lrrr}
+    \toprule
+    Line & $v_\mathrm{corr}$ (km\,s$^{-1}$) & Flux (ADU\,\AA) & Relative flux \\
+    \midrule
+    H$\beta$                  & $\phantom{-0}3.768 \pm 0.924$ & $0.583 \pm 0.038$ & $\phantom{0}9.537 \pm 0.658$ \\
+    {[}O\,\textsc{i}{]} 5577  & $-16.042 \pm 0.654$           & $1.308 \pm 0.044$ & $21.412 \pm 0.842$ \\
+    {[}O\,\textsc{i}{]} 6300  & $-30.345 \pm 0.925$           & $0.439 \pm 0.071$ & $\phantom{0}7.185 \pm 1.173$ \\
+    {[}N\,\textsc{ii}{]} 6548 & $-12.379 \pm 1.317$           & $0.559 \pm 0.077$ & $\phantom{0}9.151 \pm 1.271$ \\
+    H$\alpha$                 & $-12.763 \pm 0.498$           & $6.109 \pm 0.123$ & $100.000$ \\
+    {[}N\,\textsc{ii}{]} 6583 & $-12.700 \pm 0.509$           & $1.776 \pm 0.051$ & $29.074 \pm 1.021$ \\
+    {[}S\,\textsc{ii}{]} 6717 & $\phantom{0}-4.598 \pm 1.660$ & $0.746 \pm 0.096$ & $12.214 \pm 1.586$ \\
+    {[}S\,\textsc{ii}{]} 6731 & $-13.487 \pm 2.931$           & $0.428 \pm 0.142$ & $\phantom{0}7.001 \pm 2.332$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Line flux ratios compared with the values expected for a photoionized H\,\textsc{ii} region.}
+  \label{tab:sh2125_ratios}
+  \begin{tabular}{lll}
+    \toprule
+    Ratio & Measured & Expected \\
+    \midrule
+    {[}N\,\textsc{ii}{]} 6583/6548            & $3.177 \pm 0.446$  & $\simeq 3$           \\
+    {[}S\,\textsc{ii}{]} 6717/6731            & $1.745 \pm 0.622$  & $0.44$--$1.45$   \\
+    $\log$\,(H$\alpha$/{[}N\,\textsc{ii}{]}) (6583+6548) & $0.418 \pm 0.019$  & $0.2$--$0.8$ \\
+    $\log$\,(H$\alpha$/{[}S\,\textsc{ii}{]}) (6717+6731) & $0.716 \pm 0.064$  & $0.6$--$1$   \\
+
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\OHPobjectsubsubsection{Line Ratio Diagnostics}
+
+Table~\ref{tab:sh2125_ratios} summarizes the measured emission-line flux ratios and compares them against the expected values for a photoionized H\,\textsc{ii} region.
+
+\paragraph{Atomic transition check ([N\,\textsc{II}] $\lambda 6583/\lambda 6548$).}
+Both [N\,\textsc{ii}] lines originate from the same upper energy level, so their flux ratio is independent of the local gas properties. We measured a value of $3.177 \pm 0.446$, close to the theoretical ratio, validating our spectral extraction and line fitting.
+
+\paragraph{Photoionization diagnostic (H$\alpha$/[N\,\textsc{II}] and H$\alpha$/[S\,\textsc{II}]).}
+In photoionized H\,\textsc{ii} regions around hot stars, low-ionization forbidden lines remain weak compared to H$\alpha$. We found $\log$(H$\alpha$/[N\,\textsc{ii}]) $= 0.418 \pm 0.019$ and $\log$(H$\alpha$/[S\,\textsc{ii}]) $= 0.716 \pm 0.064$. This corresponds to the HII region determined by \citet{riesgo_revised_2006}.
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.4\textwidth]{images/sh2-125_photoionization.png}
+   \caption{Photoionization diagnostic for sh2-125 (source : \cite{riesgo_revised_2006})}
+   \label{fig:sh2125_photoionization}
+\end{figure}
+
+
+\OHPobjectsubsubsection{Ionized region and spectral type}
+
+The HII region is ionized by the nearest stars. We can try to retrieve the spectral type from the ionization photon flux $Q_0$~\citep{martins_new_2005}. $Q_0$ can be computed from the spectral lines. The two [SII] transition are connected to the same ground state and start from close upper level, which means that their ratio will be almost unsensitive to the temperature.
+
+    % [S II] line ratio
+\begin{equation}
+  R = \frac{F\left([\mathrm{S\,\textsc{ii}}]6716\right)}
+           {F\left([\mathrm{S\,\textsc{ii}}] 6731\right)}
+\end{equation}
+
+We found R = $1.745 \pm 0.622$ > $1.5$. Our computed value is out of bound, we failed to compute an electron density. We can however assume that we are in the low density regime. The literature \citep{garcia-rojas_cocoon_2014} gives a an electron density $n_e = 100\ \mathrm{cm^{-3}}$. It assumes a temperature of 6500K, lower than the 10000K we used as hypothesis for calculation.
+
+
+\ifdefined\OHPMASTER
+\else
+\bibliographystyle{plainnat}
+\bibliography{references}
+\fi
+\OHPfinish
+

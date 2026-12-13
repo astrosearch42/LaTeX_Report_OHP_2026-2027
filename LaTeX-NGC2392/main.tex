@@ -1,0 +1,569 @@
+\ifdefined\OHPMASTER
+\else
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{bm}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{multicol}
+\usepackage{lipsum}
+\usepackage{makecell}
+\usepackage{float} 
+\usepackage{booktabs} 
+\newcommand{\OHPobjectsection}[1]{\section{#1}}
+\newcommand{\OHPobjectsubsection}[1]{\subsection{#1}}
+\newcommand{\OHPobjectsubsubsection}[1]{\subsubsection{#1}}
+\newcommand{\OHPfinish}{\end{document}}
+
+\author{TBD}
+\date{7-12 December 2026}
+
+\begin{document}
+\fi
+
+\ifdefined\OHPMASTER
+\else
+\let\OHPstandaloneref\ref
+\renewcommand{\ref}[1]{\OHPstandaloneref{ngc2392:#1}}
+\fi
+
+%%% INTRODUCTION %%%
+
+\OHPobjectsection{NGC 2392}
+\OHPobjectsubsection{Introduction}
+
+The NGC 2392 nebula, also called the Eskimo Nebula due to its form, is a bipolar, double-shelled planetary nebula located in the constellation Gemini. It is mostly visible during autumn and winter, and its apparent magnitude of around 9 makes it invisible to the naked eye. It is composed of a very bright and warm central star surrounded by ionized gas; like other planetary nebulae, it consists primarily of hydrogen and helium, and a double envelope consisting of two concentric shells of gas, ejected in succession by the dying star and sculpted by fast stellar winds.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{images/NGC2392_image_intro.png}
+\caption{NGC 2392 Nebula}
+\label{ngc2392:fig:ex}
+\end{figure}
+
+
+%%% IMAGING %%%
+
+\OHPobjectsubsection{Imaging}
+
+\OHPobjectsubsubsection{Reduction, alignment and stacking}
+
+The raw images were processed with a Python pipeline. For each exposure time, a master dark was computed as the median of the corresponding dark frames. Each raw image was then reduced using the master dark with the same exposure time and the master flat of the corresponding filter:
+\[
+I_{\mathrm{reduced}} = \frac{I_{\mathrm{raw}} - D_{\mathrm{master}}}{F_{\mathrm{master}}}
+\]
+No separate bias subtraction was applied, since the bias level is already included in the dark.
+
+For each filter, the reduced images were registered on the first image of the series using the \texttt{astroalign} package. 
+Finally, the median-stacked images of the different filters were aligned on a common reference in order to build the colour composite.
+
+\OHPobjectsubsubsection{Comparison between H$\alpha$ and R}
+
+Our observations were carried out with four filters: R, V, [O\,III] and H$\alpha$. The exposure times used for each filter are given in Table~\ref{tab:exposure_times}. 
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exposure time per image and number of images for each filter.}
+  \label{ngc2392:tab:exposure_times}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Filter} & \textbf{Exposure time (s)} & \textbf{Number of images} \\
+    \midrule
+    H$\alpha$ & 60 & 3 \\
+    {[O\,III]} & 60 & 3 \\
+    R & 30 & 3 \\
+    V & 30 & 3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+No blue filter was used. Instead, the [O\,III] filter was assigned to the blue channel of the colour composite. The H$\alpha$ filter is not related to the red channel: it is a narrowband filter centred on the H$\alpha$ emission line at 656.3~nm, a wavelength that also lies within the broader R band.\\
+
+The H$\alpha$ filter therefore mainly isolates the light emitted by ionized hydrogen depending on its bandwidth. The R filter collects this emission as well as other lines and the continuum over a much wider wavelength range, including more light from the central star. Comparing the two images thus helps to distinguish the emission of the gas from other sources of light. \\
+
+\begin{figure}[H]
+    \centering
+    \captionsetup{justification=centering}
+
+        \includegraphics[width=0.9\linewidth]{images/NGC2392_image_R_vs_Halpha_agrandi.png}
+    \caption{Comparison of NGC~2392 in the R filter (left) and the H$\alpha$ filter (right).}
+    \label{ngc2392:fig:r_halpha}
+\end{figure}
+
+
+The R and H$\alpha$ images are compared in Figure~\ref{fig:r_halpha}. The nebula as a whole appears brighter with respect to stars in H$\alpha$ than in R. This can be explained by the narrow bandwidth of the H$\alpha$ filter, and blocks most of the light emitted over a continuous range of wavelengths (the continuum), which comes mainly from the central star. 
+
+\OHPobjectsubsubsection{Images and color composite}
+
+Figure~\ref{fig:raw_processed} compares an image of NGC~2392 before and after processing. The processed image is displayed on a logarithmic gray scale, with pixel values ranging from 214 to 6660.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{images/NGC2392_image_raw_ra_dec.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.51\linewidth}
+\centering
+
+\includegraphics[width=0.96\linewidth]{images/NGC2392_image_processed_2_ra_dec.png}
+
+\end{minipage}
+\caption{NGC~2392: raw image (left) and processed image (right).}
+\label{ngc2392:fig:raw_processed}
+\end{figure}
+
+A color composite was then built by assigning the H$\alpha$, V, and OIII filters to the red, green, and blue channels, respectively (Figure~\ref{fig:rgb}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/NGC2392_image_RGB_ra_dec.png}
+    \caption{Colour composite of NGC~2392.}
+    \label{ngc2392:fig:rgb}
+\end{figure}
+
+\OHPobjectsubsubsection{Structure}
+
+The double-shell structure of NGC 2392 described in the introduction can be recognized in our image (Figure~\ref{fig:rgb}). The central star is clearly visible at the center of the nebula. It is surrounded by a first, inner halo. Further out, the gas forms a well-defined, nearly circular outer shell, which shows the extent reached by the material ejected by the star.
+
+\OHPobjectsubsubsection{Angular and physical size}
+
+The SIMBAD database gives a parallax of the object of p = 0.5451 \textit{mas}. With p in arcseconds, the distance in parsecs is simply
+\[
+    d = \frac{1}{p}.
+\]  
+Here p = 0.5451 \textit{mas} = 0.5451 $10^{-3}$ \textit{arcsec}, which gives
+\[
+    d = \frac{1}{0.5451 \times 10^{-3}} \approx 1835~\mathrm{pc}.
+\]
+
+This value is consistent with the distance of $2000 \pm 170$~pc found in the literature\footnote{Source: Wikipedia, \textit{Eskimo Nebula}, \url{https://en.wikipedia.org/wiki/Eskimo_Nebula}.}.\\
+
+We can now calculate the physical size of the nebula, assumed to be circular. To calculate it, we use the small-angle approximation :
+\\
+\begin{equation}
+    tan(X)\sim X = \frac{D}{d}
+\end{equation}
+
+with D the diameter of the nebula estimated round, and X the angular size of the nebula (in radians) given by \begin{equation}
+    X = N \times{x}
+\end{equation} ($x$ is the angular size of one pixel in radians and $N$ is the number of pixels corresponding to the diameter of the nebula). \\
+
+For the T120, $x = 0,686 arcsec = 3.33\times10^{-6}$~rad and we have $N = 78$.  So we have: 
+\begin{equation}
+    X = 78 \times{3,33\times10^{-6}} = 2,574\times 10^{-4} ~rad
+\end{equation}
+
+And finally we can get the size of the nebula D:
+
+\begin{equation}
+    D = X \times d = 2,574\times10^{-4}\times1835~ \sim ~0,47~ pc ~\sim 1,457\times 10^{13} \; km
+\end{equation}
+
+We can also get the radius of the nebula:
+
+\begin{equation}
+    R = \frac{D}{2}=  7,3\times 10^{12} \; km
+\end{equation}
+
+
+
+%%% SPECTRO %%%
+
+\OHPobjectsubsection{Spectroscopy}
+
+\OHPobjectsubsubsection{Spectrometer}
+
+On Tuesday, December 9, 2026, at 2 AM, the nebula NGC 2392 was observed in the sky thanks to the spectrometer of the T100 telescope. The eShelIII spectrometer extracted data with an entrance fiber angular size equal to 1.8" . Knowing that the nebula angular diameter is around X=47" and that the fiber was centered on the star, not the whole nebula was observed. However, the line of sight crosses both star and envelope. Thanks to that, we could get different data about its kinematic and electrons excitation. The nebula was observed 3 times with a 600s exposure time at 02:17:00. In Fig.{\ref{fig:spectro_example}} is plotted an example of one of the images, showing the diffraction orders corresponding to different wavelength ranges. \\
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{images/NGC2392_Spectro_diffraction.png}
+\caption{Example spectroscopy}
+\label{ngc2392:fig:spectro_example}
+\end{figure}
+
+The data reduction, spectral order extraction, and wavelength calibration was done using Demetra software (cf Part data reduction for spectroscopy). To reduce the images, we used 7 darks with 600s exposure time taken the same night, and also the calibration, flats, and bias also measured the same night. Fig.\ref{fig:ex33}, \ref{fig:ex34}, \ref{fig:ex38}, \ref{fig:ex45}, \ref{fig:ex48} show the reduced spectra in the ordres where emission lines were detected. \\
+
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/NGC2392_spectro_output33.png}
+    \caption{Order 33: [SII] 6716 and [SII] 6731, barely visible above the background noise}
+    \label{ngc2392:fig:ex33}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/NGC2392_spectro_output34.png}
+    \caption{Order 34: [NII] 6548, $H_\alpha$ 6563 the central line and [NII] 6583 and }
+    \label{ngc2392:fig:ex34}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/NGC2392_spectro_output38.png}
+    \caption{Order 38: HeI 5876}
+    \label{ngc2392:fig:ex38}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/NGC2392_spectro_output45.png}
+    \caption{Order 45:[OIII] 4959 and [OIII] 5007}
+    \label{ngc2392:fig:ex45}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/NGC2392_spectro_output48.png}
+    \caption{Order 48: HeII 4685 and [OIV] 4632}
+    \label{ngc2392:fig:ex48}
+\end{figure}
+
+All the spectra obtained correspond to the spectra from the enveloppe and the star, on the line of sight to the star's center. Thus, the star contributes to the spectra by emitting in some wavelengths. The star in the center of the NGC 2392 nebula is a very hot star of spectral type O6f that is distinguished precisely by strong emission lines in its spectrum. The letter f indicates the presence of intense emission lines due to ionized helium (He II). With a surface temperature of around 40,000 to 44,000 K, the star expels a very high-speed envelope of gas. It is this extended, ionized stellar wind that generates its characteristic emission lines. Overall, the star produces a very intense, continuous blue spectrum, accompanied by broad stellar emission lines (He II, N III). The star’s ultraviolet radiation ionizes the surrounding gas, producing very sharp and intense nebular emission lines, dominated by doubly ionized oxygen [O III] and the hydrogen Balmer series ($H_\alpha$). \\
+
+Furthermore, the envelope of gas surrounding the star is expanding outward from it. From the point of view of the observer, the envelope located in front of the star is moving toward the telescope, and therefore the wavelength observed is lower; it is blue-shifted. On the contrary, the cloud behind the star moves away from the observer and is therefore red-shifted (seen with higher wavelengths). This phenomenon can be observed in the emission lines in the spectra that are doubled: one red-shifted component and one blue-shifted component. In the case of a nebular line where the central star also contributes, an emission line with three peaks is observed (e.g., [O III]). 
+
+
+
+
+\OHPobjectsubsubsection{Gaussian fit}
+
+The idea here is to fit each line to get the central wavelength, the line width (FWHM ), and the line flux. However, as shown before, each line behaves quite differently and can be fitted in different ways. Depending on the contribution from the star, and the nebula (blue-shifted or redshifted), some visible lines have 1, 2 or 3 velocity components. Therefore, we fitted each line with either a simple Gaussian, a double, or a triple, extracting for each of them the data wanted. The first component is the blue-shifted one, the second component is the one from the star, and the third component is the red-shifted emission from the back of the nebula. Gaussian fit results are listed in Fig.\ref{fig:G1}, Fig.\ref{fig:G2} and Fig.\ref{fig:G3}. \\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/NGC2392_spectro_outputHeII.png}
+    \caption{Simple gaussian fit for the HeII line (1 velocity components)}
+    \label{ngc2392:fig:G1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/NGC2392_spectro_outputNIId.png}
+    \caption{Double gaussian fit for the [NII]6548 line (2 velocity components)}
+    \label{ngc2392:fig:G2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/NGC2392_spectro_outputOIII.png}
+    \caption{Triple Gaussian fit for the [OIII]5007 line (3 velocity components)}
+    \label{ngc2392:fig:G3}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.05\linewidth]{images/NGC2392_spectro_tableau spectro.png}
+    \caption{Table of spectrographic analysis with Gaussian fits.}
+    \label{ngc2392:fig:tab}
+\end{figure}
+
+\OHPobjectsubsubsection{Doppler shift velocity}
+
+We could then calculate the Doppler shift velocity for each spectral line, defined by:
+
+\begin{equation}
+v = \frac{\lambda_{obs}-\lambda_{rest}}{\lambda_{rest}} \times c 
+\end{equation}
+
+% Attention on ne parle pas de redshift dans la galaxie !! 
+
+With $\lambda_{obs}$  being the fitted centroid, $\lambda_{rest}$ the rest wavelength, and c the speed of light, set at $3\times10^5$ km/s. \\
+
+
+As explained before, the various velocity components are categorized according to their provenance to compare the Doppler shift. The first velocity component are the blue-shifted lines coming from the envelope moving towards us, the second velocity component is the stellar emission and the third velocity component correspond to the red-shifted emission, coming from the back of the envelope. \\
+
+To estimate the expansion velocities, we substracted the barycentric velocity of NGC2392 from Astropy the same day at the same observation time, and we get:  
+
+\begin{equation}
+    v_{bary}=7.202304017913164 km / s
+\end{equation}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{images/NGC2392_spectro_tableau_doppler_shift_envelope.png}
+    \caption{Doppler shift for the nebula envelope: first and third velocity component. The star velocity is estimated by calculating the mean value between the two velocity components. The radial velocity of the star obtained is then compared to the one available in the Simbad website with the barycentric correction.}
+    \label{ngc2392:fig:DopplerE}
+\end{figure}
+
+We can see that values cof Doppler shifts for each component agree between different lines, except for the [OIII] lines that behave differently. \\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\linewidth]{images/NGC2392_spectro_tableau_doppler_shift_star.png}
+    \caption{Doppler shift for the central star: second velocity component that correspond to the star velocity. The radial velocity of the star obtained is then compared to the one available in the Simbad website with the barycentric correction.}
+    \label{ngc2392:fig:DopplerS}
+\end{figure}
+
+We can observe on Tab.\ref{fig:DopplerS} that the the most consistent value of the star velocity is the one calculated with th He II line, certainly because the star is strongly emitting in this wavelenght and the envelop doesn't.
+
+
+
+
+%  We can then calculate the mean Doppler shift velocity among the [OIII], [NII], $H\alpha$, [SII], HeI, HeII, [NIII], and [OIV] velocities: 
+
+% \begin{equation}
+%     <v>\;\sim \;70km/s
+% \end{equation}
+
+
+
+
+\OHPobjectsubsubsection{Expansion velocity}
+
+From the Doppler shift tables from the first and third velocity component, we can get the expansion velocity of the nebula. With the 2 components of the [NII]6583 line and the 2 components of the [OIII] 5007 line we get: \\
+
+\begin{equation}
+    V_{exp\;NII 6583}=\frac{v_{[NII]6583}(red\;shifted) - v_{[NII]6583}(blue\;shifted)}{2}=75.87 \;\; km/s
+\end{equation}
+
+
+
+\begin{equation}
+    V_{exp\;[OIII] 5007}=47,63 \;\; km/s
+\end{equation}
+
+This might be due to the fact that the [OIII] emission region is not located at the same place, concentrated in the inner, high-excitation region rather than the outer fringe.  \\
+
+
+
+
+\OHPobjectsubsubsection{Observed broadening $\Delta V _{obs}$}
+
+To correct the observed broadening $\Delta V _{obs}$ from the Gaussian fit presented before:
+
+\begin{equation}
+\Delta V_{obs}= <c \times \frac{FWHM_{obs}}{\lambda_{rest}}>
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.67\linewidth]{images/NGC2392_spectro_tableau_delta_V_envelope.png}
+\caption{Observed broadening $\Delta V _{obs}$ for the envelope lines.}
+\label{ngc2392:fig:dvE}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.50\linewidth]{images/NGC2392_spectro_tableau_delta_V_star.png}
+\caption{Observed broadening $\Delta V _{obs}$ for the star lines.}
+\label{ngc2392:fig:dvS}
+\end{figure}
+
+Therefore, with Tab.\ref{fig:dvE} and Tab.\ref{fig:dvS} we get 3 different broadening $\Delta V _{obs}$ for each velocity components. 
+
+\OHPobjectsubsubsection{Correction for spectrograph broadening}
+
+
+Moreover, to correct the spectrometer broadening, we extracted the velocity broadening of an unresolved spectral line $\Delta V_{spectro}$ (instrumental broadening) from the spectrometer parameters (cf data reduction spectro part) with the formula:
+
+\begin{equation}
+\Delta V_{spectro}= <\frac{c}{R}> = <c \times \frac{FWHM_{spectro}}{\lambda_{rest}}>
+\end{equation}
+
+Measuring $FWHM_{spec}$ on a few Thorium-Argon lines of high signal-to-noise and R, the spectrograph resolution. \\
+
+For the first velocity component:
+\begin{equation}
+\Delta V_{spectroI}= 28,105 \;\; km/s
+\end{equation}
+
+For the second velocity component:
+\begin{equation}
+\Delta V_{spectroII}= 28,77 \;\; km/s
+\end{equation}
+
+For the third velocity component :
+\begin{equation}
+\Delta V_{spectroIII}= 27.2 \;\; km/s
+\end{equation}
+
+\OHPobjectsubsubsection{Intrinsic velocity dispersion}
+
+Finally, we can calculate the intrinsic velocity dispersion of all emitting gas along the line of sight and inside the spectrograph entrance hole defined as:
+
+\begin{equation}
+\Delta V_{cor}= \sqrt{<\Delta V_{obs}>^2-\Delta V_{spectro}^2}
+\end{equation}
+
+For the first velocity component (blue-shifted envelope):
+\begin{equation}
+\Delta V_{corI}=\sqrt{81.72^2-28.105^2}= 76.73 \;\; km/s
+\end{equation}
+
+For the second velocity component (star):
+\begin{equation}
+\Delta V_{corII}=\sqrt{72.52^2-28.77^2}= 66.57 \;\; km/s
+\end{equation}
+
+
+For the third velocity component (red-shifted envelope):
+\begin{equation}
+\Delta V_{corIII}=\sqrt{69.07^2-27.2^2}= 63.49 \;\; km/s
+\end{equation}
+
+$\Delta V_{cor}$ stems from several broadening mechanisms, including the divergence, the internal velocity gradients and the sonic turbulence:
+
+\begin{equation}
+    \Delta V_{cor}^2 = \Delta V_{div}^2 + \Delta V_{grad}^2 + \Delta V_{sound}^2
+\end{equation}
+
+Furthermore, we can neglect the divergence term:
+
+\begin{equation}
+    \frac{\Delta V_{div}}{V_{exp}}=\frac{\theta^2}{2}=\frac{\frac{V_{rad}}{V_{exp}}^2}{2}
+\end{equation}
+
+With $X$ the entrance fiber angular size equal to 1.8" and D the star angular diameter Y equal to 47" and:
+
+\begin{equation}
+    tan(\theta)=\frac{Y}{X}\sim \theta
+\end{equation}
+
+Therefore we get a very small and negligible value:
+
+\begin{equation}
+    \frac{\Delta V_{div}}{V_{exp}}=\frac{\frac{1.8}{47}^2}{2} \sim 7,3 \times 10^{-4}
+\end{equation}
+
+For the the sonic turbulence we use the next formula: 
+
+\begin{equation}
+    \Delta V_{sound} = 2.35 \times \sqrt{\frac{kT}{mH}}
+\end{equation}
+
+
+
+With k the Boltzmann (k= \(1,380\,649 \times 10^{-23}\text{ J}\cdot\text{K}^{-1}\)) constant, $T\sim10^4K$ and mH the hydrogen mass ( $m_H$=\(1,6735 \times 10^{-27}\text{ kg}\)): 
+
+\begin{equation}
+    \Delta V_{sound} \sim 20\; km/s
+\end{equation}
+
+Finally, we can get the value of the gradient component which is the dominant parameter of the velocity dispersion. \\
+
+% We can then compare this value with the projection effects in a spherically expanding bubble :
+
+% %the thermal broadening, sonic turbulence, unresolved rotation, the projection effects in a spherically expanding bubble, and the internal velocity gradients (shocks, wind acceleration, etc.).
+
+% \begin{equation}
+%     \Delta V_{cor} < 2\times V_{exp} = 156,68 \; km/s
+% \end{equation}
+
+% This confirms that the nebula bubble is expanding spherically. \\
+
+% And we also have:
+
+% \begin{equation}
+%     \Delta V_{cor} < V_{exp} = 78,34 \; km/s
+% \end{equation}
+
+% This means that there are internal velocity gradients within the nebula (wind acceleration). \\
+
+\OHPobjectsubsubsection{Distinguishing between SNR, HII, PN}
+
+We can calculate the flux ratio between the [NII] 6548 and the [NII] 6583 lines and we get the corresponding ratio that corresponds well to the constant ratio of Einstein A coefficients (equal to 3): 
+
+
+\begin{equation}
+\frac{F_{[NII] 6583}}{F_{[NII] 6548}}=3,08
+\end{equation}
+
+
+
+We also computed the ratio between the third $H_{\alpha}$ velocity component flux and the sum of the two [SII] lines of the third velocity component flux, and we get:
+
+\begin{equation}
+\frac{F_{H_{\alpha}}}{F_{[SII]}}=318
+\end{equation}
+
+And:
+
+\begin{equation}
+log(\frac{F_{H_{\alpha}}}{F_{[SII]}})=2.5
+\end{equation}
+
+In addition, we computed the ratio between the two third components of the [SII] lines:
+
+\begin{equation}
+\frac{F_{[SII] 6717}}{F_{[SII] 6731}}= Ratio_{SII}=0,79
+\end{equation}
+
+This ratio leads to the electronic density $n_e$ that reach the high-density limit:
+
+\begin{equation}
+    n_e=\frac{Ratio_{SII}-1.49}{5.62-12.8\times Ratio_{SII}}\times 10^{4} = \frac{0,79-1.49}{5.62-12.8\times 0,79}\times 10^{-4}=1,6\times 10^{3} cm^{-3}
+\end{equation}
+
+
+\begin{equation}
+\frac{F_{H_{\alpha}}}{F_{[NII]}}=19,64
+\end{equation}
+
+And: 
+
+\begin{equation}
+log(\frac{F_{H_{\alpha}}}{F_{[NII]}})=1,29
+\end{equation}
+
+
+
+
+Comparing the results to the article Riesgo \& Lopez 2006 (Fig.\ref{fig:graphe}), we can concluded that we are distant from [HII] regions and SNRs, but the object is close to the category of planetary nebulae (PNe), which is logical.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{images/NGC2392_spectro_graphe.png}
+\caption{Riesgo \& Lopez 2006 figure with blue point for the calculated ratio.}
+\label{ngc2392:fig:graphe}
+\end{figure}
+
+
+%\subsection{Temperature diagnostic using[O III ] line triplet}
+
+
+%%% AGE OF THE NEBULA %%%
+
+
+\OHPobjectsubsection{Estimating the age of the nebula}
+
+With the image of NGC 2392, we were able to extract the size of the nebula, and thanks to spectroscopy, we could get the expansion velocity of the nebula. With those two parameters, we are able to estimate the age of the so-called Eskimo Nebula. It is called the kinematic age (calculated by dividing the nebula’s physical radius R by its expansion velocity $V_{exp}$) and the study of the central star or the associated stellar population. \\
+
+
+Using two different expansion velocity from the velocity components (cf spectroscopy part) of the [NII] 6583 and the [OIII] 5007 line we get:
+
+\begin{equation}
+    Age_{NGC\;2392}([NII] 6583) = \frac{R}{V_{exp}} =  \frac{7,3\times 10^{12} km}{75.87\;km/s}=9,62 \times 10^{10} s = 3\;048 \;years
+\end{equation}
+
+\begin{equation}
+    Age_{NGC\;2392}([OIII] 5007) = \frac{R}{V_{exp}} =  \frac{7,3\times 10^{12} km}{47,63\;km/s}=1.53 \times 10^{11} s = 4\;856 \;years
+\end{equation}
+
+Compared to the literature, the age obtained here is a bit lower than the one we should expect (around 10,000 years old)\footnote{Source: Wikipedia, \textit{Planetary Nebula}, \url{https://en.wikipedia.org/wiki/Planetary_Nebula}.}. This can be due to the measurement uncertainties in the imaging and spectroscopic parts. Nevertheless, our result is of the same order of magnitude as the expected value, which shows that our measurements are consistent with the literature.
+
+
+
+\OHPfinish

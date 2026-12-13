@@ -1,0 +1,657 @@
+\ifdefined\OHPMASTER
+\else
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[round,authoryear]{natbib}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{3pt}
+
+\author{TBD}
+\date{7-12 December 2026}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.75}
+\let\oldincludegraphics\includegraphics
+\renewcommand{\includegraphics}[2][]{%
+  \IfFileExists{#2}{\oldincludegraphics[#1]{#2}}{%
+    \IfFileExists{../LaTeX-M42/#2}{\oldincludegraphics[#1]{../LaTeX-M42/#2}}{%
+      \fbox{\parbox[c][3cm][c]{0.42\textwidth}{\centering\small Missing image:\\
+      \texttt{\detokenize{#2}}}}}}}
+\begin{document}
+\newcommand{\OHPfinish}{\end{document}}
+\newcommand{\OHPobjectsection}[1]{\section{#1}}
+\newcommand{\OHPobjectsubsection}[1]{\subsection{#1}}
+\newcommand{\OHPobjectsubsubsection}[1]{\subsubsection{#1}}
+\newcommand{\OHPobjectsubparagraph}[1]{\paragraph{#1}}
+\fi
+% ============================================================
+%  M42.tex  —  to be included in the main file with \input{M42}
+%  Packages required in the preamble of the main file:
+%  \usepackage{amsmath}
+% ============================================================
+
+\OHPobjectsection{The Orion Nebula (M42)}
+
+% ------------------------------------------------------------
+\OHPobjectsubsection{Presentation of the object}
+
+The Orion Nebula, also catalogued as M42,
+NGC~1976, Sh2-281 and LBN~974, is a diffuse nebula located in the
+constellation of Orion, within the Orion Arm of the Milky Way. It shines
+both in emission, from its ionized gas, and in reflection, from starlight
+scattered by dust grains. With an apparent magnitude of about~4
+and an extent of nearly one degree on the sky, it is the brightest nebula
+visible to the naked eye from the northern hemisphere under a dark sky.
+
+Physically, M42 is an H\,\textsc{ii} region: a cloud of gas,
+mainly hydrogen, ionized by the ultraviolet radiation
+of young, massive stars. Located at a distance of about $488$~pc
+% TODO: give the reference, SIMBAD
+($\alpha = 05^\mathrm{h}35^\mathrm{m}17^\mathrm{s}$,
+$\delta = -05^\circ23'27''$, J2000), it is the closest region of massive
+star formation to the Earth, which makes it a privileged laboratory
+for studying the birth of stars and their interaction with the
+interstellar medium.
+
+The ionization of the nebula is mainly provided by the Trapezium cluster,
+a group of four bright stars located at its centre. The most massive
+of them, $\theta^1$~Ori~C, is an O-type star whose surface temperature
+exceeds $35\,000$~K: it supplies most of the ionizing
+photons. Several structures stand out in the nebula, in particular the
+Orion Bar, a bright ridge that marks the ionization front, where the
+ionized gas meets the molecular cloud, and the ``Fish's Mouth'', a
+dark region caused by foreground dust.
+
+These characteristics make M42 a particularly well-suited target for our
+study. Its spectrum shows many intense emission lines
+(H$\alpha$, [N\,\textsc{ii}], [O\,\textsc{iii}], [S\,\textsc{ii}], [O\,\textsc{i}]), which probe the
+kinematics and physical conditions of the gas. The spatial distribution of these
+lines should also reveal the ionization stratification around the
+exciting stars.
+
+% ------------------------------------------------------------
+\OHPobjectsubsection{Pointing and data acquisition}
+
+\OHPobjectsubparagraph{Common preparation.}
+Before the mission, the visibility of M42 was assessed with the online tool
+Staralt, which plots the altitude of the object above the horizon as a function of
+time for the OHP site. From the latitude of the observatory
+($43.9^\circ$~N), M42 never rises above $41^\circ$; it culminates
+around 1~am (local time) in early December. We therefore
+chose to observe it in the middle of the night, close to its meridian
+transit, in order to minimize the airmass. The Moon, close to
+new moon, did not hinder the observations, and the night of 7 to 8~December
+2026 had a clear sky and good seeing.
+% TODO: Staralt visibility plot of M42
+
+\OHPobjectsubparagraph{Imaging (T120).}
+The images of M42 were acquired with the 120~cm telescope at around 2:30~am
+(local time) on 8~December, with the camera described in the T120 camera section. % TODO main report: replace by Section~\ref{sec:camera_T120}
+The telescope was brought onto the nebula by
+moving it manually in right ascension and declination. The camera was
+then used in continuous acquisition mode to display the
+field in real time, and finding charts were used to identify the visible
+stars, confirm the position and centre the field on the Trapezium cluster.
+A field star was then selected for guiding: the system
+tracked it automatically and corrected the telescope drifts during the
+exposures.
+Image acquisition and autoguiding were controlled with the MaxIm~DL software.
+
+The exposure times were set using test exposures, so as to limit saturation to the cores of
+the brightest stars of the Trapezium while keeping a good signal on the nebula
+(table~\ref{tab:poses_imagerie}). The narrow-band filters H$\alpha$ and [O\,\textsc{iii}],
+whose narrower bandpass transmits less flux, required longer exposures than the
+broad-band filters B, V and R.
+
+Even with these short exposures, the cores of the brightest Trapezium stars remain saturated:
+139~pixels reach the $65\,535$~ADU plateau in a single $0.5$~s exposure in R. These pixels
+cannot be used for photometry, but they do not affect the study of the nebula.
+The calibration frames used for these images are described in the imaging data reduction
+section. % TODO main report: replace by Section~\ref{sec:reduction_imaging}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lccc}
+        \toprule
+        Filter & Number of exposures & Exposure time & Total time \\
+        \midrule
+        B, V, R              & 21 & $0.5$~s & $10.5$~s per filter \\
+        H$\alpha$, [O\,\textsc{iii}]  & 11 & 5~s       & 55~s per filter \\
+        \bottomrule
+    \end{tabular}
+    \caption{Imaging exposures taken on M42.}
+    \label{tab:poses_imagerie}
+\end{table}
+
+\OHPobjectsubparagraph{Spectroscopy (T100).}
+The spectra were obtained with the 100~cm telescope and the eShel~III
+spectrograph described in the eShel section. % TODO main report: replace by Section~\ref{sec:eshel}
+The pointing of M42
+started at 01:59 (local time). After exploring the field to
+locate the nebula, the fibre entrance was placed visually on the brightest nebular region,
+next to the Trapezium cluster, at 02:11. The coordinates displayed by the telescope were then
+$\alpha = 05^\mathrm{h}38^\mathrm{m}12^\mathrm{s}$ and
+$\delta = -05^\circ29'15''$, at an airmass of $1.67$, i.e.\ an altitude
+of about $37^\circ$. During the exposures, the chosen region was kept on the
+fibre entrance by the guiding camera, guiding on a nearby star.
+
+The acquisitions started at 02:36: a first 60~s exposure was used to
+check the signal level, followed by three 600~s exposures. These exposure times
+are much longer than in imaging, because the light collected by the fibre
+is dispersed over all the orders of the spectrum. The calibration frames and the
+reduction of the spectra are described in the spectroscopy data reduction section. % TODO main report: replace by Section~\ref{sec:reduction_spectro}
+
+% ============================================================
+\OHPobjectsubsection{Imaging}
+\OHPobjectsubsubsection{Data reduction}
+
+The 85 images of M42 were reduced with the calibrations of the night of 7 to
+8~December (see the imaging data reduction section), according to
+\begin{equation}
+    I_{\text{red}} = \frac{I_{\text{raw}} - \text{Dark}_t}{\text{Flat}_f},
+\end{equation}
+where $\text{Dark}_t$ is the master dark with the same exposure time $t$ as the image, and
+$\text{Flat}_f$ the master flat of filter $f$. Both are pixel-by-pixel medians. The darks were
+taken with the same read-out settings as the images, so $\text{Dark}_t$ contains both the bias and the
+dark current: subtracting it removes the two at once, and no separate bias subtraction is needed.
+The flats were treated in the same way: each flat was first corrected by the master dark of its
+own exposure time, $\text{Flat} - \text{Dark}_{t_\text{flat}}$ (and not only by the bias), then
+normalized by its median, and the normalized flats of each filter were median-combined.
+
+The dark subtraction is the first correction applied to every image. For our short exposures,
+it is dominated by the bias: the master bias is $98.3 \pm 1.0$~ADU, while the dark current,
+measured from the difference between the master darks and the master bias, is only
+$\approx 2.2$~ADU/s. It adds about 0.6~ADU in the 0.5~s exposures (B, V, R), giving a 0.5~s
+master dark of $98.8 \pm 1.6$~ADU, and about 11~ADU in the 5~s exposures (H$\alpha$ and
+[O\,\textsc{iii}]). The flat field then corrects the pixel-to-pixel and large-scale variations of
+the sensitivity. The master flats and their analysis (dust rings, vignetting) are presented in the imaging data reduction section. % TODO main report: add Section~\ref{sec:reduction_imaging}
+
+
+Figure~\ref{fig:brute_reduite} compares a raw R exposure with the same exposure after
+reduction. At first sight the two images look almost identical, because each one is displayed
+with its own stretch (1st to 99.5th percentile), which hides the additive offset. The pixel values,
+however, show what the reduction changes:
+\begin{itemize}
+  \item \emph{Offset removal.} The master dark (99~ADU) represents 58\,\% of the median pixel
+        value of the raw frame (170~ADU) and 85\,\% of its faintest pixels. In the faint
+        north-east corner, the level drops from 113~ADU in the raw frame to 14~ADU after
+        reduction. The contrast between the bright nebula and the faint regions (ratio of the
+        95th to the 5th percentile) thus increases from about 5 to about 30: only the reduced
+        frame gives intensities proportional to the nebular flux, as required for the
+        [O\,\textsc{iii}]/H$\alpha$ ratio maps and the isophote measurements.
+  \item \emph{Flat-field correction.} The flat corrections, of a few percent (see the imaging
+        data reduction section), are invisible on M42 at this display scale, because the
+        nebula varies by much more than a few percent from one pixel to the next. They still
+        matter for the faint outer regions, where they are comparable to the variations measured
+        in the ratio maps.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]{images/M42_R_brute.png}
+    \includegraphics[width=0.48\textwidth]{images/M42_R_reduite.png}
+    \caption{A $0.5$~s exposure in R: raw (left) and reduced (right). North up, east left; field of view $10.75' \times 10.75'$.}
+    \label{fig:brute_reduite}
+\end{figure}
+
+\OHPobjectsubsubsection{Alignment and stacking}
+
+Between two exposures, the field shifts by 0 to 2.5~pixels because of
+tracking imperfections. Within each filter, all the reduced exposures were therefore
+registered onto the first exposure of the same filter with \texttt{astroalign}, which
+detects the stars in the field and computes the transformation between the images.
+Aligning within a single filter avoids the failures encountered in H$\alpha$
+and [O\,\textsc{iii}] when aligning directly onto an R image: in these
+narrow-band filters, the nebular emission dominates and the detected stars are
+no longer the same. All 85 exposures were thus aligned.
+
+The aligned exposures were then combined by a pixel-by-pixel median, which
+removes cosmic rays and defects present in a single exposure. For $N$
+exposures, a mean would improve the signal-to-noise ratio by a factor $\sqrt{N}$; the median is
+less efficient by a factor $\sqrt{\pi/2} \approx 1.25$, so the gain is $\sqrt{N}/1.25$: about 3.7 in
+B, V and R ($N = 21$) and 2.6 in H$\alpha$ and [O\,\textsc{iii}] ($N = 11$).
+
+To superimpose the filters, the stacked images were compared. For the ratio maps, the H$\alpha$ and [O\,\textsc{iii}] stacks were already aligned to about one pixel and were used as they were, while the B, V and R stacks were registered onto each other with \texttt{astroalign}, which works between these broad-band filters because they show the same stars. The colour image, which combines narrow- and broad-band filters, required a different method, described below.
+
+\OHPobjectsubsubsection{Resulting images}
+
+Figures~\ref{fig:rvb} and~\ref{fig:ha_oiii} show the final stacks, oriented north up and east left. The field covers $10.75' \times 10.75'$, i.e.\ about $1.5 \times 1.5$\,pc at 488\,pc.
+
+\OHPobjectsubparagraph{Colour image.} The composite image of figure~\ref{fig:rvb} combines the H$\alpha$ stack in the red channel, the [O\,\textsc{iii}] stack in the green channel and the V stack in the blue channel. With this choice, each colour traces a different component: the hydrogen-ionized gas (red), the highly ionized gas (green) and the stellar continuum (blue), since the V band is dominated by starlight outside the bright nebula. \texttt{astroalign} fails between these filters, because different stars dominate in the narrow and broad bands. The [O\,\textsc{iii}] and V stacks were therefore registered onto H$\alpha$ by measuring the offset of the centroids of the 25 brightest stars: it is small, $(\Delta y, \Delta x) = (-0.61, 0.94)$\,px for [O\,\textsc{iii}] and $(-0.89, 1.03)$\,px for V. Each channel is then normalized independently between its 1st and 99.8th percentiles, and a square root is applied to bring out the faint regions. No photometric colour calibration was performed: the hues are only indicative.
+
+The image shows the ionization stratification directly. The central region around the Trapezium appears green-white, where [O\,\textsc{iii}] is strong; the Orion Bar and the outer nebula, in particular south-east of the Bar, appear red, where H$\alpha$ dominates and [O\,\textsc{iii}] is weak. The stars appear blue, because their continuum contributes much more to the broad V band than to the narrow-band filters.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{images/M42_Ha_OIII_V.png}
+  \caption{M42 as a colour composite (T120, median stacks): H$\alpha$ in red, [O\,\textsc{iii}] in green and V in blue. North up, east left; field of view $10.75' \times 10.75'$ ($1.5 \times 1.5$\,pc at 488\,pc).}
+  \label{fig:rvb}
+\end{figure}
+
+The main structures of the H\,\textsc{ii} region can be recognized:
+\begin{itemize}
+  \item the Trapezium cluster at the centre ($\theta^1$\,Ori), source of the ionizing radiation;
+  \item the Orion Bar, a bright, straight ionization front south-east of the Trapezium, oriented NE--SW;
+  \item the bright stars of the $\theta^2$\,Ori group, south-east of the Bar;
+  \item the ``Fish's Mouth'', a dark dust bay north-east of the Trapezium, which separates the central part from the nebulosity further north;
+  \item diffuse filaments extending to the north-west and to the south.
+\end{itemize}
+
+\OHPobjectsubparagraph{Narrow-band images.} Figure~\ref{fig:ha_oiii} compares the H$\alpha$ and [O\,\textsc{iii}] stacks (5\,s per exposure). Both images are displayed with the same stretch as the colour image. The H$\alpha$ emission extends over almost the whole field, with many filaments. The Orion Bar appears very sharply. The [O\,\textsc{iii}] emission is more compact, centred on the Trapezium, and the Bar is much less pronounced. This difference is analysed quantitatively in the next section.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{images/M42_Ha_OIII.png}
+  \caption{M42 in the H$\alpha$ (left) and [O\,\textsc{iii}] (right) filters, median stacks, displayed in grey levels. North up, east left; field of view $10.75' \times 10.75'$.}
+  \label{fig:ha_oiii}
+\end{figure}
+
+\OHPobjectsubparagraph{Sky background.} The nebula fills the whole field: no free sky area is available to estimate the background. No background subtraction was therefore performed. The minimum level is only removed for display, using the 1st percentile of each image. The size measurements of the next section are therefore relative to the local background of the nebula.
+
+\OHPobjectsubsubsection{Analysis}
+
+\OHPobjectsubparagraph{Size of the ionized region.} The extent of the nebula was measured by fitting elliptical isophotes to the H$\alpha$ and [O\,\textsc{iii}] stacks, with the \texttt{isophote} module of \texttt{photutils} (affiliated with \texttt{astropy}). The ellipses are centred on the Trapezium; their ellipticity and orientation are left free. Saturated pixels are masked and stars are rejected by $3\sigma$ clipping along each ellipse. The edge of the nebula is defined as the isophote where the profile drops fastest, i.e.\ where the slope $\mathrm{d}\ln I/\mathrm{d}\ln a$ is largest in absolute value, $a$ being the semi-major axis. This drop marks the ionization front. We derive an equivalent radius $R = \sqrt{ab} = a\sqrt{1-e}$, where $b$ is the semi-minor axis and $e$ the ellipticity (figure~\ref{fig:isophotes}).
+
+The size in pixels is converted with the plate scale of the T120, computed from the camera and telescope parameters given in the T120 camera section:
+\begin{equation}
+  s = 206265\,\frac{p\,b_{\text{in}}}{f} = 206265 \times \frac{11\,\mu\text{m} \times 2}{7200\,\text{mm}} = 0.630''/\text{px},
+\end{equation}
+where $p$ is the pixel size, $b_{\text{in}}$ the binning and $f$ the focal length. We then convert to parsecs with $d = 488$\,pc. The uncertainty combines the difference between the isophotes adjacent to the edge (about 10\,\%) and the uncertainty on the plate scale (2\,\%).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/M42_isophotes_superposes.png}
+  \caption{Top: edge isophote (red) on the H$\alpha$ (left) and [O\,\textsc{iii}] (right) stacks; the cross marks the Trapezium. North up, east left; field of view $10.75' \times 10.75'$. Bottom: H$\alpha$ (red) and [O\,\textsc{iii}] (green) isophotal profiles superimposed, each normalized to its core intensity, as a function of the semi-major axis; the dashed lines indicate the edges, where the slope is steepest.}
+  \label{fig:isophotes}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lcccc}
+    \toprule
+    Filter & $a$ (px) & $e$ & $R$ (px) & Diameter \\
+    \midrule
+    H$\alpha$ & 259 & 0.36 & $208 \pm 20$ & $4.36'$ \,=\, $0.62 \pm 0.06$\,pc \\
+    {[O\,\textsc{iii}]} & 214 & 0.30 & $179 \pm 17$ & $3.76'$ \,=\, $0.53 \pm 0.05$\,pc \\
+    \bottomrule
+  \end{tabular}
+  \caption{Edge isophote of M42 in each filter: semi-major axis $a$, ellipticity $e$, equivalent radius $R$ and diameter ($d = 488$\,pc).}
+  \label{tab:taille}
+\end{table}
+
+The superimposed isophotal profiles (figure~\ref{fig:isophotes}, bottom), normalized to their core intensity, show the structure of the nebula in both filters: a bright core of nearly constant intensity over the first $\sim 40$\,px around the Trapezium, a gradual decline, then a steep drop at the edge, followed by the slower decrease of the faint outer nebulosity. The two profiles are almost identical in the inner region, and separate at the edge: the [O\,\textsc{iii}] profile drops earlier ($a = 2.25'$ against $2.72'$ for H$\alpha$) and faster (logarithmic slope $-3.3$ against $-2.2$), then remains below the H$\alpha$ profile in the outer nebula. The boundary of the O$^{2+}$ zone is therefore both smaller and sharper than that of the H$^+$ zone. The edge ellipses (figure~\ref{fig:isophotes}, top) follow the bright region well; they are elongated along the NW--SE direction, the Orion Bar bounding the H$\alpha$ ellipse to the south-east (table~\ref{tab:taille}).
+
+The H$\alpha$ result is consistent with the literature: the bright Huygens Region measures about $5'$, i.e.\ 0.7\,pc at 440\,pc \citep{ODell2010}. The comparison is made in angular size, which does not depend on the adopted distance.
+
+\OHPobjectsubparagraph{Ionization stratification.} The [O\,\textsc{iii}] region is about 15\,\% smaller than the H$\alpha$ region (table~\ref{tab:taille}). This goes in the expected direction: producing O$^{2+}$ requires photons above 35\,eV, whereas 13.6\,eV is enough to ionize hydrogen. The most energetic photons therefore do not reach as far from the Trapezium, and the O$^{2+}$ zone remains nested inside the H$^+$ zone. The difference between the two sizes is, however, only about $1.2\sigma$ and is not sufficient on its own to establish the stratification.
+
+The map of the [O\,\textsc{iii}]/H$\alpha$ ratio (figure~\ref{fig:rapports}, left) reveals it much more clearly. Both filters have the same exposure time. The faintest background (20\,\% of the pixels) and the saturated areas are masked. The map shows three regions:
+\begin{itemize}
+  \item a plateau of high ionization ($\log \approx -0.3$) centred on the Trapezium and extending to the north-west;
+  \item a sharp drop of the ratio along the Orion Bar, which confirms that it is the ionization front; other fronts of the same kind appear to the north and south-west;
+  \item a ratio about 5 times lower ($\log \approx -0.9$) south-east of the Bar, around $\theta^2$\,Ori. This region is probably ionized by $\theta^2$\,Ori\,A, an O9.5\,V star at 34\,600\,K, with $Q(\text{H}) = 3.6\times10^{48}$\,s$^{-1}$ \citep{ODell2017}. It is cooler than $\theta^1$\,Ori\,C ($T_{\text{eff}} = 39\,000 \pm 1000$\,K, \citealt{SimonDiaz2006}), and its radiation therefore produces little O$^{2+}$.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/M42_rapport_OIII_Ha.png}
+  \end{minipage}\hfill
+  \begin{minipage}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/M42_rapport_BV.png}
+  \end{minipage}
+  \caption{Maps of $\log_{10}$([O\,\textsc{iii}]/H$\alpha$) (left) and $\log_{10}$(B/V) (right). The colour scale goes from red (low ratio) to blue (high ratio); white areas are masked (faint background, saturation). North up, east left; field of view $10.75' \times 10.75'$.}
+  \label{fig:rapports}
+\end{figure}
+
+\OHPobjectsubparagraph{B/V map.} Figure~\ref{fig:rapports} (right) also shows the map of the B/V ratio. In stellar photometry, the B$-$V index is used to estimate the temperature, because a photosphere emits a continuum close to a black body, whose slope between B and V depends on $T$. Conversely, when the temperature of a source is known, its observed B$-$V gives the reddening by dust, $E(B-V) = (B-V)_\text{obs} - (B-V)_0$, hence the extinction. Neither use applies directly to our map, for three reasons:
+\begin{itemize}
+  \item The light of M42 is not a thermal continuum: it is dominated by emission lines. The B band contains H$\beta$ and H$\gamma$, the V band the [O\,\textsc{iii}]\,4959/5007 lines. The B/V ratio therefore depends on the relative intensities of these lines, set by the ionization, the density and the abundances, and not on a Planck shape. The electron temperature of the gas can only be measured with line ratios of a single ion, for example [O\,\textsc{iii}]\,4363/5007, hence with spectroscopy.
+  \item The images are neither flux-calibrated nor corrected for extinction. Dust reddening lowers B/V regardless of any temperature.
+  \item For the Trapezium stars, which are O-type, B$-$V saturates around $-0.3$ above about $2\times10^4$\,K and no longer distinguishes temperatures. These stars are moreover saturated in our images.
+\end{itemize}
+To compare the different parts of the nebula, we measured the median of $\log(\mathrm{B/V})$ in six circular regions of 25\,px (16$''$) radius, shown in figure~\ref{fig:regions_bv} and listed in table~\ref{tab:regions_bv}. The statistical error on each median is about 0.001\,dex; the dispersion inside each region (0.02 to 0.05\,dex) reflects the real structure of the nebula.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lccc}
+    \toprule
+    Region & $\log(\mathrm{B/V})$ & Dispersion & B/V \\
+    \midrule
+    North of the Trapezium & $-0.263$ & 0.018 & 0.546 \\
+    North                  & $-0.248$ & 0.026 & 0.565 \\
+    Orion Bar              & $-0.214$ & 0.047 & 0.611 \\
+    Fish's Mouth           & $-0.212$ & 0.033 & 0.614 \\
+    South-east ($\theta^2$\,Ori) & $-0.183$ & 0.024 & 0.657 \\
+    West                   & $-0.163$ & 0.016 & 0.687 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Median B/V ratio (in ADU/ADU, not flux-calibrated) in six regions of radius 25\,px, from the reddest to the bluest.}
+  \label{tab:regions_bv}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{images/M42_regions_BV.png}
+  \caption{Map of $\log_{10}$(B/V) with the six regions used in table~\ref{tab:regions_bv} (circles of radius 25\,px). North up, east left; field of view $10.75' \times 10.75'$.}
+  \label{fig:regions_bv}
+\end{figure}
+
+The reddest regions are the north of the Trapezium and the north of the field, where dark dust lanes cross the nebula. The Orion Bar and the Fish's Mouth are intermediate; the Bar also shows the largest dispersion, because it contains both the bright ionization front and dust. The bluest regions are the west and the south-east, in the fainter outer parts of the nebula, where starlight scattered by dust, which is bluer than the nebular emission, probably contributes more, or where the extinction is lower. The full range is $\Delta\log(\mathrm{B/V}) = 0.10$\,dex, i.e.\ $\Delta(B-V) = 2.5 \times 0.10 = 0.25$\,mag. If this difference were entirely due to dust, it would correspond to a differential reddening $\Delta E(B-V) \approx 0.25$\,mag, hence $\Delta A_V = R_V\,\Delta E(B-V) \approx 1.4$\,mag with the value $R_V \approx 5.5$ of Orion \citep{Bertoldi1996}. This is only an upper limit, since part of the variation comes from the changing line content of the bands.
+
+The blue discs around the Trapezium and $\theta^2$\,Ori\,A are artefacts caused by saturation and by PSF differences between filters. The vertical stripes at the bottom of the field are also instrumental.
+
+\OHPobjectsubparagraph{Ionizing flux of the Trapezium.} We now estimate $Q(\text{H})$, the number of hydrogen-ionizing photons (energy above 13.6\,eV, i.e.\ $\lambda < 912$\,\AA) emitted per second by the stars of the Trapezium. These photons cannot be observed directly, as they are absorbed by the gas, but they can be counted through the size of the region they ionize. We treat the H$\alpha$ region as a Strömgren sphere whose radius is the measured equivalent radius: $R = 0.31 \pm 0.03$\,pc ($2.18'$). This radius is close to the projected distance between the Trapezium and the Bar. At equilibrium, each ionizing photon emitted is balanced by a recombination in the ionized volume:
+\begin{equation}
+  Q(\text{H}) = \frac{4}{3}\pi R^3\, n_e^2\, \alpha_B,
+\end{equation}
+with $\alpha_B = 2.6\times10^{-13}$\,cm$^3$\,s$^{-1}$ (case B, $T_e = 10^4$\,K). The electron density cannot be measured from the images; we use the value derived from the [S\,\textsc{ii}]\,6716/6731 doublet in the spectroscopic analysis (Section~\ref{spectro}), $n_e = (2.5 \pm 0.25)\times10^{3}$\,cm$^{-3}$. We obtain:
+\begin{equation}
+  Q(\text{H}) \approx (5.9 \pm 2.1) \times 10^{48}\ \text{photons\,s}^{-1}, \qquad \log Q = 48.77 \pm 0.15,
+\end{equation}
+where the uncertainty combines those on $R$ (29\,\% on $Q$, since $Q \propto R^3$) and on $n_e$ (20\,\%, since $Q \propto n_e^2$). At the ionization front, this corresponds to a flux of $Q/(4\pi R^2) \approx 5.2 \times 10^{11}$\,photons\,cm$^{-2}$\,s$^{-1}$.
+
+Our value is consistent with the literature:
+\begin{itemize}
+  \item estimates of the ionizing flux of $\theta^1$\,Ori\,C, the star that dominates the ionizing radiation of the Trapezium, range from $7.4\times10^{48}$\,s$^{-1}$ \citep{ODell2017} to $1.3\times10^{49}$\,s$^{-1}$ \citep{SimonDiaz2006}; our value is slightly lower, but compatible with the lower estimate within the uncertainties;
+  \item \citet{Bertoldi1996} apply the same reasoning to a 23\,GHz radio map, whose brightness falls to 25\,\% of the peak at $2.1'$ from $\theta^1$\,Ori\,C. They obtain a recombination rate of $9.5\times10^{48}$\,s$^{-1}$, of the same order as our result.
+\end{itemize}
+The same authors estimate, however, that about 64\,\% of the ionizing photons are absorbed by dust, which brings the flux actually emitted to about $2.6\times10^{49}$\,s$^{-1}$. The $Q$ obtained with the Strömgren method measures the photons absorbed by the gas, and is therefore a lower limit on the flux emitted by the stars, which explains why our value lies at the bottom of the published range.
+
+\OHPobjectsubparagraph{Equivalent spectral type.} This flux can be associated with a spectral type, using the calibration of O dwarf stars by \citet{Martins2005}, theoretical $T_{\text{eff}}$ scale (table~\ref{tab:martins}).
+
+\begin{table}[!htb]
+  \centering
+  \begin{tabular}{lccc}
+    \toprule
+    Type & $T_{\text{eff}}$ (K) & $\log L/L_\odot$ & $\log Q_0$ (s$^{-1}$) \\
+    \midrule
+    O5.5\,V & 40\,062 & 5.41 & 49.11 \\
+    O6\,V   & 38\,151 & 5.30 & 48.96 \\
+    O6.5\,V & 36\,826 & 5.20 & 48.80 \\
+    O7\,V   & 35\,531 & 5.10 & 48.63 \\
+    O7.5\,V & 34\,419 & 5.00 & 48.44 \\
+    \midrule
+    M42 (this work, $d = 488$\,pc) & & & $48.77 \pm 0.15$ \\
+    M42 (this work, $d = 390$\,pc) & & & $48.48 \pm 0.15$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Ionizing flux of O dwarf stars according to \citet{Martins2005}, compared with our measurement.}
+  \label{tab:martins}
+\end{table}
+
+With $d = 488$\,pc, our value $\log Q = 48.77 \pm 0.15$ corresponds to an O6.5\,V star, and to any type between O7\,V and O6\,V within the uncertainty. $\theta^1$\,Ori\,C is classified O7\,V; its spectrum is variable, and some studies give a type between O5 and O7 \citep{Menten2007}. Its effective temperature, $39\,000 \pm 1000$\,K \citep{SimonDiaz2006}, is however that of a typical O5.5--O6\,V star in the calibration of \citet{Martins2005}. Our result lies between these two estimates and is compatible with both within its uncertainty.
+
+This identification remains indicative, for four reasons:
+\begin{itemize}
+  \item $Q \propto n_e^2$: the result depends strongly on the electron density. For $n_e = 10^3$\,cm$^{-3}$ we would find $\log Q = 48.0$, and for $n_e = 10^4$\,cm$^{-3}$, $\log Q = 50.0$. An error of a factor of 2 on $n_e$ shifts the result by about two subtypes;
+  \item $Q \propto d^3$: with the distance of 390\,pc from recent parallaxes (see below), $\log Q$ drops to $48.48$, i.e.\ an O7--O7.5\,V star;
+  \item the absorption of ionizing photons by dust leads to an underestimate of $Q$, so the actual type is earlier;
+  \item $Q$ measures the flux of the whole Trapezium, even though $\theta^1$\,Ori\,C provides most of it.
+\end{itemize}
+
+\OHPobjectsubparagraph{Adopted distance.} We adopted $d = 488$\,pc. This value is close to the historical distance of $480 \pm 80$\,pc, derived from the proper motions of masers \citep{Genzel1981}. More recent parallaxes place M42 significantly closer: $414 \pm 7$\,pc from VLBI \citep{Menten2007}, $388 \pm 5$\,pc \citep{Kounkel2017} and $386 \pm 3$\,pc with Gaia DR2 \citep{Kounkel2018}. Physical sizes scale as $d$ and the ionizing flux as $d^3$. At 390\,pc, we would thus obtain an H$\alpha$ diameter of 0.50\,pc and $\log Q \approx 48.5$ (table~\ref{tab:martins}).
+
+\OHPobjectsubparagraph{Limitations.}
+\begin{itemize}
+  \item The size depends on the criterion chosen for the edge. The steepest-slope criterion is physically motivated, but two adjacent isophotes sometimes have almost the same slope: depending on the \texttt{photutils} version, the [O\,\textsc{iii}] edge moves from $a = 214$ to 236\,px, a difference of about 10\,\%, which remains compatible with the quoted uncertainty.
+  \item The ratios were computed in ADU/ADU, without flux calibration. Their relative variations across the field are reliable, but not their absolute values. A calibration would be possible: with field stars of known B and V magnitudes for B/V, and with the filter transmission curves or the [O\,\textsc{iii}]/H$\alpha$ ratio measured spectroscopically for the narrow-band map.
+  \item The H$\alpha$ filter probably includes the [N\,\textsc{ii}]\,6548/6583 lines, which are enhanced at the ionization front. This accentuates the drop of the [O\,\textsc{iii}]/H$\alpha$ ratio at the Bar.
+  \item M42 is not a sphere: it is an H\,\textsc{ii} region open on one side, on the surface of the Orion molecular cloud. $\theta^1$\,Ori\,C lies about $0.15$\,pc in front of the main ionization front \citep{ODell2017}. Moreover, the density is not uniform and dust absorbs part of the ionizing photons. The $Q$ obtained is therefore an order-of-magnitude estimate.
+\end{itemize}
+
+\OHPobjectsubsection{Spectroscopy analysis} \label{spectro}
+
+\OHPobjectsubsubsection{Spectra and observed lines} \label{observed lines}
+
+We chose an order range from 30 to 48, which restricts our wavelength coverage to 4600-7600 \AA. Within this range, and using the reference catalogue \footnote{\url{https://ycopin.pages.in2p3.fr/inSpec/data.htm}}, we successfully identified a total of 13 lines belonging to the wavelengths: $\mathrm{H}_\beta\,\lambda 4861$, $[\mathrm{O\,III}]\,\lambda 4959$, $[\mathrm{O\,III}]\,\lambda 5007$, $[\mathrm{O\,I}]\,\lambda 5577$, $[\mathrm{O\,I}]\,\lambda 6300$, $[\mathrm{S\,III}]\,\lambda6312$, $[\mathrm{N\,II}]\,\lambda 6549$, $\mathrm{H}_\alpha\,\lambda 6563$, $[\mathrm{N\,II}]\,\lambda 6583$, $\mathrm{He\,I}\,\lambda 6678$, $[\mathrm{S\,II}]\,\lambda 6717$, $[\mathrm{S\,II}]\,\lambda 6730$, and $[\mathrm{Ar\,III}]\,\lambda 7136$. [See Figure \ref{lines}]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/M42_spectrum_orders.png}
+    \caption{Processed spectra of the M42 nebula with Demetra, with the detected emission lines marked by red crosses}
+    \label{lines}
+\end{figure}
+
+For each line, we extracted the spectrum and performed the gaussian fit, as illustrated in Figure \ref{fit}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/M42_spectrum_fits.png}
+    \caption{Isolated spectral profiles [black dots] and Gaussian fits [red dashed lines] of the 13 observed emission lines in the M42 nebula.}
+    \label{fit}
+\end{figure}
+
+In the next section, we will present and analyze the results obtained from these Gaussian fits.
+
+\OHPobjectsubsubsection{Measured parameters} \label{measured parameters}
+
+For each spectral line, the Gaussian fit provided the FWHM, the observed wavelength $\lambda_{\mathrm{obs}}$ and the peak amplitude. The results are presented in three tables, each corresponding to some parameters.
+
+\OHPobjectsubparagraph{Velocities (Table \ref{velocity}).} The first table gives, for each line, the order in which it appears, the rest wavelength $\lambda_0$, the observed wavelength $\lambda_{\mathrm{obs}}$, the observed Doppler velocity $v_{\mathrm{obs}}$ and the barycentric velocity $v_{\mathrm{bary}}$, which is the Doppler velocity after correction. \\
+The observed Doppler velocity is computed as
+\begin{equation}
+  v_{\mathrm{obs}} = c\,\frac{\lambda_{\mathrm{obs}} - \lambda_0}{\lambda_0}
+  \label{vobs}
+\end{equation}
+It was then corrected to the solar system barycenter. The barycentric correction was computed with Python using \textit{astropy}, taking into account the OHP site location, the observation time, and the target. The value returned by the code was added to the measured Doppler velocity according to the literature:
+\begin{equation}
+  v_{\mathrm{bary}} = v_{\mathrm{obs}} + v_{\mathrm{corr}}
+  \label{eq:vbary}
+\end{equation}
+The Doppler velocity after correction $v_{\text{bary}}$ includes the barycentric velocity correction of $+3.05\,\mathrm{km\,s^{-1}}$.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Measured wavelengths and radial velocities of the observed emission lines in the M42 nebula}
+  \label{velocity}
+  \begin{tabular}{clcccc}
+    \toprule
+    Order & Line & $\lambda_0$ (\AA) & $\lambda_{\text{obs}}$ (\AA) & $v_{\text{obs}}$ ($\mathrm{km\,s^{-1}}$) & $v_{\text{bary}}$ ($\mathrm{km\,s^{-1}}$) \\
+    \midrule
+    46 & H$\beta$ & $4861.33$ & $4861.530 \pm 0.009$ & $12.3 \pm 0.6$ & $15.4$ \\
+    46 & [O\,\textsc{iii}]\,4959 & $4958.92$ & $4959.160 \pm 0.009$ & $14.5 \pm 0.5$ & $17.6$ \\
+    45 & [O\,\textsc{iii}]\,5007 & $5006.84$ & $5007.090 \pm 0.008$ & $15.0 \pm 0.5$ & $18.0$ \\
+    40 & [O\,\textsc{i}]\,5577$^{\dagger\ddagger}$ & $5577.3387$ & $5577.341 \pm 0.013:$ & $0.1 \pm 0.7:$ & $3.2:$ \\
+    36 & [O\,\textsc{i}]\,6300$^{\dagger}$ & $6300.3$ & $6300.798 \pm 0.021:$ & $23.7 \pm 1.0:$ & $26.7:$ \\
+    35 & [S\,\textsc{iii}]\,6312 & $6312.06$ & $6312.360 \pm 0.014$ & $14.2 \pm 0.6$ & $17.3$ \\
+    34 & [N\,\textsc{ii}]\,6548 & $6548.03$ & $6548.570 \pm 0.290$ & $24.7 \pm 13.3$ & $27.8$ \\
+    34 & H$\alpha$ & $6562.79$ & $6563.220 \pm 0.290$ & $19.6 \pm 13.2$ & $22.7$ \\
+    34 & [N\,\textsc{ii}]\,6583 & $6583.41$ & $6583.950 \pm 0.290$ & $24.6 \pm 13.2$ & $27.6$ \\
+    34 & He\,\textsc{i}\,6678 & $6678.15$ & $6678.350 \pm 0.290$ & $9.0 \pm 13.0$ & $12.0$ \\
+    33 & [S\,\textsc{ii}]\,6716 & $6716.47$ & $6716.830 \pm 0.027$ & $16.1 \pm 1.2$ & $19.1$ \\
+    33 & [S\,\textsc{ii}]\,6731 & $6730.85$ & $6731.220 \pm 0.027$ & $16.5 \pm 1.2$ & $19.5$ \\
+    31 & [Ar\,\textsc{iii}]\,7136 & $7135.8$ & $7136.100 \pm 0.018$ & $12.6 \pm 0.8$ & $15.7$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+$^{\dagger}$ Lines affected by significant noise in the observed spectrum.\\
+$^{\ddagger}$ Line is likely associated with atmospheric sky emission.\\
+The [O I] 5577 line is likely of atmospheric origin, as suggested by its measured radial velocity ($0.1 \pm 0.7$ km\,s$^{-1}$), which is consistent with zero within the uncertainties. Both [O I] lines are affected by significant noise in the observed spectrum. Additionally, the uncertainty on $\lambda_{\mathrm{obs}}$ accounts for both the Gaussian fitting error and the wavelength calibration RMS provided by Demetra for the corresponding spectral order.
+ 
+
+\OHPobjectsubparagraph{Line widths (Table \ref{widths}).} The second table gives the FWHM, the observed velocity width $\Delta V_{\mathrm{}}$ and the corrected velocity width $\Delta V_{\mathrm{corr}}$. \\
+The observed velocity width $\Delta V_{}$  is given by :
+\begin{equation}
+  \Delta V = \frac{\mathrm{FWHM}}{\lambda_0}\,c 
+  \label{eq:m42_dvobs}
+\end{equation}
+The corrected width is obtained by subtracting quadratically the instrumental broadening $\Delta V_{\mathrm{spectro}}$, following the procedure detailed in Section \textit{"Data reduction spectroscopy"}:
+\begin{equation}
+  \Delta V_{\mathrm{corr}} = \sqrt{\Delta V_{\mathrm{obs}}^{2} - \Delta V_{\mathrm{spectro}}^{2}} 
+  \label{eq:dvcorr2}
+\end{equation}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Measured line widths, velocity dispersions $\Delta V$ and the corrected velocity width $\Delta V_{\text{corr}}$ for the M42 nebula}
+  \label{widths}
+  \begin{tabular}{lccc}
+    \toprule
+    Line & $\mathrm{FWHM}$ (\AA) & $\Delta V$ ($\mathrm{km\,s^{-1}}$) & $\Delta V_{\text{corr}}$ ($\mathrm{km\,s^{-1}}$) \\
+    \midrule
+    H$\beta$ & $0.578 \pm 0.001$ & $35.6 \pm 0.1$ & $23.3$ \\
+    {[O\,\textsc{iii}]\,4959} & $0.483 \pm 0.001$ & $29.2 \pm 0.1$ & $11.1$ \\
+    {[O\,\textsc{iii}]\,5007} & $0.486 \pm 0.004$ & $29.1 \pm 0.2$ & $4.4$ \\
+    {[O\,\textsc{i}]\,5577$^{\dagger}$} & $0.439 \pm 0.003$ & $23.6 \pm 0.2$ & --- \\
+    {[O\,\textsc{i}]\,6300$^{\dagger}$} & $0.867 \pm 0.004$ & $41.3 \pm 0.2$ & $31.3$ \\
+    {[S\,\textsc{iii}]\,6312} & $0.646 \pm 0.001$ & $30.7 \pm 0.1$ & $19.3$ \\
+    {[N\,\textsc{ii}]\,6548} & $0.665 \pm 0.001$ & $30.4 \pm 0.1$ & $13.2$ \\
+    H$\alpha$ & $0.812 \pm 0.001$ & $37.1 \pm 0.1$ & $25.0$ \\
+    {[N\,\textsc{ii}]\,6583} & $0.695 \pm 0.001$ & $31.6 \pm 0.1$ & $15.8$ \\
+    He\,\textsc{i}\,6678 & $0.717 \pm 0.001$ & $32.2 \pm 0.1$ & $16.8$ \\
+    {[S\,\textsc{ii}]\,6716} & $0.713 \pm 0.010$ & $31.8 \pm 0.4$ & $19.2$ \\
+    {[S\,\textsc{ii}]\,6731} & $0.702 \pm 0.015$ & $31.3 \pm 0.7$ & $18.3$ \\
+    {[Ar\,\textsc{iii}]\,7136} & $0.695 \pm 0.038$ & $29.2 \pm 1.6$ & $12.1$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\OHPobjectsubparagraph{Fluxes (Table \ref{fluxes}).} The third table gives the peak amplitude $A$ [ADU], the observed flux [ADU] and the relative flux [ADU]. The observed flux is estimated as
+\begin{equation}
+  F_{\mathrm{obs}} = \mathrm{FWHM} \times A 
+  \label{eq:flux}
+\end{equation}
+and the relative flux is expressed with respect to H$\beta$:
+\begin{equation}
+  R_{\mathrm{flux}} = \frac{F_{\mathrm{obs}}(\mathrm{line})}{F_{\mathrm{obs}}(\mathrm{H}\beta)} \times 100 
+  \label{eq:m42_rflux}
+\end{equation}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Measured peak amplitudes and integrated fluxes of the emission lines, derived from the Gaussian profiles for the M42 nebula}
+  \label{fluxes}
+  \begin{tabular}{lccc}
+    \toprule
+    Line & Amplitude ($\mathrm{ADU}$) & Flux ($\mathrm{ADU\,\AA}$) & Relative flux ($\mathrm{H}\beta = 100$) \\
+    \midrule
+    H$\beta$ & $293.89 \pm 0.95$ & $180.8 \pm 0.6$ & $100.00 \pm 0.49$ \\
+    {[O\,\textsc{iii}]\,4959} & $578.32 \pm 0.22$ & $297.3 \pm 0.3$ & $164.44 \pm 0.59$ \\
+    {[O\,\textsc{iii}]\,5007} & $2081.08 \pm 0.10$ & $1076.6 \pm 8.6$ & $595.40 \pm 5.20$ \\
+    {[O\,\textsc{i}]\,5577$^{\dagger}$} & $2.06 \pm 0.10$ & $1.0 \pm 0.0$ & $0.53 \pm 0.03$ \\
+    {[O\,\textsc{i}]\,6300$^{\dagger}$} & $1.48 \pm 0.09$ & $1.4 \pm 0.1$ & $0.76 \pm 0.05$ \\
+    {[S\,\textsc{iii}]\,6312} & $6.13 \pm 0.19$ & $4.2 \pm 0.1$ & $2.33 \pm 0.07$ \\
+    {[N\,\textsc{ii}]\,6548} & $59.37 \pm 0.60$ & $42.0 \pm 0.4$ & $23.24 \pm 0.25$ \\
+    H$\alpha$ & $1401.13 \pm 1.68$ & $1211.1 \pm 1.6$ & $669.76 \pm 2.46$ \\
+    {[N\,\textsc{ii}]\,6583} & $189.84 \pm 0.10$ & $140.4 \pm 0.3$ & $77.67 \pm 0.30$ \\
+    He\,\textsc{i}\,6678 & $20.03 \pm 0.28$ & $15.3 \pm 0.2$ & $8.45 \pm 0.12$ \\
+    {[S\,\textsc{ii}]\,6716} & $17.66 \pm 0.08$ & $13.4 \pm 0.2$ & $7.41 \pm 0.11$ \\
+    {[S\,\textsc{ii}]\,6731} & $25.98 \pm 0.06$ & $19.4 \pm 0.4$ & $10.74 \pm 0.23$ \\
+    {[Ar\,\textsc{iii}]\,7136} & $154.06 \pm 0.06$ & $114.0 \pm 6.2$ & $63.03 \pm 3.45$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\OHPobjectsubsubsection{Analysis of the results}
+\OHPobjectsubparagraph{Sonic turbulence regime.}
+
+We use the corrected velocity width $\Delta V_{\mathrm{corr}}$ to investigate the turbulence regime within the M42 nebula. We first compute the thermal width of hydrogen, expressed as a FWHM so that it is comparable with $\Delta V_{\mathrm{corr}}$:
+\begin{equation}
+  \Delta V_{\mathrm{th}} = 2.355\sqrt{\frac{k_B T}{m_{\mathrm{H}}}}
+\end{equation}
+where $T = 10^{4}$~K, $k_B$ is the Boltzmann constant and $m_{\mathrm{H}}$ the hydrogen mass. This gives $\sqrt{k_BT/m_{\mathrm{H}}} \simeq 9.1~\mathrm{km\,s^{-1}}$, hence $\Delta V_{\mathrm{th}} \simeq 21.4~\mathrm{km\,s^{-1}}$.\\
+The mean of the corrected velocity widths of all the lines in Table \ref{widths} is $\langle \Delta V_{\mathrm{corr}} \rangle = 16.2~\mathrm{km\,s^{-1}}$, which is lower than the reference value $\Delta V_{\mathrm{sound}} \simeq 21.4~\mathrm{km\,s^{-1}}$ obtained for $T = 10^{4}$ K. \\The velocity dispersion is therefore smaller than the sound velocity, which indicates that the gas of M42 is in a subsonic turbulence regime.\\
+
+This result can be compared with previous studies of the Orion Nebula, which found that the turbulent velocity dispersion of the ionized gas is significantly below the sound speed, and therefore that the turbulence is subsonic \citep{Arthur2016}. Our measurements are consistent with this subsonic regime.
+\OHPobjectsubparagraph{Electron density.}
+
+We estimate the electron density from the density-sensitive ratio of the [S\,\textsc{II}] doublet,
+\begin{equation}
+  R = \frac{F([\mathrm{S\,\textsc{ii}}]\,6717)}
+  {F([\mathrm{S\,\textsc{ii}}]\,6731)}\footnotemark
+  \label{eq:Rsii}
+\end{equation}
+\footnotetext{See Sylvie Cabrie's lecture.}
+using the approximate relation valid for an electron temperature $T_e = 10^{4}$~K:
+\begin{equation}
+  n_e = \frac{R - 1.49}{5.62 - 12.8\,R}\times 10^{4}~\mathrm{cm^{-3}} 
+  \label{eq:ne}
+\end{equation}
+We measure $R = 0.69 \pm 0.018$, which gives
+\begin{equation}
+  n_e \simeq 2.5 \times 10^{3}~\pm 2.5 \times 10^{2}~\mathrm{cm^{-3}}
+\end{equation}
+
+
+
+The electron density derived from the [S\,\textsc{ii}] doublet ratio is $n_e \simeq 2.5\times10^{3}~\mathrm{cm^{-3}}$ ($R = 0.69 \pm 0.018$). This value is consistent with previous measurements in the Orion Nebula. \citet{S_nchez_2007} obtained $R = 0.683$ from the integrated spectrum of an integral field spectroscopy mosaic of $\sim 5' \times 6'$ centred on the Trapezium region. Their electron density map derived from the [S\,\textsc{ii}]\,$\lambda6717/\lambda6731$ line ratio and shown in Figure~\ref{fig:ne_map} shows that the central region around the Trapezium, where our observations were carried out, has a fairly homogeneous density of about $3\times10^{3}~\mathrm{cm^{-3}}$. Our measurement is therefore in good agreement with these results.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{images/M42_ne_map_Sanchez2007.png}
+  \caption{Electron density map of the Orion Nebula, $\log_{10} n_e$ with $n_e$ in $\mathrm{cm^{-3}}$, derived from the [S\,\textsc{ii}]\,$\lambda6717/\lambda6731$ line ratio. The axes show the offsets in right ascension and declination (arcsec) relative to the centre of the field. Adapted from Figure~3 (left panel) of \citet{S_nchez_2007}.}
+  \label{fig:ne_map}
+\end{figure}
+
+\OHPobjectsubparagraph{Identification of the galactic nebula.}
+
+The aim of this section is to determine the nature of M42, namely whether it is a planetary nebula (PN), a supernova remnant (SNR) or an H\,\textsc{ii} region. These three classes differ in their excitation conditions, and therefore in their relative line intensities.% Préambule : \usepackage{booktabs}
+
+For this purpose, we computed the ratios $\log(\mathrm{H}\alpha/[\mathrm{S\,\textsc{ii}}])$, $[\mathrm{S\,\textsc{ii}}]\,\lambda6717/\lambda6731$ and $\log(\mathrm{H}\alpha/[\mathrm{N\,\textsc{ii}}])$, whose values are listed in Table~\ref{tab:m42_ratios}.
+
+\begin{table}[H]
+  \centering
+  \caption{Diagnostic line ratios measured for M42.}
+  \label{tab:m42_ratios}
+  \begin{tabular}{lc}
+    \toprule
+    Line ratio & Value \\
+    \midrule
+    $\log(\mathrm{H}\alpha/[\mathrm{S\,\textsc{ii}}])$ & $1.567 \pm 0.006$ \\
+    $[\mathrm{S\,\textsc{ii}}]\,\lambda6717/\lambda6731$ & $0.69 \pm 0.018$ \\
+    $\log(\mathrm{H}\alpha/[\mathrm{N\,\textsc{ii}}])$ & $0.822 \pm 0.001$ \\ 
+  \end{tabular}
+\end{table}
+These values were then placed in the diagnostic diagram of Figure \ref{diagnostic}, which delimits the original zones occupied by SNRs, H\,\textsc{ii} regions and PNe.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/M42_diagnostic_diagrams.png}
+    \caption{Diagnostic diagrams used to classify M42 among galactic nebulae. Left: $\log(\mathrm{H}\alpha/[\mathrm{N\,\textsc{ii}}])$ versus $\log(\mathrm{H}\alpha/[\mathrm{S\,\textsc{ii}}])$. Right: $[\mathrm{S\,\textsc{ii}}]\,\lambda6717/\lambda6731$ versus $\log(\mathrm{H}\alpha/[\mathrm{S\,\textsc{ii}}])$, with the corresponding electron density scale on the right axis. The boxes and curves show the original zones of H\,\textsc{ii} regions, supernova remnants (SNR) and planetary nebulae (PNe), and the small dots are reference objects. The large red dot is M42 \citep[]{riesgo2006reviseddiagnosticdiagramsplanetary}}
+    \label{diagnostic}
+\end{figure}
+In both diagrams, M42 lies in the zone of planetary nebulae (PNe), away from the SNR region. This does not make M42 a planetary nebula: as a young H\,\textsc{ii} region, it is denser and more highly ionized than the evolved H\,\textsc{ii} regions of the H\,\textsc{ii} box, so its line ratios resemble those of PNe. 
+
+\OHPobjectsubsection{Conclusion}
+
+The T120 images of M42 were reduced (dark and flat-field correction), registered and median-stacked in five filters (B, V, R, H$\alpha$, [O\,\textsc{iii}]), giving images of the whole Huygens Region in which the Trapezium, the Orion Bar, the $\theta^2$\,Ori group and the Fish's Mouth are clearly identified (figures~\ref{fig:rvb} and~\ref{fig:ha_oiii}).
+
+The isophote analysis gives an equivalent diameter of $0.62 \pm 0.06$\,pc ($4.36'$) in H$\alpha$ and $0.53 \pm 0.05$\,pc ($3.76'$) in [O\,\textsc{iii}] at 488\,pc, consistent in angular size with the Huygens Region described in the literature. The [O\,\textsc{iii}] region is smaller and has a sharper edge than the H$\alpha$ region, and the [O\,\textsc{iii}]/H$\alpha$ map shows a high-ionization plateau around the Trapezium, a sharp drop along the Orion Bar and a region about five times less ionized around $\theta^2$\,Ori\,A. Together, these results reveal the ionization stratification expected in an H\,\textsc{ii} region: the O$^{2+}$ zone is nested inside the H$^+$ zone, and the Orion Bar marks the ionization front.
+
+The B/V map cannot give the temperature of the gas, since the light of the nebula is dominated by emission lines, but its variations across the field indicate a differential extinction of at most $\Delta A_V \approx 1.4$\,mag, the reddest regions coinciding with the dust lanes in the north.
+
+Treating the H$\alpha$ region as a Strömgren sphere, with the electron density measured in spectroscopy, we find an ionizing photon rate $Q(\text{H}) = (5.9 \pm 2.1) \times 10^{48}$\,s$^{-1}$ ($\log Q = 48.77 \pm 0.15$). This corresponds to an O6.5\,V star (O7--O6\,V within the uncertainty), compatible with the classification of $\theta^1$\,Ori\,C and with the published ionizing fluxes. This value is a lower limit, since dust absorbs part of the ionizing photons, and it depends strongly on the adopted distance: at the more recent distance of 390\,pc, $\log Q$ drops to 48.48 (O7--O7.5\,V).
+
+Flux-calibrating the images, using field stars for B/V and the spectroscopic line ratios for [O\,\textsc{iii}]/H$\alpha$, would turn these relative maps into absolute measurements. Adopting the parallax distance would also give a more reliable estimate of the physical size and ionizing flux of the nebula.
+
+% Spectroscopy conclusion
+The eShel spectrum of the central region of M42, over 4600--7600\,\AA, shows 13 emission lines of H\,\textsc{i}, He\,\textsc{i} and forbidden lines of [O\,\textsc{i}], [O\,\textsc{iii}], [N\,\textsc{ii}], [S\,\textsc{ii}], [S\,\textsc{iii}] and [Ar\,\textsc{iii}] (figures~\ref{lines} and~\ref{fit}). The well-measured lines give consistent barycentric velocities of about $15$--$20$\,km\,s$^{-1}$, while the [O\,\textsc{i}]\,5577 line, at zero velocity, is of atmospheric origin.
+
+After correction for the instrumental broadening, the mean line width, $\langle \Delta V_\text{corr} \rangle = 16.2$\,km\,s$^{-1}$, is below the thermal width of hydrogen at $10^4$\,K ($21.4$\,km\,s$^{-1}$): the turbulence of the ionized gas is subsonic, in agreement with \citet{Arthur2016}. The [S\,\textsc{ii}] doublet ratio, $R = 0.69 \pm 0.018$, gives an electron density $n_e \simeq (2.5 \pm 0.25) \times 10^3$\,cm$^{-3}$, consistent with the $\sim 3 \times 10^3$\,cm$^{-3}$ measured by \citet{S_nchez_2007} around the Trapezium. This density was also used to derive the ionizing flux from the imaging. Finally, in the diagnostic diagrams of \citet{riesgo2006reviseddiagnosticdiagramsplanetary}, M42 falls in the planetary nebula zone. This reflects its high density and ionization as a young H\,\textsc{ii} region, and not a different nature.
+
+\ifdefined\OHPMASTER
+\else
+\bibliographystyle{plainnat}
+\bibliography{references}
+\fi
+
+\OHPfinish

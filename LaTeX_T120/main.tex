@@ -1,0 +1,151 @@
+\ifdefined\OHPMASTER
+\else
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{wrapfig}
+\usepackage{indentfirst}
+
+\author{TBD}
+\date{7-12 December 2026}
+
+
+\begin{document}
+
+\newcommand{\OHPfinish}{\end{document}}
+\fi
+
+\section{T120}
+
+\begin{figure}[htbp]
+  \centering
+  \captionsetup{justification=centering}
+  \includegraphics[width=0.8\linewidth]{images/T120_T120.JPG}
+  \caption{General view of the T120 under the dome with the LED flat field on. \ (Author: Adélie Dupuy-{}-Junet)}
+\end{figure}
+
+\subsection{Introduction}
+
+During this week at the OHP, the T120 was one of the two telescopes we worked with. As explained in the general introduction, we used the T120 and its camera to conduct a series of imaging observations of various objects, including galaxies, nebulae and stars, over the course of three nights from December 7 to December 10. Before delving into the technical details of the camera, we must first understand the structure and operation of the telescope itself, as this will mainly determine the nature of our observation sessions.
+
+\subsection{Context}
+
+The T120 is a Newtonian telescope with a 120-cm primary mirror and an
+$f/6$ focal ratio (measured focal length: $7.2~\text{m}$). Its secondary
+mirror can rotate by $20^\circ$ around the optical axis to provide two focal
+points.
+
+Originally, this telescope had three Newtonian ports. The telescope's optical system was installed at the Paris Observatory in 1875, and it was used between 1879 and 1897. Following the decision to establish the OHP, it was refurbished and installed at St. Michel between 1941 (for the mechanics, originally by Eichens and rebuilt by Secretan) and 1942 (for the optics). After its first silvering in 1943, it was finally ready for operation. The first images were taken on August 7, 1943, and the first spectrum on July 23, 1944.
+
+Léon Foucault, the inventor of the silvered glass telescope mirror, built an 80-cm telescope in 1862---now on display in Marseille---and shortly thereafter designed a larger one, 120 cm in diameter; however, he died in 1868 before it was completed. An initial 120-cm mirror cast in 1863 by the Saint-Gobain Company and ground in 1876 by Adolphe Martin (a student of Foucault) never performed satisfactorily. It was subsequently reground by André Couder in 1931 and installed on the telescope in 1942, mounted on astatic levers. This mirror was accidentally chipped in January 1945 during its second silvering and produced poor images (it is now on display in the projection room, but the 4-cm chip is no longer visible because Couder ground a bevel along the edge). A second mirror, cast in 1877, was annealed by Saint-Gobain and cut by Couder, and replaced the first one in 1953. Since 1957, it has been regularly aluminized in the tank located in the 193-cm building and installed at the same time.
+
+Nowadays the T120 is used for about one week per month for small solar system body observations. The rest of the time, the telescope is mainly at rest or used for educational purposes.
+
+\subsection{Optical characteristics and properties}
+\vspace{1\baselineskip}
+
+\noindent
+\begin{minipage}[c]{0.6\textwidth}
+    \hspace{\parindent}Since the T120 is a Newtonian telescope, its optical and mechanical design introduces several specific constraints that directly influence both the preparation and execution of our observation runs, from light collection to image quality. In this section, we will examine its main optical properties and geometric characteristics, and, whenever possible, evaluate their practical impact from an observational standpoint in order to understand the performance limits of the instrument.
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.35\textwidth}
+  \centering
+  \includegraphics[width=0.5\linewidth]{images/T120_telescope_newton.png}
+  \captionof{figure}{Newtonian telescope diagram (source: wikipedia.org).}
+  \label{fig:newton_diagram}
+\end{minipage}
+
+\vspace{1em}
+
+\subsubsection{Diameter, Angular resolution and Seeing}
+
+The diameter of the primary mirror of the T120 is (as indicated by its name)
+$120~\text{cm}$. At a wavelength of $500~\text{nm}$, this diameter
+theoretically allows us to achieve an angular resolution of
+$\Delta\theta = 1.22\lambda/D \simeq 0.1''$.
+
+Seeing measures atmospheric turbulence and is quantified by the full width at
+half maximum (FWHM) of the point spread function (PSF). During our
+observations, the seeing ranged from approximately $2.3''$ to $5.2''$.
+
+Therefore, knowing that the seeing is much higher than the theoretical angular resolution, our observation relied much more on the atmospheric condition than on the optical instrument: the sky is the limit.
+
+\subsubsection{Focal length, \(f/D\) ratio and plate scale}
+
+For a Newtonian telescope, the focal length of the instrument is set by the
+primary mirror. On the T120, it is $7.2~\text{m}$.
+
+The focal ratio is therefore $f/D = 6$. This ratio makes the telescope
+suitable for both deep-sky and planetary observations.
+
+The plate scale is the angle on the sky, in arcseconds, corresponding to a
+distance in millimetres at the focal plane. It is given by
+$206265/f \simeq 28.6''/\text{mm}$ for the T120. Knowing the camera pixel
+size, we can then determine the angular size of each pixel in the camera
+section.
+
+\subsection{Architecture, Pointing, and Monitoring}
+
+The 120 is housed under a motorized dome to the east of the OHP site. The first thing to note here is that, although the dome and its movable shutter are motorized, observations require manually rotating the dome every 15 minutes during long observations, which reduces the automation of the process and necessitates regular monitoring.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[height=5cm, width=\textwidth, keepaspectratio]{images/T120_insidet120.JPG}
+        \captionsetup{justification=centering}
+        \caption{The primary mirror and the secondary one (upside down) inside the OTA \ (Author : Maxime Bertrand)}
+        \label{fig:ota_mirrors}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[height=5cm, width=\textwidth, keepaspectratio]{images/T120_control_room.JPG}
+        \captionsetup{justification=centering}
+        \caption{The control room \ (Author : Milo Pugeat)}
+        \label{fig:adjustment_knobs}
+    \end{subfigure}
+    \label{fig:deux_images}
+\end{figure}
+
+At the start of an observation, the instrument must be controlled manually to perform a coarse adjustment of the right ascension ($\alpha$) and declination ($\delta$) using the control knobs. An initial fine adjustment is made using a remote controller directly connected to the telescope's motors beneath the dome.
+
+Once the rough alignment is complete, a control room adjacent to the dome allows for remote control and data retrieval from the camera. Tracking can now be performed from a control screen or using software---linked with an auto-guiding camera---that serves as an interface between the observer and the telescope's various motors. From the control room, the user can perform multiple acquisitions using the various software programs that control the motors and the camera, while remaining attentive to the dome's rotation and the equatorial mount's motors.
+
+\subsection{Synthesis}
+
+The T120, with its large collecting area, is well suited for wide-field
+deep-sky photometry. Because the observed seeing of a few arcseconds dominates
+over the $0.1''$ diffraction limit, the instrument operates in a
+seeing-limited regime. This directly informs the optimal pixel sampling of
+the camera described in the next section.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of the T120 telescope optical and mechanical specifications.}
+  \label{tab:t120_specs}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Parameter} & \textbf{Value / Description} \\
+    \midrule
+    Optical design & Newtonian (two selectable ports at \(20^\circ\)) \\
+    Primary mirror diameter (\(D\)) & \(1.20~\text{m}\) \\
+    Focal length (\(f\)) & \(7.2~\text{m}\) \\
+    Focal ratio (\(f/D\)) & \(f/6\) \\
+    Plate scale & \(28.6''/\text{mm}\) \\
+    Diffraction limit (\(\lambda = 500~\text{nm}\)) & \(0.1''\) \\
+    Typical seeing during run & \(2.3''\) to \(5.2''\) \\
+    Mount & Equatorial (motorized tracking, manual dome sync) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\OHPfinish
+

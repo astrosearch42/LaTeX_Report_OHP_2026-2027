@@ -1,0 +1,114 @@
+\ifdefined\OHPMASTER
+\else
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{wrapfig}
+\usepackage{indentfirst}
+\usepackage{float}
+\usepackage{caption}
+\newcommand{\OHPfinish}{\end{document}}
+
+\begin{document}
+\fi
+
+\section{Description of the 100cm Telescope}
+
+\begin{figure}[htbp]
+  \centering
+  \captionsetup{justification=centering}
+  \includegraphics[width=0.6\linewidth]{images/T_100.jpg}
+  \caption{General view of the T100 under the dome. (Source: Observatoire de Haute-Provence website) }
+\end{figure}
+
+\subsection{Introduction}
+
+The T100 was the second telescope we worked with during this week at the OHP. We used it, together with its spectrograph, to carry out spectroscopic observations of the same objects, namely galaxies, nebulae and stars, over the same three nights from December 7 to December 10. These observations complement the photometric data obtained with the T120: while photometry measures the brightness of an object through different filters, spectroscopy spreads its light into its constituent wavelengths, giving access to information such as radial velocity. Before delving into the technical details of the spectrograph, we must first understand the structure and operation of the T100 itself, as these also shaped the way our observation sessions were conducted. 
+
+\subsection{Context}
+
+The T100, known as the "Swiss telescope", is a Cassegrain telescope with a 1-m diameter mirror, built by the University of Geneva. Commissioned in 1965, it was first used for photometric surveys. In 1977, on the initiative of Michel Mayor, it was equipped with the CORAVEL spectrometer, designed to measure stellar radial velocities, which remained in use until 2000.
+In 2011, a team from the Paris Observatory brought the telescope back into operation for educational purposes in instrumentation, particularly spectroscopy. As part of its modernization, it has since been fitted with a new Shelyak eShel III spectroscope, in collaboration with the universities of Paris-Saclay, Aix-Marseille and Montpellier.
+Nowadays, the T100 can be used for a wide range of applications, such as monitoring Be stars, measuring radial velocities and classifying stellar spectra. A night technician, named Jean Balcan, was present to train and assist participants.
+
+\subsection{Optical characteristics and properties}
+\vspace{1\baselineskip}
+
+\noindent
+\begin{minipage}[c]{0.6\textwidth}
+    \hspace{\parindent}Since the T100 is a Cassegrain telescope, light is reflected by the primary mirror towards a secondary mirror, which reflects it towards a focal point situated behind the primary mirror. It is then transmitted via an optical fibre to the spectrometer This design provides a long focal length within a compact tube, while the secondary mirror partially obstructs the aperture. In this section, we examine the main optical properties of the instrument.
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.35\textwidth}
+  \centering
+  \includegraphics[width=0.5\linewidth]{images/T_100_telescope_cassegrain.png}
+  \captionof{figure}{Cassegrain telescope diagram (source: wikipedia.org).}
+  \label{fig:cassegrain_diagram}
+\end{minipage}
+
+\vspace{1em}
+
+\subsubsection{Diameter, angular resolution and seeing}
+
+The diameter of the primary mirror of the T100 is 1~m. This theoretically allows us to achieve an angular resolution of
+\[
+    \Delta\theta = 1.22\,\frac{\lambda}{D} \approx 0.13''
+\]
+at 500~nm. 
+In practice, angular resolution is limited by the seeing which lies between 2" and 3" at the OHP.
+
+\subsubsection{Focal length, $f/D$ ratio and plate scale}
+
+In a Cassegrain telescope, the effective focal length results from the combination of the primary and secondary mirrors. On the T100, it is 14.5~m, or 9~m when a focal reducer is used, corresponding to ratios of $f/14.5$ and $f/9$ respectively.
+
+The plate scale relates an angle on the sky (in arcsec) to a distance (in mm) in the focal plane, and is given by
+\[
+    p = \frac{206265}{f},
+\]
+with $f$ in mm. This gives $p \approx 14.23''/\mathrm{mm}$ without the focal reducer and $p \approx 22.92''/\mathrm{mm}$ with it. 
+
+\subsection{Architecture, Pointing, and Monitoring}
+
+In the same way as with the T120, the T100 is housed under a motorized dome with a movable shutter. Although both are motorized, the dome has to be rotated manually every 15 minutes during long observations, which reduces the automation of the process and requires regular monitoring. \\
+
+The pointing procedure is also the same as with the T120. At the start of an observation, the instrument is controlled manually to perform a coarse adjustment of the right ascension ($\alpha$) and declination ($\delta$) using the control knobs. An initial fine adjustment is then made with a remote controller directly connected to the telescope's motors beneath the dome. \\
+
+Once the rough alignment is complete, a control room adjacent to the dome allows for remote control and data retrieval from the camera. Tracking can then be performed from a control screen or with the PHD Guiding software, linked to the ZWO ASI 174MM autoguiding camera, which serves as an interface between the observer and the telescope's motors. From the control room, the user can carry out multiple acquisitions with the ZWO ASI 2600 MM Pro camera, while remaining attentive to the dome's rotation and the motors of the equatorial mount. 
+
+\subsection{Difficulties encountered during our observations}
+
+We had pointing difficulties because the guiding camera and the spectrograph camera are not well aligned. A star centered in the guiding camera is therefore not necessarily on the spectrometer FOV, which made it hard to place our targets accurately.\\
+
+We also had tracking issues, caused by a mechanical problem with the drive motor, which compensates for the rotation of the Earth. The telescope first made a sudden jump, then started to drift, and finally the drive motor stopped working completely. We had to interrupt part of our observations because of this.\\
+
+Finally, to start the automatic guiding, a bright star is needed in the small field of view of the spectrograph camera (\textbf{2} $\times$ \textbf{4} arcmin). When the star was too faint, the automatic guiding could not be used and the operator guided the telescope manually instead.
+
+\subsection{Synthesis}
+
+\begin{table}[H]
+  \centering
+  \caption{Summary of the T100 telescope optical and mechanical specifications.}
+  \label{tab:t100_specs}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Parameter} & \textbf{Value / Description} \\
+    \midrule
+    Optical design & Cassegrain \\
+    Primary mirror diameter ($D$) & $1\,\mathrm{m}$ \\
+    Focal length ($f$) & $14.5\,\mathrm{m}$ ($9\,\mathrm{m}$ with focal reducer) \\
+    Focal ratio ($f/D$) & $14.5$ ($9$ with focal reducer) \\
+    Plate scale ($p$) & $14.23''/\mathrm{mm}$ ($22.92''/\mathrm{mm}$ with focal reducer) \\
+    Diffraction limit ($\lambda = 500\,\mathrm{nm}$) & $0.13''$ \\
+    %Seeing during run &  ??? \\
+    %Mount & ??? \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\OHPfinish

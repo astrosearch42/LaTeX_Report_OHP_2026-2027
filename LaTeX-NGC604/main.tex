@@ -1,0 +1,459 @@
+\ifdefined\OHPMASTER
+\else
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\usepackage{booktabs}
+\usepackage[margin=2.5cm]{geometry}
+
+
+% Package used
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[colorlinks=true, citecolor=blue, linkcolor=blue]{hyperref}
+\usepackage[round,authoryear]{natbib}
+%
+\title{NGC~604: Imaging and Spectroscopy of a Giant HII Region in M33}
+\author{Maxime Bertrand, Tom Chiesura}
+\date{7-12 December 2026}
+
+
+\begin{document}
+
+%\maketitle
+\newcommand{\OHPfinish}{\end{document}}
+\newcommand{\OHPobjectsection}[1]{\section{#1}}
+\newcommand{\OHPobjectsubsection}[1]{\subsection{#1}}
+\newcommand{\OHPobjectsubsubsection}[1]{\subsubsection{#1}}
+\fi
+
+\OHPobjectsection{NGC~604}
+\OHPobjectsubsection{Introduction}
+
+\begingroup
+\sloppy
+NGC~604 is a giant extragalactic $\mathbf{HII}$ region located in the spiral galaxy M33 (Triangulum Galaxy), approximately 2.7 million light-years away (828~kpc \cite{bpt}). Its coordinates are $\mathrm{RA} = 01^{\mathrm h}\,34^{\mathrm m}\,32.1^{\mathrm s}, \ \mathrm{Dec} = +30^\circ\,47'\,01''$. It is one of the largest star-forming regions in the Local Group, with an angular diameter of $76 \pm 5''$, corresponding to a physical diameter of approximately $312 \pm 21$ pc, based on radio continuum observations~\citet{churchwell99}. The region contains more than 200 massive O-type and Wolf--Rayet (WR) stars, with an estimated total stellar mass of $(3.8 \pm 0.6)\times10^5\,M_\odot$~\citet{eldridge11}. The main ionizing stellar population is very young, with an estimated age of approximately 3 Myr, consistent with a major starburst that occurred around 3.0--3.5 Myr ago~\citet{gonzalez00,maiz04}. Rather than forming a compact central cluster, these massive stars are distributed over a projected area of approximately $10\,000\ \mathrm{pc}^2$, forming a structure known as a Scaled OB Association (SOBA)~\citet{maiz04}. In addition to this young population, observations have revealed a distinct older population of red supergiants, with an estimated age of $12.4 \pm 2.1$ Myr, suggesting multiple episodes of star formation within the region~\citet{eldridge11}. The intense ultraviolet radiation emitted by the massive stars ionizes the surrounding hydrogen gas, producing its characteristic emission spectrum. Stellar winds and supernova activity have also contributed to the formation of expanding shells and cavities within the nebula, filled with hot X-ray-emitting gas~\citet{tullmann08}. Interestingly, approximately $49^{+16}_{-19}\%$ of the ionizing photons produced by the massive stars are estimated to escape the $\mathbf{HII}$ region, indicating that NGC~604 is not completely ionization-bounded~\citet{eldridge11}.
+\par\endgroup
+
+ To image the nebula we use the T120 telescope that has a $10.75' \times 10.75'$ field of view. We show in the Figure \ref{fig:ngc604_stellarium_fov} this field of view. 
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=0.7\linewidth]{images/ngc604_M33_stellarium-view.png}
+        \caption{NGC~604 in M33}
+        \label{fig:ngc604_M33_stellarium-view}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=0.7\linewidth]{images/ngc604_stellarium-view.png}
+        \caption{T120 FOV}
+        \label{fig:ngc604_stellarium-view}
+    \end{subfigure}
+    \caption{Location of NGC~604 in M33 and field of view of the T120, as displayed in Stellarium. Panel (b) is a zoom on the green frame of panel (a), which corresponds to the field of view of the T120.}
+    \caption*{\footnotesize NB: The figure 1b is showing the binning 2x2}
+    \label{fig:ngc604_stellarium_fov}
+\end{figure}
+ 
+\OHPobjectsubsection{Imaging}
+
+To study this region, we first acquired images through narrowband and broadband filters to obtain complementary information useful for subsequent spectroscopic analysis. Specifically, images were obtained using the R, V, $\mathrm{H\alpha}$, $\mathrm{[OIII]}$, and $\mathrm{I_{pass}}$ filters, and were obtained with the 1.20~m telescope (T120) of the Observatoire de Haute-Provence (OHP). The Table~\ref{tab:NGC604-triple-filters-figures-imaging} summarizes the integration times used for each filter.
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{lccccc}
+        \toprule
+        Filter  & R & V & $\mathrm{H\alpha}$ & $\mathrm{[OIII]}$ & $\mathrm{I_{pass}}$ \\
+        \midrule
+        Exposure time [s]  & 15 & 15 & 600 & 150 & 15 \\
+        Number of frames   & 5  & 10 & 3   & 3   & 5  \\
+        Seeing [arcsec]    & 2.3 & 5.2 & $\sim$3 & $\sim$3 & $\sim$3 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Imaging observations at $2\times2$ binning. R, $\mathrm{H\alpha}$, $\mathrm{[OIII]}$ and $\mathrm{I_{pass}}$ frames were acquired at an airmass of 1.2 the 8 of December around 11pm. V frames were acquired the next night with a worse seeing (10/12/26 around 1am). The number of frames refers to the images produced in each filter.}
+    \label{tab:NGC604-triple-filters-figures-imaging}
+\end{table}
+
+The data were then reduced following the procedure described in the imaging data reduction section. Figure \ref{fig:triple_figure_NGC604-Ha-OIII-I} shows the resulting images obtained through the three different filters, each revealing distinct features of the nebula. For the $\mathrm{H\alpha}$ picture we subtract the continuum signal thanks to the R picture by computing the factor size of stars. We would have liked to do the same with the $\mathrm{[OIII]}$ and V pictures but as the seeing was worse than the previous day, the subtraction is not trustworthy.
+
+The $\mathrm{H\alpha}$ filter, centered at $656$ nm with a bandwidth of $\pm 3.5$ nm, traces the ionised hydrogen gas. Its image reveals an extended emission surrounding the nebula, with numerous filamentary structures. The $\mathrm{[OIII]}$ filter, centered at $500$ nm with a bandwidth of $\pm 4$ nm, traces doubly ionised oxygen ($\mathrm{O^{2+}}$), showing a more concentrated emission in the central region of the nebula. Finally, the $\mathrm{I_{pass}}$ filter, transmitting wavelengths above $700$ nm, reveals only weak emission in the central region, with a much less extended morphology than that observed in the $\mathrm{H\alpha}$ image. The $\mathrm{I_{pass}}$ filter also reveals all the stars of the region, especially a star cluster region inside NGC~604.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{images/ngc604_IMAGING-Ha.png}
+        \caption{$\mathrm{H\alpha}$ filter (without continuum)}
+    \end{subfigure}
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{images/ngc604_IMAGING-OIII.png}
+        \caption{$\mathrm{[OIII]}$ filter (with continuum)}
+    \end{subfigure}
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{images/ngc604_IMAGING-I.png}
+        \caption{$\mathrm{I_{pass}}$ filter}
+    \end{subfigure}
+    \caption{NGC~604 observed through three different filters.}
+    \caption*{\footnotesize NB: The unusual features in the bottom and upper-right regions are due to amp glow that we talked before.}
+    \label{fig:triple_figure_NGC604-Ha-OIII-I}
+\end{figure}
+
+We choose to recombine colours and to put $\mathrm{H\alpha}$ without continuum in the red channel, $\mathrm{[OIII]}$ in the green one, and $\mathrm{I_{pass}}$ in the blue one. 
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth,height=7cm,keepaspectratio]{images/ngc604_IMAGING-HaONLY-O3-I.png}
+        \caption{Recombined image of NGC~604, with $\mathrm{H\alpha}$ in red, $\mathrm{[OIII]}$ in green and $\mathrm{I_{pass}}$ in blue.}
+        \label{fig:ngc604_imaging}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth,height=7cm,keepaspectratio]{images/ngc604_IMAGING-HaONLY-O3-I_mesures.png}
+        \caption{Width measurements. The green line corresponds to the outer region (126 px), while the blue line corresponds to the inner region (16 px).}
+        \label{fig:ngc604_imaging_mesures}
+    \end{subfigure}
+    \caption{Imaging and width measurements of NGC~604.}
+    \label{fig:ngc604_combined}
+\end{figure}
+
+As we mentioned before, the image reveals several distinct regions within the nebula, particularly in the $\mathrm{H\alpha}$ and $\mathrm{[OIII]}$ emission. The outer part of the nebula exhibits stronger $\mathrm{H\alpha}$ emission, while the inner region is characterised by enhanced $\mathrm{[OIII]}$ emission. The inner region identified in Figure~\ref{fig:ngc604_imaging} shows evidence of active star formation. Measuring its width along the East-West direction gives approximately 16 pixels (see Figure~\ref{fig:ngc604_imaging_mesures}), corresponding to a physical size of about 38.5 pc (see below for the calculus). This region is located near the centre of NGC~604, at $\mathrm{RA} = 01^{\mathrm h}\,34^{\mathrm m}\,32.1^{\mathrm s}$ and $\mathrm{Dec} = +30^\circ\,47'\,01''$. This interpretation is consistent with the identification of a dense concentration of young massive stars, known as Cluster A, in this part of NGC~604~\citet{martinez12}. The authors estimate that the region contains a population of approximately 200 OB stars, whose intense radiation and stellar winds contribute to shaping the surrounding ionized gas and cavities.
+
+
+The difference in composition is primarily due to the ionisation structure of the nebula, which is governed by the intense ultraviolet radiation emitted by its massive O-type and Wolf-Rayet stars. The ionisation of oxygen into O$^{2+}$ requires photons with energies above 35.1 eV, whereas the ionisation of neutral hydrogen requires only 13.6 eV. These high-energy photons are progressively absorbed as they travel through the nebula, resulting in a higher ionisation state close to the central ionising sources and a lower ionisation state in the outer regions. Consequently, the inner regions are more favourable to the presence of O$^{2+}$, producing strong $\mathrm{[OIII]}$ emission, while the outer regions are predominantly composed of ionised hydrogen, producing strong $\mathrm{H\alpha}$ emission through the recombination of protons and electrons. This spatial variation in the ionisation state is characteristic of $\mathbf{HII}$ regions and reflects the distribution of the ionising radiation throughout the nebula.
+
+Knowing the telescope's focal length and the camera's pixel size, we can estimate the physical size of the ionised region from its angular extent on the image. Since the images were acquired using a $2\times2$ binning, each image pixel corresponds to two physical pixels in each direction. Therefore, for a segment spanning $N$ pixels on the image, its angular size is given by:
+
+\begin{equation}
+    \theta = N \times \frac{2p}{f}
+\end{equation}
+
+where $p$ is the physical pixel size of the camera sensor and $f$ is the telescope's focal length. The angular size is expressed in radians. Using the small-angle approximation, the physical size of the region can then be estimated as:
+
+\begin{equation}
+    L = d \times \theta = d \times N \frac{2p}{f}
+\end{equation}
+
+where $d$ is the distance to NGC~604. This allows us to convert the measured number of pixels directly into a physical distance.
+
+The measured dimensions of NGC~604 are approximately $126$~pixels (see Figure~\ref{fig:ngc604_imaging_mesures}), corresponding to $306$~pc. These values are consistent with the previously reported physical extent of this giant $\mathrm{H\alpha}$ region, although the exact dimensions depend on the adopted boundaries of the nebula.
+
+\setlength{\parskip}{0.5em}
+We will now further investigate this region through spectroscopy and discuss the limitations of our study.
+
+
+
+\OHPobjectsubsection{Spectroscopy}
+
+\OHPobjectsubsubsection{Observations}
+
+The spectroscopic observations were carried out with the 1~m telescope (T100) at OHP, equipped with a Shelyak eShel~III echelle spectrograph and a ZWO ASI~2600MM~Pro camera. Our spectrum covers 4600--7646~\AA. Figure~\ref{fig:ngc604_t100fov} shows the field of view of the guiding camera of the T100 centred on NGC~604. The star selected for the guiding is Gaia DR3 303376496721092992 \citet{gaiadr3}, located about 1.2$'$ south-east of the nebula, with a Gaia magnitude $G = 11.1$. On the guiding camera, however, this star appeared about as bright as the nebula itself, which was too faint for the guiding system to track it reliably. The telescope was therefore guided manually during the exposure, so the exact position of the spectrograph aperture on the nebula is only known approximately. This is why the region covered by the spectrum is indicated by an approximate area in Figure~\ref{fig:ngc604_t100fov}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{images/ngc604-RADec_withSpectroSize_guiding.png}
+    \caption{NGC~604 observed with the T120. The blue box shows the field of view of the guiding camera of the T100, the green circle indicates the approximate region covered by the spectrum, and the yellow circle marks the star used for the guiding.}
+    \caption*{\footnotesize NB: This image is a recombination of $\mathrm{H\alpha}$ ($\mathrm{H\alpha}$ and R continuum), $\mathrm{[OIII]}$ and $\mathrm{I_{pass}}$. That is explaining why this image doesn't look like the same as the other one.}
+    \label{fig:ngc604_t100fov}
+\end{figure}
+
+We had planned several exposures, but during the second one the sidereal drive of the telescope, which compensates for the rotation of the Earth, broke down. We therefore obtained only a single exposure of 600~s on NGC~604, on 9 December 2026 starting at 21:09~UT, at an airmass of 1.05 and with $2\times2$ binning, together with the calibration frames listed in Table~\ref{tab:spectroscopy}.
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{lccccc}
+        \toprule
+         & Object & Bias & Dark & Flat & Th--Ar calibration \\
+        \midrule
+        Exposure time [s] & 600 & 0  & 600 & 5   & 2   \\
+        Number of frames  & 1   & 31 & 3   & 5   & 11  \\
+        \bottomrule
+    \end{tabular}
+    \caption{Spectroscopic observations. All frames were acquired with $2\times2$ binning. The airmass is 1.05 for the object.}
+    \label{tab:spectroscopy}
+\end{table}
+
+\OHPobjectsubsubsection{Line measurements}
+
+After reduction with the Demetra software, each spectral order is a one-dimensional spectrum whose wavelength scale is stored in the header of the FITS file. Figure~\ref{fig:spectra} shows the three orders in which we detect nebular emission lines. Five lines are clearly detected, H$\beta$, [OIII]~4959, [OIII]~5007, H$\alpha$ and [NII]~6583. The much fainter [NII]~6548 line is also seen in order 34, and we use it only as a check of the [NII] fluxes.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{images/ngc604_spectra.png}
+    \caption{Extracted spectrum of NGC~604 in the three spectral orders containing the measured lines (orders 46, 45 and 34). Each order is shown over a window extending 15~\AA{} beyond its outermost line, and the three panels share the same intensity scale in ADU. The spectra are neither flux-calibrated nor continuum-normalised, and the wavelengths are observed values. The dashed markers indicate the six nebular lines measured in this work.}
+    \label{fig:spectra}
+\end{figure}
+
+Each line was fitted separately. We selected a window of 15~\AA{} centred on the line and fitted the spectrum with a Gaussian on top of a constant continuum:
+
+\begin{equation}
+    I(\lambda) = H + A \exp\left( -\frac{(\lambda - \lambda_{\mathrm{obs}})^2}{2\sigma^2} \right),
+\end{equation}
+
+where $H$ is the continuum level, $A$ the peak amplitude, $\lambda_{\mathrm{obs}}$ the centre of the line and $\sigma$ its width. The fit was performed by least squares with the \texttt{curve\_fit} function of SciPy. In a first version of our fits, the continuum level $H$ was left free, and it came out systematically higher than the level measured away from the line. We therefore measured it beforehand, as the median of the spectrum within $\pm 20$~\AA{} of the line, excluding $\pm 3$~\AA{} around every nebular line and the outlying pixels removed by sigma clipping. This level was then kept fixed, so that only the amplitude, the centre and the width of the Gaussian were fitted. The fits are shown in Figure~\ref{fig:gaussian_fits}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{images/ngc604_gaussian_fits.png}
+    \caption{Gaussian fits of the six nebular emission lines measured in the spectrum of NGC~604. The observed spectrum (blue) is shown in each order around the line, together with the best-fitting Gaussian on top of the fixed continuum level (red dashed). The fitted centroid, FWHM and peak amplitude of each line are listed in Table~\ref{tab:lines}.}
+    \label{fig:gaussian_fits}
+\end{figure}
+
+From each fit we derive the observed wavelength $\lambda_{\mathrm{obs}}$, the full width at half maximum $\mathrm{FWHM} = 2\sqrt{2\ln 2}\,\sigma \simeq 2.355\,\sigma$ and the flux of the line, given by the area of the Gaussian:
+
+\begin{equation}
+    F = A\,\sigma\sqrt{2\pi} = \sqrt{\frac{\pi}{4\ln 2}}\,A\,\mathrm{FWHM}.
+\end{equation}
+
+We use the centre of the fitted Gaussian rather than the brightest pixel, because the fit is not limited by the size of the pixels. The Doppler velocity of each line is then:
+
+\begin{equation}
+    v_{\mathrm{obs}} = c\left( \frac{\lambda_{\mathrm{obs}}}{\lambda_0} - 1 \right),
+\end{equation}
+
+where $\lambda_0$ is the rest wavelength of the line in air. This velocity is measured from the Earth, which moves around the Sun. We therefore add the barycentric correction $v_{\mathrm{bary}}$, which removes the projection of the velocity of the observer along the line of sight, and obtain the heliocentric velocity $v_{\mathrm{helio}} = v_{\mathrm{obs}} + v_{\mathrm{bary}}$. We computed $v_{\mathrm{bary}}$ with the \texttt{radial\_velocity\_correction} method of Astropy, using the coordinates of NGC~604, the location of OHP at $21^{\mathrm h}\,14^{\mathrm m}\,39^{\mathrm s}$, which gives $v_{\mathrm{bary}} = -20.04$~km.s$^{-1}$. All the measured quantities are listed in Table~\ref{tab:lines}.
+
+\begin{table}[h]
+    \centering
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{lcccccccc}
+        \toprule
+        Line & $\lambda_0$ & $\lambda_{\mathrm{obs}}$ & $v_{\mathrm{helio}}$ & FWHM$_{\mathrm{obs}}$ & $\Delta V_{\mathrm{obs}}$ & Peak & Flux & \%H$\alpha$ \\
+         & [\AA] & [\AA] & [km.s$^{-1}$] & [\AA] & [km.s$^{-1}$] & [ADU] & [ADU\,\AA] & [\%] \\
+        \midrule
+        H$\beta$ 4861   & 4861.33 & 4857.65 & $-247.22$ & 0.837 & 51.59 & 7.81  & $6.96 \pm 0.29$  & 13.84 \\
+        {[OIII]} 4959   & 4958.92 & 4955.21 & $-244.11$ & 0.871 & 52.65 & 9.75  & $9.04 \pm 0.42$  & 17.98 \\
+        {[OIII]} 5007   & 5006.84 & 5003.12 & $-242.84$ & 0.714 & 42.73 & 45.59 & $34.63 \pm 0.33$ & 68.89 \\
+        H$\alpha$ 6563  & 6562.79 & 6557.90 & $-243.55$ & 1.109 & 50.68 & 42.57 & $50.27 \pm 0.53$ & 100.0 \\
+        {[NII]} 6583    & 6583.41 & 6578.57 & $-240.37$ & 1.069 & 48.67 & 3.49  & $3.97 \pm 0.51$  & 7.89  \\
+        {[NII]} 6548    & 6548.05 & 6543.05 & $-249.06$ & 0.779 & 35.65 & 1.96  & $1.63 \pm 0.43$  & 3.24  \\
+        \midrule
+        Average         & / & / & $-244.43$ & 0.883 & 49.41 & / & / & / \\
+        RMS dispersion  & / & / & 1.93      & 0.166 & 4.53  & / & / & / \\
+        \bottomrule
+    \end{tabular}
+    \caption{Emission lines measured in the spectrum of NGC~604. Rest wavelengths $\lambda_0$ are given in air. The heliocentric velocities $v_{\mathrm{helio}} = v_{\mathrm{obs}} + v_{\mathrm{bary}}$ include the barycentric correction $v_{\mathrm{bary}} = -20.0443$~km.s$^{-1}$ computed for the date of observation. $\Delta V_{\mathrm{obs}} = c\times\mathrm{FWHM}_{\mathrm{obs}}/\lambda_0$ is the observed velocity width. The flux uncertainties are estimated empirically from the noise of each order. The averages and dispersions exclude the two [NII] lines.}
+    \label{tab:lines}
+\end{table}
+
+The formal uncertainties given by the fit underestimate the real errors, as they assume a perfect Gaussian profile and uncorrelated noise. We therefore estimated the uncertainty on each flux empirically. In each order, we placed a Gaussian of the same width as the line at many positions free of emission lines, measured its flux in the same way, and took the dispersion of these values as the flux uncertainty. For the velocities and widths, we use the dispersion of the values between the different lines.
+
+\OHPobjectsubsubsection{Radial velocity}
+
+The heliocentric velocities of the lines are listed in Table~\ref{tab:lines}. They agree within a few km.s$^{-1}$, consistent with all the lines coming from the same gas. We exclude the two [NII] lines from the average, because they are the faintest lines and their profiles are noisy (Figure~\ref{fig:gaussian_fits}), so their centres are less reliable. The mean heliocentric velocity of the four other lines is:
+
+\begin{equation}
+    \langle v_{\mathrm{helio}} \rangle = -244.4 \pm 1.9~\mathrm{km.s^{-1}},
+\end{equation}
+
+where the uncertainty is the dispersion between the lines.
+
+This value is consistent with the velocity of $-255 \pm 10$~km.s$^{-1}$ found for NGC~604 by \citet{tenoriotagle00}, who also found split H$\alpha$ components in the expanding shells, with velocities from about $-370$ to $-240$~km.s$^{-1}$.
+
+\OHPobjectsubsubsection{Line widths}
+
+The observed width of an emission line combines two effects, the motions of the gas in the nebula and the broadening introduced by the spectrograph. We express the widths as velocities, $\Delta V_{\mathrm{obs}} = c\,\mathrm{FWHM}_{\mathrm{obs}}/\lambda_0$, given in Table~\ref{tab:lines}.
+
+The broadening due to the spectrograph is measured on the Th--Ar calibration lines. These lines are intrinsically very narrow, so their measured width is entirely due to the instrument. For each order, we computed the resolving power $R = \lambda/\mathrm{FWHM}$ of four Th--Ar lines. We obtain mean values of 11\,158, 12\,958 and 11\,822 for orders 34, 45 and 46 respectively (Table~\ref{tab:widths}), of the same order of magnitude as the nominal resolving power of 10\,000 given in the documentation of the instrument and in the header of the reduced spectra. The corresponding instrumental width $\Delta V_{\mathrm{spectro}} = \langle c/R \rangle$ ranges from 23 to 27~km.s$^{-1}$. The five main nebular lines are broader, between 43 and 53~km.s$^{-1}$, so they are resolved by the spectrograph.
+
+\begin{table}[h]
+    \centering
+    \small
+    \setlength{\tabcolsep}{9pt}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{clcccccc}
+        \toprule
+        Order & Lines & $R$ & $\Delta V_{\mathrm{spectro}}$ & $\langle\Delta V_{\mathrm{obs}}\rangle$ & $\Delta V_{\mathrm{corr}}$ & Ion & $\Delta V_{\mathrm{th}}$ \\
+         & & & [km.s$^{-1}$] & [km.s$^{-1}$] & [km.s$^{-1}$] & & [km.s$^{-1}$] \\
+        \midrule
+        46 & H$\beta$          & 11\,822 & 25.49 & 51.59 & 44.85 & H & 21.43 \\
+        45 & {[OIII]} 5007     & 12\,958 & 23.18 & 42.73 & 35.90 & O & 5.36 \\
+        34 & H$\alpha$         & 11\,158 & 27.05 & 50.68 & 42.85 & H & 21.43 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Instrumental correction of the line widths in each spectral order. The resolution $R = \lambda_0/\mathrm{FWHM}_{\mathrm{spec}}$ is the mean over four Th--Ar calibration lines of the order, and $\Delta V_{\mathrm{spectro}} = \langle c/R \rangle$ is the corresponding instrumental broadening. $\langle\Delta V_{\mathrm{obs}}\rangle$ is the mean observed width of the nebular lines of the order, and the intrinsic width is obtained by quadratic subtraction, $\Delta V_{\mathrm{corr}} = \sqrt{\langle\Delta V_{\mathrm{obs}}\rangle^2 - \Delta V_{\mathrm{spectro}}^2}$. $\Delta V_{\mathrm{th}} = 2.35\sqrt{kT/m_{\mathrm{ion}}}$ is the thermal broadening of the emitting ions at $T = 10^4$~K. The sound-speed width $\Delta V_{\mathrm{sound}} = 2.35\sqrt{kT/m_{\mathrm{H}}} = 21.43$~km.s$^{-1}$ equals the thermal width of hydrogen. Only the brightest and most reliable line is used in orders 45 and 34.}
+    \label{tab:widths}
+\end{table}
+
+Since both broadenings are close to Gaussian, they add in quadrature. The intrinsic width of the gas emission is therefore:
+
+\begin{equation}
+    \Delta V_{\mathrm{corr}} = \sqrt{\langle \Delta V_{\mathrm{obs}} \rangle^2 - \Delta V_{\mathrm{spectro}}^2},
+\end{equation}
+
+where $\langle \Delta V_{\mathrm{obs}} \rangle$ is the mean observed width of the lines of a given order. We apply this correction order by order, because the instrumental width is not the same in each order. As for the velocity, we exclude the two [NII] lines, whose noisy profiles also make their widths less reliable, so that only H$\alpha$ is used in order 34. For a similar reason, only [OIII]~5007 is used in order 45. The profile of [OIII]~4959 is significantly broader than that of [OIII]~5007 (52.7 against 42.7~km.s$^{-1}$), which is not physical for two lines emitted by the same ion in the same gas, so its width is not reliable. We obtain $\Delta V_{\mathrm{corr}}$ between 36 and 45~km.s$^{-1}$.
+
+To interpret this width, we compare it with two reference velocities computed for the typical electron temperature of HII regions, $T \approx 10^4$~K \citet{osterbrock06}. The first is the thermal width $\Delta V_{\mathrm{th}} = 2.35\sqrt{kT/m_{\mathrm{ion}}}$, due to the random thermal motion of the emitting ions. It is 21.4~km.s$^{-1}$ for hydrogen but only about 5~km.s$^{-1}$ for oxygen and nitrogen, which are much heavier. The second is the width associated with the sound speed of the gas, $\Delta V_{\mathrm{sound}} = 2.35\sqrt{kT/m_{\mathrm{H}}} = 21.4$~km.s$^{-1}$.
+
+The corrected widths are well above the thermal widths, especially for the heavier ions. For [OIII], $\Delta V_{\mathrm{corr}} = 35.9$~km.s$^{-1}$ is about seven times the thermal width of oxygen, so thermal motion alone cannot explain the broadening. The widths are also about twice the sound-speed width, which could point to supersonic motions of the gas. This interpretation should however be taken with caution. NGC~604 is a very large region, several hundred parsecs across, and our spectrum integrates the light over an extended area of the nebula. The measured width therefore also includes the velocity differences between the various parts of the region, such as distinct gas components, expanding shells or large-scale motions, and not only the local motions of the gas.
+
+\OHPobjectsubsubsection{Emission line ratios}
+
+Comparing the fluxes of two emission lines tells us about the physical conditions in the gas. We consider four types of line ratios, described below, and the five ratios we could measure are given in Table~\ref{tab:ratios}.
+
+\begin{table}[h]
+    \centering
+    \small
+    \setlength{\tabcolsep}{9pt}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{lccc}
+        \toprule
+        Ratio & Orders & Value & $\log$ \\
+        \midrule
+        {[NII]} 6583 / H$\alpha$       & 34 / 34 & $0.079 \pm 0.010$ & $-1.10 \pm 0.06$ \\
+        {[OIII]} 5007 / H$\beta$       & 45 / 46 & $4.98 \pm 0.21$   & $0.70 \pm 0.02$  \\
+        {[OIII]} 4959 / H$\beta$       & 45 / 46 & $1.30 \pm 0.08$   & $0.11 \pm 0.03$  \\
+        {[OIII]} 5007 / {[OIII]} 4959  & 45 / 45 & $3.83 \pm 0.18$   & $0.58 \pm 0.02$  \\
+        {[NII]} 6583 / {[NII]} 6548    & 34 / 34 & $2.4 \pm 0.7$     & $0.39 \pm 0.13$  \\
+        \bottomrule
+    \end{tabular}
+    \caption{Emission line flux ratios measured in the integrated spectrum of NGC~604, computed from the Gaussian fluxes of Table~\ref{tab:lines}. The column Orders gives the spectral orders of the two lines. The uncertainties are statistical and do not include the unknown relative sensitivity of the orders, since the spectra are not flux-calibrated. The ratios [OIII]~5007/4959 and [NII]~6583/6548 are fixed by the atomic transition probabilities of the common upper level, with an expected value close to 3, and serve as a check of the flux measurements.}
+    \label{tab:ratios}
+\end{table}
+
+\textbf{Check ratios.} Some pairs of lines, such as [OIII]~5007/4959, [NII]~6583/6548 and [OI]~6300/6363, always have a flux ratio close to 3, because both lines come from the same upper energy level. Measuring these ratios is therefore a simple way to test our flux measurements, and two of them are available in our spectrum. For [NII], we find $6583/6548 = 2.4 \pm 0.7$, consistent with 3. For [OIII], we find $3.83 \pm 0.18$. With the continuum left free, our first fits gave 4.29, so a better estimate of the continuum reduces the discrepancy but does not remove it. The profile of [OIII]~4959 is also abnormally broad, which suggests that its flux is affected by a problem in this part of the order that we could not identify.
+
+\textbf{Density.} The ratio [SII]~6717/6731 depends on the density of the gas. In our spectrum, the [SII] lines are at most marginally detected, with peaks comparable to the noise. Fitting them in order 33 with the position and the width of H$\alpha$, we find fluxes of $1.9 \pm 0.6$ and $2.9 \pm 0.6$~ADU\,\AA, and a ratio of $0.65 \pm 0.26$. This uncertainty is too large to derive a meaningful density. For comparison, previous observations find a density below 10~cm$^{-3}$ in the integrated spectrum of the whole nebula, but values of a few hundred cm$^{-3}$ in the bright central region~\citet{garner25}.
+
+\textbf{Temperature.} The ratio [OIII]~(4959+5007)/4363 depends on the temperature of the gas. The [OIII]~4363 line is outside the wavelength range of our spectrum (4600--7646~\AA), so we could not use it.
+
+\textbf{Type of ionising source.} The ratios [NII]~6583/H$\alpha$ and [OIII]~5007/H$\beta$ are used together in the BPT diagram \citet{bpt}. They show whether the gas is ionised by young massive stars, as in an HII region, or by a source emitting more high-energy photons, such as an active galactic nucleus. We find $\log([\mathrm{NII}]/\mathrm{H}\alpha) = -1.10 \pm 0.06$ and $\log([\mathrm{OIII}]/\mathrm{H}\beta) = 0.70 \pm 0.02$. Although [NII]~6583 is faint, we keep it here, as it is needed for the BPT diagram. Its flux uncertainty of about 13\% moves NGC~604 by only $\pm 0.06$ along the horizontal axis, and its value is supported by the [NII]~6583/6548 check ratio. The first value is more reliable, because H$\alpha$ and [NII] are measured in the same part of the spectrum (order 34), so any error in the instrument sensitivity affects both lines equally and cancels out in the ratio. The second value is less reliable, because [OIII] and H$\beta$ are measured in two different parts of the spectrum (orders 45 and 46), which may not have the same sensitivity. Since our spectra are not flux-calibrated, we cannot correct for this difference.
+
+
+
+Figure~\ref{fig:bpt} shows the position of NGC~604 in the BPT diagram, which plots $\log([\mathrm{OIII}]\,5007/\mathrm{H}\beta)$ against $\log([\mathrm{NII}]\,6583/\mathrm{H}\alpha)$ \citet{bpt, vo87}. Two curves are commonly used to separate the different types of objects in this diagram \citet{kewley06}.
+
+The solid curve is the theoretical maximum starburst line~\citet{kewley01}. It was obtained from models of gas ionised by young stars, and it gives the highest line ratios that star formation alone can produce. Objects above this curve need a harder ionising source, such as an active galactic nucleus (AGN).
+
+The dashed curve is the empirical limit of star-forming galaxies~\citet{kauffmann03}, drawn from the observed sequence in the Sloan Digital Sky Survey. Objects below this curve are ionised by young stars, as in HII regions. Objects between the two curves are called composite, because both star formation and an AGN may contribute to their emission.
+
+Both curves are given by simple analytic expressions. Writing $x = \log([\mathrm{NII}]/\mathrm{H}\alpha)$ and $y = \log([\mathrm{OIII}]/\mathrm{H}\beta)$, the empirical relation~\citet{kauffmann03} is:
+
+\begin{equation}
+    y = \frac{0.61}{x - 0.05} + 1.30 \qquad (x < 0.05),
+\end{equation}
+
+and the theoretical relation~\citet{kewley01} is:
+
+\begin{equation}
+    y = \frac{0.61}{x - 0.47} + 1.19 \qquad (x < 0.47).
+\end{equation}
+
+We plotted these two expressions directly, each over its range of validity, and placed NGC~604 using the ratios of Table~\ref{tab:ratios}.
+
+NGC~604 lies in the HII region zone, as expected for a region ionised by young massive stars. However, its value of $\log([\mathrm{OIII}]/\mathrm{H}\beta) = 0.70$ is only slightly below the value of 0.77 predicted by the empirical curve~\citet{kauffmann03} at the same $\log([\mathrm{NII}]/\mathrm{H}\alpha)$. This difference is larger than our statistical uncertainty, but this position depends on the [OIII]/H$\beta$ ratio, which is affected by the unknown relative sensitivity of orders 45 and 46.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/ngc604_BPT_diag.png}
+    \caption[BPT diagram showing the position of NGC~604.]{BPT diagram showing the position of NGC~604 (red star). The dashed curve is the empirical upper limit of star-forming galaxies~\citet{kauffmann03} and the solid curve is the theoretical maximum starburst line~\citet{kewley01}. The shaded areas mark the HII region (blue), composite (grey) and AGN (red) zones. The error bars show the statistical uncertainties of the line ratios.}
+    \label{fig:bpt}
+\end{figure}
+
+\OHPobjectsubsection{Summary and discussion}
+
+A single 600~s exposure with the spectrograph was enough to detect five emission lines of NGC~604, H$\beta$, [OIII]~4959, [OIII]~5007, H$\alpha$ and [NII]~6583, as well as the faint [NII]~6548 line. From them, we measure a heliocentric velocity of $-244.4 \pm 1.9$~km.s$^{-1}$, in good agreement with previous measurements.
+
+The line widths turned out to be the most intriguing part of our results. Once corrected for the instrument, the lines are 36 to 45~km.s$^{-1}$ wide. This is well above the thermal widths and also above the sound width of about 21~km.s$^{-1}$. In a quiet HII region, the gas does not move much faster than the speed of sound, and H$\alpha$ is only slightly broader than this. NGC~604 is clearly not a quiet region. Our widths are remarkably close to those found by \citet{yang96}, who measured a width of 42~km.s$^{-1}$ for the core of the integrated profile and a median of 36~km.s$^{-1}$ for individual profiles. Besides about 20~km.s$^{-1}$ of thermal broadening, they attributed about 30~km.s$^{-1}$ to the virial motions expected from the total mass of the region, the rest coming from stellar winds and supernova remnants. The SIGNALS survey finds velocity dispersions of 20 to 30~km.s$^{-1}$ over most of the nebula~\citet{garner25}, comparable to this gravitational contribution. Part of the broadening we observe is therefore likely of virial origin, alongside the winds and expanding shells driven by the massive stars.
+
+In the BPT diagram, NGC~604 lies among the HII regions, as expected for gas ionised by young massive stars. Our value of $\log([\mathrm{OIII}]/\mathrm{H}\beta) = 0.70$ is nevertheless much higher than the 0.19 reported for the integrated spectrum of the whole nebula~\citet{garner25}. Our $\log([\mathrm{NII}]/\mathrm{H}\alpha) = -1.10$ is also lower than their $-0.81$. This is precisely the bias they point out. Our value is in fact similar to the highest excitation found in their maps, $\log([\mathrm{OIII}]/\mathrm{H}\beta) \simeq 0.7$. NGC~604 has a bright, highly excited core surrounded by a fainter halo, and a single pointing, most likely on the bright central part, favours high excitation. The absence of flux calibration probably adds to this difference, since ratios between lines of different orders are less reliable, and the [OIII]~5007/4959 ratio of 3.83 instead of 3 shows that our [OIII] fluxes are not fully reliable, even after a careful estimate of the continuum. The density and temperature of the gas could not be measured either, because the [SII] lines are too faint to give a reliable ratio and the [OIII]~4363 line lies outside our spectral range.
+
+These limits also point to what would be exciting to do next. Spectra of NGC~604 together with other positions in the disc of M33 would show in which direction the galaxy rotates and how fast. Several pointings across NGC~604 itself would reveal the velocity gradient of about 30~km.s$^{-1}$ that SIGNALS sees from west to east. Longer exposures and a flux calibration would give us the [SII] lines and reliable ratios, so we could take our calculations further and measure the density of the gas. NGC~604 clearly still has a lot to show us, and we would be glad to come back to it.
+
+
+% \begin{thebibliography}{99}
+
+% \bibitem{churchwell99}
+% E. Churchwell and W.~M. Goss,
+% \textit{A high-resolution VLA and optical study of NGC~604},
+% Astrophysical Journal, \textbf{514}, 188 (1999).
+
+% \bibitem{eldridge11}
+% J.~J. Eldridge and M. Rela\~no,
+% \textit{The red supergiants and Wolf--Rayet stars of NGC~604},
+% Monthly Notices of the Royal Astronomical Society, \textbf{411}, 235 (2011).
+
+% \bibitem{gonzalez00}
+% R.~M. Gonz\'alez Delgado and E. P\'erez,
+% \textit{The massive stellar content of the H\,II region NGC~604 and its evolutionary state},
+% Monthly Notices of the Royal Astronomical Society, \textbf{317}, 64 (2000).
+
+% \bibitem{maiz04}
+% J. Ma\'iz-Apell\'aniz, E. P\'erez and J.~M. Mas-Hesse,
+% \textit{NGC~604, the Scaled OB Association (SOBA) prototype. I. Spatial distribution of the different gas phases and attenuation by dust},
+% Astronomical Journal, \textbf{128}, 1196 (2004).
+
+% \bibitem{tullmann08}
+% R. T\"ullmann, T.~J. Gaetz, P.~P. Plucinsky et al.,
+% \textit{The Chandra ACIS Survey of M33 (ChASeM33): investigating the hot ionized medium in NGC~604},
+% Astrophysical Journal, \textbf{685}, 919 (2008).
+
+% \bibitem{martinez12}
+% J.~R. Mart\'inez-Galarza, D.~A. Hunter, B. Groves et al.,
+% \textit{Ongoing massive star formation in NGC~604},
+% Astrophysical Journal, \textbf{761}, 3 (2012).
+
+% \bibitem{gaiadr3}
+% Gaia Collaboration, A. Vallenari, A.~G.~A. Brown, T. Prusti et al.,
+% \textit{Gaia Data Release 3. Summary of the content and survey properties},
+% Astronomy \& Astrophysics, \textbf{674}, A1 (2023).
+% Data retrieved from the Gaia@AIP archive, \texttt{https://gaia.aip.de}.
+
+% \bibitem{tenoriotagle00}
+% G. Tenorio-Tagle, C. Mu\~noz-Tu\~n\'on, E. P\'erez, J. Ma\'iz-Apell\'aniz and G. Medina-Tanco,
+% \textit{On the ongoing multiple blowout in NGC~604},
+% Astrophysical Journal, \textbf{541}, 720 (2000).
+
+% \bibitem{osterbrock06}
+% D.~E. Osterbrock and G.~J. Ferland,
+% \textit{Astrophysics of Gaseous Nebulae and Active Galactic Nuclei}, 2nd edition,
+% University Science Books, Sausalito (2006).
+
+% \bibitem{garner25}
+% R. Garner III, R.~C. Kennicutt Jr., L. Drissen et al.,
+% \textit{SIGNALS of giant H\,II regions: a spatially resolved analysis of NGC~604},
+% arXiv:2510.03144 (2025).
+
+% \bibitem{bpt}
+% J.~A. Baldwin, M.~M. Phillips and R. Terlevich,
+% \textit{Classification parameters for the emission-line spectra of extragalactic objects},
+% Publications of the Astronomical Society of the Pacific, \textbf{93}, 5 (1981).
+
+% \bibitem{vo87}
+% S. Veilleux and D.~E. Osterbrock,
+% \textit{Spectral classification of emission-line galaxies},
+% Astrophysical Journal Supplement Series, \textbf{63}, 295 (1987).
+
+% \bibitem{kewley06}
+% L.~J. Kewley, B. Groves, G. Kauffmann and T. Heckman,
+% \textit{The host galaxies and classification of active galactic nuclei},
+% Monthly Notices of the Royal Astronomical Society, \textbf{372}, 961 (2006).
+
+% \bibitem{kewley01}
+% L.~J. Kewley, M.~A. Dopita, R.~S. Sutherland, C.~A. Heisler and J. Trevena,
+% \textit{Theoretical modeling of starburst galaxies},
+% Astrophysical Journal, \textbf{556}, 121 (2001).
+
+% \bibitem{kauffmann03}
+% G. Kauffmann, T.~M. Heckman, C. Tremonti et al.,
+% \textit{The host galaxies of active galactic nuclei},
+% Monthly Notices of the Royal Astronomical Society, \textbf{346}, 1055 (2003).
+
+% \bibitem{yang96}
+% H. Yang, Y.-H. Chu, E.~D. Skillman and R. Terlevich,
+% \textit{The violent interstellar medium of NGC~604},
+% Astronomical Journal, \textbf{112}, 146 (1996).
+
+% \end{thebibliography}
+
+\ifdefined\OHPMASTER
+\else
+\bibliographystyle{plainnat}
+\bibliography{references}
+\fi
+\OHPfinish

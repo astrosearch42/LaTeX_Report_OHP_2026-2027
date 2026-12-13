@@ -1,0 +1,371 @@
+\ifdefined\OHPMASTER
+\else
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage[round,authoryear]{natbib}
+\newcommand{\OHPobjectsection}[1]{\section{#1}}
+\newcommand{\OHPobjectsubsection}[1]{\subsection{#1}}
+\newcommand{\OHPobjectsubsubsection}[1]{\subsubsection{#1}}
+\newcommand{\OHPfinish}{\end{document}}
+
+\author{TBD}
+\date{7-12 December 2026}
+
+\begin{document}
+\fi
+
+\ifdefined\OHPMASTER
+\else
+\let\OHPstandaloneref\ref
+\renewcommand{\ref}[1]{\OHPstandaloneref{ngc4151:#1}}
+\fi
+
+\OHPobjectsection{NGC4151}
+\OHPobjectsubsection{Presentation}
+
+NGC 4151 is a barred spiral galaxy with a weak inner ring and a Seyfert nucleus, a type of AGN that, unlike quasars, leaves the host galaxy optically visible. Located approximately 52 million light-years away in Canes Venatici, it is one of the nearest galaxies to Earth to contain an actively growing supermassive black hole (\cite{chandra2011ngc4151}).
+Discovered by William Herschel in 1787, it was one of the six galaxies described in Carl Seyfert's original paper that defined the Seyfert galaxy classes. 
+The object lies at right ascension $12^{\mathrm{h}}\,10^{\mathrm{m}}\,32.57^{\mathrm{s}}$ and declination $+39^{\circ}\,24^{\prime}\,21.06^{\prime\prime}$, with a magnitude in the V band of 11.48.
+Due to its appearance, it is notably nicknamed the "Eye of Sauron" by amateur astronomers.
+
+
+\OHPobjectsubsection{Imaging}
+Imaging was done during the night of the 7th of December, in three bands: R Baader, B Baader, V Baader. A second batch was taken on the night of the 9th of December but those images were not usable due to the clouds that ruined the images. Exposure times for each filter are given in Table 1\\
+Before analysing the images, some reduction steps are required. These operations are performed following the steps and methods described in the dedicated sections above.\\
+
+\vspace{0.1cm}
+\begin{table}[hbt!]
+    \centering
+    \begin{tabular}{c|c|c|c}
+        Filter & R & V & B \\
+        Exposure time (s) & 3 $\times$ 60s & 3 $\times$ 60s & 3 $\times$ 60s
+    \end{tabular}
+    \caption{Filters used during the observations and corresponding exposure times.}
+    \label{tab:imaging_filters}
+\end{table}
+\vspace{0.1cm}
+
+For our object, we only had three sets in each filter, which reduces the quality of the final image considerably.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/NGC4151_1.png}
+    \caption{Reduced image of NGC 4151 in the R Baader filter.}
+    \label{fig:reduced_image}
+\end{figure}
+
+After reducing our images, saturation is visible in the central region of the galaxy. This causes a loss of information in this area, making it difficult to identify the structures close to the galactic center.
+
+We estimate the apparent size of the galaxy directly from our observations. The field of view of the telescope is $11.7' \times 11.7'$. With a binning factor of 2, the resulting image contains 1024 pixels on each axis, giving an angular scale of approximately $0.686''$/pixel.
+
+We can measure the galaxy's major and minor axes on the image (shown in red and green). To do the measurement we use contours to obtain the contour of our galaxy, then we fit an ellipse to the longest contour, when the fit converges we extract the parameters of the fitted ellipse. We obtain approximately 275.88 and 179.55 pixels with an ellipticity of 0.349. This gives an apparent angular size, that we can convert to kpc using the distance to the object at redshift z=0.003262 \citep{Koss2022}:
+
+\[
+    a \approx 3.15' \approx 12.49 \, kpc
+\]
+\[
+    b \approx 2.05' \approx 8.13 \, kpc
+\]
+
+These values correspond to the apparent dimensions of the galaxy in our observations. In the literature according to \citet[ p.~281]{finlay2014} we got:
+
+\[
+    a \approx 3.30' \approx 13.8 \, kpc
+\]
+\[
+    b \approx 2.90' \approx 11.5 \, kpc
+\]
+
+From those information we can compute : $acos(b/a) \approx 49 \, deg$ to get the tilting angle of the galaxy. In the literature we can find values around $21 \, deg$ (\citet{finlay2014}). So our values is no really good, this seems to be mainly due to an underestimation of the minor axis. This underestimation is probably due to a lack of intensity along the minor axis of the galaxy cause by a not high enough exposure time. Note that with an upper exposure time we will probably bring saturation problems in the center of the galaxy.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/NGC4151_2.png}
+    \caption{Measurement of the apparent major and minor axes of NGC 4151.}
+    \label{fig:galaxy_size}
+\end{figure}
+
+After aligning and normalizing the images obtained in the three filters, we can combine them to produce an RGB image. By adjusting the relative weights of each colour channel, we can enhance the visibility of some of the galaxy's structures.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/NGC4151_3.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/NGC4151_4.png}
+    \end{minipage}
+
+    \caption{RGB images of our view, on the left, adjusted colours to get a beautiful image, on the right, boosted blue colours to highlight the structures, .}
+    \label{fig:mes_images}
+\end{figure}
+
+Two main structures can be identified in the resulting image. The first one is a galactic bar, highlighted in green in the figure below.
+
+The second structure is a spiral arm extending from the bar. Its presence is consistent with what we expected from the literature, which describes NGC 4151 as a Seyfert galaxy with a barred spiral morphology according to \citet{seyfert1943}. However, only one of the spiral arms is clearly visible in our image, whereas others can be identified in images from previous observations. \citep{Buta2019}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/NGC4151_5.png}
+    \caption{Identification of the galactic bar and the visible spiral arm in NGC 4151.}
+    \label{fig:bar_spiral_arm_isophotes}
+\end{figure}
+
+To confirm what we deduced with the elliptic fit, we can fit isophotes, with those isophotes we are able to draw relative intensity as a function of the distance from the center. If our interpretation is right and there is an arm we should see the relative intensity going down then one or several peaks. We have done this on the stacked reduced images in the three filters. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\linewidth]{images/NGC4151_6.png}
+    \caption{Identification of the galactic bar and the visible spiral arm in NGC 4151, using isophotes in red and with intensity normalized in asinh for the image.}
+    \label{fig:bar_spiral_arm}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/NGC4151_7.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/NGC4151_8.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/NGC4151_9.png}
+    \end{minipage}
+
+    \caption{Intensity curves over the radius of the isophotes, filters B, R, V.}
+    \label{fig:intensity_profiles}
+\end{figure}
+
+On these three images we can see a peak of almost the same width in all three bands. We can interpret that as a first arm, but we also see a second peak and this one was not visible by eye.
+We also got a peak at 7 kpc only in the blue band that needs to be investigated further. The positions of the arms are close to those in the literature \cite{Buta2019}. With these graphs we can also confirm the first estimation of the size of the galaxy made with the elliptic fit, here we can see that the galaxy's arms seem to end around 27 kpc.
+
+\vfill
+\OHPobjectsubsection{Spectroscopy}
+Spectral measurements were made using the T100 with a range of 4400 $\mathrm{\AA}$ - 7200 $\mathrm{\AA}$, at the center of NGC4151 and with a total exposure time of $3 \times600s$. The spectroscopy has been taken the 9 december at 5h35. The spectra were reduced as described in the corresponding section.
+
+\begin{figure}[H]
+  \centering
+  % --- Ligne 1 ---
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/NGC4151_33.png}
+    \caption{Spectrum showing the [SII] 6717 and 6730 emission lines.}
+    \label{fig:33}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/NGC4151_34.png}
+    \caption{Spectrum showing the [NII]6548, $\mathrm{H}\alpha$, and [NII]6583 emission lines.}
+    \label{fig:34}
+  \end{subfigure}
+
+  \vspace{0.5cm} % Espace vertical entre les deux lignes
+
+  % --- Ligne 2 ---
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/NGC4151_45.png}
+    \caption{Spectrum showing the [OIII]4959 and 5007 emission lines.}
+    \label{fig:45}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/NGC4151_46.png}
+    \caption{Spectrum showing the $\mathrm{H}\beta$ emission line.}
+    \label{fig:46}
+  \end{subfigure}
+
+  \caption{Calibrated spectra of NGC 4151}
+  \label{fig:mosaique}
+\end{figure}
+
+Spectral line identification for the spectra was performed using a reference table. identification results along with redshift and velocity computations are obtained by fiting the lines with a gaussian. 
+
+\begin{figure}[H]
+  \centering
+  % --- Ligne 1 ---
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/NGC4151_OIII_5007.png}
+    \caption{Triple-Gaussian fitting of the [OIII]5007 emission lines.}
+    \label{fig:ddq}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/NGC4151_OIII_4959.png}
+    \caption{Triple-Gaussian fitting of the [OIII]4959 emission lines.}
+    \label{fig:ed}
+  \end{subfigure}
+  \caption{Triple-Gaussian fitting of the $\mathrm{[OIII]}\,5007$ (a) and $\mathrm{[OIII]}\,4959$ (b) emission lines.}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/NGC4151_triple.png}
+    \caption{Multi-Gaussian fitting of the [NII]6548, $\mathrm{H}\alpha$, and [NII]6583 emission lines.}
+    \label{fig:place}
+\end{figure}
+
+
+Because several spectral regions are noisy and exhibit blended or broad components, the Gaussian fitting process remains approximate. By applying this fitting procedure to all eight emission lines we obtain the parameters summarized in Table~\ref{tab:ngc4151_lines}.
+In an AGN, because forbidden $\mathrm{[OIII]}$ emission is suppressed in the dense Broad Line Region (BLR) and originates in the Narrow Line Region (NLR) a triple-Gaussian fit is required to separate the systemic NLR core from the blueshifted and redshifted wings driven by AGN winds (outflows).
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{rlrrrrr}
+    \toprule
+    \textbf{Order} & \textbf{Line} & $\lambda_{\mathrm{rest}}$ & $\lambda_{\mathrm{obs}}$ & $v_{\mathrm{Doppler}}$ & \textbf{FWHM} & $\Delta v$ \\
+     & & ($\mathrm{\AA}$) & ($\mathrm{\AA}$) & (km/s) & ($\mathrm{\AA}$) & (km/s) \\
+    \midrule
+    46 & $\mathrm{H}\beta$ & 4861.33 & 4876.36 & 926.88 & 5.45 & 336.10 \\
+    45 & {[OIII]} 4959 & 4958.92 & 4974.47 & 940.08 & 3.21 & 194.06 \\
+    45 & {[OIII]} 5007 & 5006.84 & 5022.49 & 937.07 & 3.05 & 182.62 \\
+    34 & {[NII]} 6548 & 6548.03 & 6568.25 & 925.74 & 2.67 & 122.24 \\
+    34 & {[NII]} 6583 & 6583.41 & 6604.13 & 943.54 & 2.74 & 124.77 \\
+    34 & $\mathrm{H}\alpha$ & 6562.79 & 6583.03 & 924.58 & 3.23 & 147.55 \\
+    33 & {[SII]} 6717 & 6716.47 & 6737.18 & 924.40 & 3.43 & 153.10 \\
+    33 & {[SII]} 6730 & 6730.85 & 6751.15 & 904.16 & 4.50 & 200.43 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1em}
+
+  \begin{tabular}{rlrrr}
+    \toprule
+    \textbf{Order} & \textbf{Line} & \textbf{Peak} & \textbf{Flux} & \textbf{Rel. Flux} \\
+     & & (ADU) & (ADU$\cdot$$\mathrm{\AA}$) & ($\mathrm{H}\alpha=100$) \\
+    \midrule
+    46 & $\mathrm{H}\beta$ & 0.46 & 2.67 & 36.78 \\
+    45 & {[OIII]} 4959 & 3.73 & 12.75 & 175.68 \\
+    45 & {[OIII]} 5007 & 12.78 & 41.49 & 571.93 \\
+    34 & {[NII]} 6548 & 0.61 & 1.73 & 23.90 \\
+    34 & {[NII]} 6583 & 1.55 & 4.52 & 62.32 \\
+    34 & $\mathrm{H}\alpha$ & 2.11 & 7.25 & 100.00 \\
+    33 & {[SII]} 6717 & 0.40 & 1.46 & 20.13 \\
+    33 & {[SII]} 6730 & 0.415 & 1.99 & 27.40 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Measured emission lines for NGC 4151: wavelengths and kinematic parameters (top), and line intensities and fluxes (bottom).}
+  \label{ngc4151:tab:ngc4151_lines}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{rlrrrrr}
+    \toprule
+    \textbf{Order} & \textbf{Line} & \textbf{Obs. $\lambda$} & \textbf{FWHM} & \textbf{Peak} & \textbf{Calib. $\lambda$} & \textbf{Total $\lambda$} \\
+     & & \textbf{Error} ($\mathrm{\AA}$) & \textbf{Error} ($\mathrm{\AA}$) & \textbf{Error} (ADU) & \textbf{Error} ($\mathrm{\AA}$) & \textbf{Error} ($\mathrm{\AA}$) \\
+    \midrule
+    46 & $\mathrm{H}\beta$ & 0.055 & 0.190 & 0.012 & 0.011 & 0.056 \\
+    45 & {[OIII]} 4959 & 0.202 & 0.929 & 0.291 & 0.009 & 0.202 \\
+    45 & {[OIII]} 5007 & 0.031 & 0.093 & 0.787 & 0.009 & 0.033 \\
+    34 & {[NII]} 6548 & 0.019 & 0.054 & 0.102 & 0.009 & 0.021 \\
+    34 & {[NII]} 6583 & 0.019 & 0.054 & 0.102 & 0.009 & 0.021 \\
+    34 & $\mathrm{H}\alpha$ & 0.034 & 0.122 & 0.041 & 0.012 & 0.036 \\
+    33 & {[SII]} 6717 & 0.095 & 0.288 & 0.026 & 0.474 & 0.483 \\
+    33 & {[SII]} 6730 & 0.096 & 0.251 & 0.019 & 0.474 & 0.484 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1em}
+
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{rlrrrrrr}
+    \toprule
+    \textbf{Order} & \textbf{Line} & \textbf{Meas. $v$} & \textbf{Dispersion} & \textbf{Total $v$} & \textbf{$\Delta v$} & \textbf{Flux} & \textbf{Rel. Flux} \\
+     & & \textbf{Error} & \textbf{Error} & \textbf{Error} & \textbf{Error} & \textbf{Error} & \textbf{Error} \\
+     & & (km/s) & (km/s) & (km/s) & (km/s) & (ADU$\cdot$$\mathrm{\AA}$) & \\
+    \midrule
+    46 & $\mathrm{H}\beta$ & 3.45 & 12.35 & 12.82 & 11.70 & 0.11 & 2.23 \\
+    45 & {[OIII]} 4959 & 12.22 & 12.35 & 17.37 & 56.20 & 3.82 & 53.22 \\
+    45 & {[OIII]} 5007 & 1.96 & 12.35 & 12.51 & 5.59 & 2.85 & 46.36 \\
+    34 & {[NII]} 6548 & 0.95 & 12.35 & 12.39 & 2.45 & 0.29 & 4.15 \\
+    34 & {[NII]} 6583 & 0.95 & 12.35 & 12.39 & 2.44 & 0.31 & 5.04 \\
+    34 & $\mathrm{H}\alpha$ & 1.66 & 12.35 & 12.46 & 5.57 & 0.31 & 6.04 \\
+    33 & {[SII]} 6717 & 21.58 & 12.35 & 24.86 & 12.90 & 0.15 & 2.30 \\
+    33 & {[SII]} 6730 & 21.54 & 12.35 & 24.83 & 11.20 & 0.14 & 2.30 \\
+    \midrule
+    \multicolumn{2}{l}{\textbf{Mean error}} & \textbf{4.14} & \textbf{4.37} & \textbf{6.02} & & & \\
+    \bottomrule
+  \end{tabular}
+  \caption{Measurement uncertainties for the emission lines of NGC 4151: wavelength and Gaussian fit errors (top), and derived velocity, inter-line dispersion, and flux errors (bottom).}
+  \label{ngc4151:tab:ngc4151_errors}
+\end{table}
+
+\OHPobjectsubsection{Analysis}
+
+\OHPobjectsubsubsection{Object velocity}
+By taking the arithmetic mean of all our Doppler velocities across the eight spectral lines, we obtain $\langle v_{\mathrm{obs}} \rangle = 928.3 \pm 6.0~\mathrm{km/s}$. This uncertainty combines in quadrature the propagated measurement errors from Table~\ref{tab:ngc4151_errors} and the dispersion error of the mean across the lines. Applying the barycentric correction ($\langle V_{\mathrm{helio}} \rangle = \langle v_{\mathrm{obs}} \rangle - V_{\mathrm{earth}}$), where $V_{\mathrm{earth}} \approx -24.2~\mathrm{km/s}$ is the radial velocity projected toward the direction of the source for the date of observation, we obtain $\langle V_{\mathrm{helio}} \rangle = 952.5 \pm 6.0~\mathrm{km/s}$.
+The literature value is $997\pm2~\mathrm{km/s}$ which is in good agreement with our value (\cite{baerway2024}).
+
+\OHPobjectsubsubsection{Mass of the AGN}
+The mass of an object is given by :
+\begin{equation}
+    M=\frac{V_{rot}^2\times R}{G}
+\end{equation}
+where $V_{rot}$ is the rotation speed of the galaxy, $R$ its radius and $G$ the gravitational constant.
+The radius is given by:
+\begin{equation}
+    R = \frac{1}{2} D\,\theta
+\end{equation}
+where $D$ is the distance, given by the Hubble-Lemaitre law, and $\theta$ the width of the spectrograph slit (1.8'')
+The rotation speed is given by:
+\begin{equation}
+    V_{rot}\approx \frac{\Delta V_{\mathrm{corr}}}{2\times \sin(i)}
+\end{equation}
+with $\Delta V_{\mathrm{corr}}=\sqrt{\langle \Delta v_{obs}\rangle^2-\Delta v_{spectro}^2}$ the intrinsic velocity of all emitting gas along the line of sight and inside spectrograph slit (with $\Delta v_{spectro}=\frac{c}{R}$ the velocity broadening of an unresolved spectral line, c the light speed and $R=10000$ the resolution of the spectrograph) and $i$ is the inclination angle of the galaxy is approximately $58^\circ$ (\cite{bentz2022}).
+This gives us a rotational velocity 106.2 km/s.
+Thus, we obtain a minimum total mass ranging from $1.03\times10^{7}$ to $1.55\times10^{7}$ solar masses.
+Our estimate is in very good agreement with the result from Bentz et al. (2006), who obtained a central black hole mass of $M_{\mathrm{BH}} = (1.66^{+0.48}_{-0.34}) \times 10^7~M_\odot$ for NGC 4151 using reverberation mapping.
+
+\OHPobjectsubsubsection{Excitation indicator}
+$[\mathrm{NII}]/\mathrm{H}\alpha$, $[\mathrm{SII}]/\mathrm{H}\alpha$, $[\mathrm{OI}]/\mathrm{H}\alpha$ are higher in regions irradiated by EUV-X rays (less efficient at ionizing H) than in regions ionized by UV light from OB stars. We measure the line intensity ratios between $\mathrm{[NII]}6583$ and $\mathrm{H}\alpha$, and between $\mathrm{[OIII]}5007$ and $\mathrm{H}\beta$. Such ratios can be used as excitation indicators and compared with the literature in a BPT diagram (shown below) to classify the source. (when the wavelength of the emission line is not specified it means that fluxes for all wavelengths are summed up). 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/NGC4151_truc.png}
+    \caption{BPT diagram showing $\frac{[\mathrm{OIII}]\,5007}{\mathrm{H}\beta}$ versus $\frac{[\mathrm{NII}]\,6583}{\mathrm{H}\alpha}$, the red dot for NGC4151 (\cite{veilleux1987})}.
+    \label{fig:bpt1}
+\end{figure}
+From our results, we obtain the values for these ratios: $\log_{10}\frac{F([NII]6583)}{F(H\alpha)} \approx -0.2$, $\log_{10}\frac{F([OIII]5007)}{F(H\beta)} \approx 1.2$, $\log_{10}\frac{F([OIII])}{F(H\beta)} \approx 1.3$, $\log_{10}\frac{F([NII])}{F(H\alpha)} \approx -0.06$ and $\log_{10}\frac{F([SII])}{F(H\alpha)} \approx -0.3$
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/NGC4151_machin.png}
+    \caption{BPT diagrams for $\frac{[\mathrm{OIII}]}{\mathrm{H}\beta}$, $\frac{[\mathrm{NII}]}{\mathrm{H}\alpha}$ and $\frac{[\mathrm{SII}]}{\mathrm{H}\alpha}$, the green dots for NGC4151 (\cite{mesa2014})}
+    \label{fig:bpt3}
+\end{figure}
+Our values for the flux ratios of the [OIII] lines to the H$\beta$ line are slightly high, but they confirm that NGC 4151 is a Seyfert-type galaxy.
+
+
+\ifdefined\OHPMASTER
+\else
+\bibliographystyle{plainnat}
+\bibliography{references}
+\fi
+\OHPfinish

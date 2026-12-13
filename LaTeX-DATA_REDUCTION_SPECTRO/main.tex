@@ -1,0 +1,310 @@
+\ifdefined\OHPMASTER
+\else
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\author{TBD}
+\date{7-12 December 2026}
+
+\begin{document}
+
+\listoffigures
+\listoftables
+\clearpage
+\newcommand{\OHPfinish}{\end{document}}
+\fi
+
+% =====================================================================
+\section{Spectroscopic data reduction} \label{sec:spectro}
+
+The first major step of the spectroscopic data reduction consists of processing the acquired data with Demetra\footnote{\url{https://shelyak-instruments.com/tutoriel-demetra/}}, software developed by \textit{Shelyak Instruments} and shown in Figure~\ref{fig:demetra}. It is designed to work with various Shelyak spectrographs, including the eShel~III spectrograph mounted on the T100 telescope used for our spectroscopic observations during this observing campaign at the Observatoire de Haute-Provence (OHP). Through a series of clearly defined processing steps, the software produces calibrated spectra.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{images/Screenshot 2026-12-11 154238.png}
+  \caption{Main window of the Demetra software.}
+  \label{fig:demetra}
+\end{figure}
+
+These steps, ranging from the preprocessing of the acquired data (whose different types are described in Section~\ref{sec:input}) to their reduction, are detailed in Section~\ref{sec:steps}. One of the main features of Demetra is that the spectra obtained through the extraction process, discussed in Section~\ref{sec:extraction}, are already fully calibrated at the end of the processing procedure.
+
+% ---------------------------------------------------------------------
+\subsection{Input data types} \label{sec:input}
+
+The data are saved in \textit{``.fit''} format and must be imported in the \textit{``Basket Selection''} section, under the \textit{``Image''} tab of the software. The processing requires four types of data:
+
+\begin{itemize}
+  \item \textit{the darks}: dark frames are acquired with the \textit{Dark} mode of the eShel~III calibration device, as shown in Figure~\ref{fig:dark}. In this mode, only the mirror channel is selected, while the LED, Thorium and Tungsten lamps are all switched off. No light reaches the detector, so the frames record only the thermal signal (dark current) and the hot pixels of the detector. They are taken with the same exposure time as the frames they correct.
+
+  \begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.45\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{images/Screenshot 2026-12-11 160145.png}
+      \caption{Configuration for dark files}
+    \end{subfigure}%
+    \hfill%
+    \begin{subfigure}[t]{0.55\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{images/Screenshot 2026-12-11 161901.png}
+      \caption{Dark frame for 600~s exposure}
+    \end{subfigure}
+    \caption{Acquisition of dark frames. (a) Configuration of the \textit{Dark} mode. (b) Example of a 600~s dark frame.}
+    \label{fig:dark}
+  \end{figure}
+
+  \item \textit{the flats}: flat frames are acquired with the \textit{Flat} mode of the eShel~III calibration device, as shown in Figure~\ref{fig:flat}. In this mode, the mirror channel and the Tungsten lamp are activated, while the Thorium lamp is switched off. The frames record the pixel-to-pixel sensitivity variations of the detector and trace the position of the orders.
+
+  \begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{images/Screenshot 2026-12-11 215046.png}
+      \caption{Configuration for flat files}
+    \end{subfigure}%
+    \hfill%
+    \begin{subfigure}[t]{0.48\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{images/Screenshot 2026-12-11 162845.png}
+      \caption{Flat frame for 10~s exposure}
+    \end{subfigure}
+    \caption{Acquisition of flat frames. (a) Configuration of the \textit{Flat} mode. (b) Example of a 10~s flat frame.}
+    \label{fig:flat}
+  \end{figure}
+
+  \item \textit{the Thorium-Argon calibration frames}: calibration frames are acquired with the \textit{Calibration} mode of the eShel~III calibration device, as shown in Figure~\ref{fig:calib}. In this mode, the mirror channel and the Thorium lamp are activated, while the LED and Tungsten lamps are switched off. The Thorium-Argon lamp emits many narrow lines whose wavelengths are known precisely. They are used to calibrate the wavelength scale of each order.
+
+  \begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.45\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{images/Screenshot 2026-12-11 160252.png}
+      \caption{Configuration for calibration files}
+    \end{subfigure}%
+    \hfill%
+    \begin{subfigure}[t]{0.55\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{images/Screenshot 2026-12-11 163608.png}
+      \caption{Calibration frame for 5~s exposure}
+    \end{subfigure}
+    \caption{Acquisition of calibration frames. (a) Configuration of the \textit{Calibration} mode. (b) Example of a 5~s calibration frame.}
+    \label{fig:calib}
+  \end{figure}
+
+  \item \textit{the bias}: bias frames (Figure~\ref{fig:bias}) are acquired with the \textit{Dark} mode of the eShel~III calibration device (Figure~\ref{fig:dark}a), with zero exposure time. No light reaches the detector, so the frames record only the electronic offset and the read-out noise of the detector.
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/Screenshot 2026-12-11 164547.png}
+    \caption{Example of a bias frame.}
+    \label{fig:bias}
+  \end{figure}
+
+  \item \textit{the science frames}: science frames of each target are acquired with the \textit{Object} mode of the eShel~III calibration device, as shown in Figure~\ref{fig:object}. In this mode, no channel of the device is activated: the mirror, the LED, the Thorium and the Tungsten lamps are all inactive, and none of the channels is highlighted in the channel state. The light of the target, collected by the T100 telescope, can therefore reach the spectrograph without any contribution from the calibration sources.
+
+  \begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.45\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{images/Screenshot 2026-12-11 164841.png}
+      \caption{Configuration for science frame files}
+    \end{subfigure}%
+    \hfill%
+    \begin{subfigure}[t]{0.55\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{images/Screenshot 2026-12-11 164922.png}
+      \caption{Science frame for 600~s exposure for M42}
+    \end{subfigure}
+    \caption{Acquisition of science frames. (a) Configuration of the \textit{Object} mode. (b) Example of a 600~s science frame for the M42 nebula.}
+    \label{fig:object}
+  \end{figure}
+\end{itemize}
+
+The data must also be acquired with a vertical flip (the \textit{``Vertically Flip''} parameter must be activated in the eShel control software before acquisition) and with a binning of $2 \times 2$ pixels. However, if these conditions are not met during acquisition, the flip orientation and the binning can still be corrected with a Python script that flips the image and then rebins it.
+
+% ---------------------------------------------------------------------
+\subsection{Data processing steps} \label{sec:steps}
+
+The processing starts with the adjustment of the session parameters in the \textit{``Session parameters''} tab. For our observations, the ``scale domain'' is set from 3700~\AA\ to 9100~\AA, the ``order range'' from 30 to 48, and the reference orders are 34 (primary) and 48 (secondary), as indicated in Figure~\ref{fig:session}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/Screenshot 2026-12-10 233806.png}
+  \caption{Demetra session parameters.}
+  \label{fig:session}
+\end{figure}
+
+The data reduction consists of 14 steps, as shown in Figure~\ref{fig:steps}, from the creation of the \textit{Masters} to the production of the final spectra.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.2\textwidth]{images/Screenshot 2026-12-11 171139.png}
+  \caption{The 14 processing steps of Demetra, from \textit{Masters} to \textit{Final}.}
+  \label{fig:steps}
+\end{figure}
+
+The steps run automatically and can be launched simultaneously or successively. They are the following:
+\begin{enumerate}
+  \item \textit{Masters}: master frames are built by combining several calibration images of the same type into a single reference image. This reduces the random noise of the individual frames. Three masters are created: a master offset (bias), a master dark and a master flat. The hot pixels of the detector are also detected at this stage.
+  \item \textit{Preprocess}: the science and Thorium-Argon calibration images are corrected with the masters, which removes the electronic offset, the thermal signal, the hot pixels and the pixel-to-pixel sensitivity variations.
+  \item \textit{Order detection}: the echelle orders are located on the detector using the master flat. Each order is described by a polynomial giving its trace on the image, as a function of the pixel position along the dispersion axis. The detection is anchored on a reference order (34), whose position on the detector is given to the software. This step is manual and is detailed below.
+  \item \textit{Separation}: the orders are isolated from each other using the detected traces.
+  \item \textit{Geometry}: the geometry of the orders is corrected so that they are straight and aligned before extraction.
+  \item \textit{Extraction}: for each order, the two-dimensional image is converted into a one-dimensional spectrum, as intensity (ADU) versus pixel.
+  \item \textit{Stacking}: the individual exposures are combined to increase the signal-to-noise ratio and to reject cosmic rays. Nevertheless, cosmic rays remain visible in the images, so the stacking probably does not use the median.
+  \item \textit{Blaze correction}: each echelle order has a bell-shaped efficiency profile, called the blaze function (Figure~\ref{fig:blaze}), which makes it brighter at its centre than at its edges. The extracted spectrum is divided by this function so that the continuum of each order is flat and the orders can be compared and joined.
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/Screenshot 2026-12-11 172153.png}
+    \caption{Blaze function of order 45 computed by Demetra from the master flat.}
+    \label{fig:blaze}
+  \end{figure}
+
+  \item \textit{Calibration detection}: the Thorium-Argon lines are identified and matched with their reference wavelengths.
+  \item \textit{Calibration}: a wavelength solution is fitted for each order, as a third-degree polynomial $\lambda(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3$ of the pixel position. Demetra gives the RMS of the fit for each order, of about 0.01~\AA.
+  \item \textit{Response}: this step corrects for the instrumental response with a response curve. For our data, we did not acquire any standard star spectrum, so none was applied and the intensities remain in ADU.
+  \item \textit{Scale}: the spectra are scaled using a reference domain.
+  \item \textit{Crop}: the noisy edges of each order are removed.
+  \item \textit{Final}: the final spectra of all orders and a merged spectrum are computed and exported, one file per order, together with a chart of each order.
+\end{enumerate}
+
+However, particular care is needed at the \textit{``Order detection''} step, which sets the wavelength calibration. The Thorium-Argon lamp does not emit the $\mathrm{H}\alpha$ line, so we use $\mathrm{H}\alpha$ only to choose the reference order: order 34 covers the wavelength range 6425--6750~\AA, which contains $\mathrm{H}\alpha$ (6563~\AA). We first give Demetra a rough position of this order on the Thorium-Argon image (Figure~\ref{fig:orderdet}). Demetra then matches the lines it detects with its library of Thorium-Argon reference lines, and displays the RMS. The solution is finally extended to the neighbouring orders, from the first to the last order.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/Screenshot 2026-12-11 210905.png}
+  \caption{Example of Thorium-Argon order detection in Demetra.}
+  \label{fig:orderdet}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Spectra extraction and reconstruction} \label{sec:extraction}
+
+Once the processing steps are finished, the spectral images are obtained in PNG format, as illustrated in Figure~\ref{fig:thar34}, and are automatically saved in the folder defined beforehand with the \textit{``Change folder''} tab, in the upper left corner of the software.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/thar (1).png}
+  \caption{Thorium-Argon calibration spectrum of order 34.}
+  \label{fig:thar34}
+\end{figure}
+
+To make the reduction of the obtained spectra easier, they must be exported in \textit{``.fit''} format by selecting the \textit{``Export FITS''} tab in the software. The number of output files corresponds to the number of orders chosen beforehand, and each order corresponds to a spectrum covering a specific wavelength range. The order number is also indicated in the file name.
+
+In the obtained spectra, the x-axis shows the wavelength in Angstroms [\AA] and the y-axis shows the intensity in Analog-to-Digital Units [ADU]. The reconstruction is done with a Python code that opens the \textit{``.fit''} files, reads the header, and loads the flux values into a NumPy float array, while converting the corresponding pixel indices into wavelengths using the WCS information of the FITS header.
+
+% ---------------------------------------------------------------------
+\subsection{Wavelength calibration and spectral resolution} \label{sec:calibres}
+
+To establish an accurate wavelength calibration and characterize the spectral resolution, we evaluate the contributions from instrumental broadening, wavelength calibration uncertainties, and fitting errors.
+
+\subsubsection{Wavelength calibration error and total uncertainty} \label{sec:rms}
+
+For each spectral order, Demetra provides a post-processing wavelength calibration RMS error (in \AA), as illustrated in Figure~\ref{fig:rms} for order 31 of a target spectrum.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/Screenshot 2026-12-11 201518.png}
+  \caption{Wavelength calibration RMS value in Demetra for order 31 (red rectangle).}
+  \label{fig:rms}
+\end{figure}
+
+\subsubsection{Instrumental broadening and order-dependent line width} \label{sec:instr}
+
+The observed velocity width $\Delta V_{\mathrm{obs}}$ must be corrected for instrumental broadening using $\Delta V_{\mathrm{spectro}}$, which is specific to each spectral order and represents the velocity broadening of an unresolved line. To determine $\Delta V_{\mathrm{spectro}}$ for a given order, Thorium-Argon calibration spectra are processed through the \textit{``Object''} channel of Demetra (replacing the target data described in Section~\ref{sec:input}). For each order containing a line of interest, we select at least four well-isolated lines in the corresponding Thorium-Argon spectrum, fit each of them with a Gaussian (described below) to extract its FWHM and observed wavelength $\lambda_{\mathrm{obs}}$, and compute the spectral resolution $R$ and the velocity width $\Delta V_{\mathrm{spectro}}$ with the following equations:
+\begin{equation}
+  R = \frac{\lambda_{\mathrm{obs}}}{\mathrm{FWHM}}, \qquad
+  \Delta V_{\mathrm{spectro}} = \left\langle \frac{c}{R} \right\rangle_{\mathrm{lines}} .
+  \label{eq:dvspectro}
+\end{equation}
+We then subtract this instrumental contribution quadratically from the observed width to obtain the corrected width:
+\begin{equation}
+  \Delta V_{\mathrm{corr}} = \sqrt{\Delta V_{\mathrm{obs}}^{2} - \Delta V_{\mathrm{spectro}}^{2}} .
+  \label{eq:dvcorr}
+\end{equation}
+The resulting instrumental velocity widths and spectral resolutions for some orders are summarized in Table~\ref{tab:resolution}, which illustrates the order-dependent spectral resolution of the instrument.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mean spectral resolutions and corresponding instrumental velocity broadening for the analyzed spectral orders.}
+  \label{tab:resolution}
+  \begin{tabular}{ccc}
+    \toprule
+    Spectral order & $\langle \Delta V_{\mathrm{spectro}} \rangle$ (km\,s$^{-1}$) & $\langle R \rangle$ \\
+    \midrule
+    31 & 26.6 & --- \\
+    33 & 25.4 & 11\,817 \\
+    34 & 27.4 & 11\,001 \\
+    35 & 23.9 & 12\,567 \\
+    36 & 26.9 & 11\,223 \\
+    40 & 29.0 & 10\,384 \\
+    45 & 28.8 & 10\,529 \\
+    46 & 27.0 & 11\,122 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{Gaussian fit} \label{sec:gauss}
+
+Before fitting the spectral lines with a Gaussian, they must first be identified in the spectra obtained after processing with Demetra. To do so, we consulted a reference catalogue\footnote{\url{https://ycopin.pages.in2p3.fr/inSpec/data.htm}} listing the observable spectral lines. The rest wavelength of the observed line must fall within the spectral range of one of the orders processed by Demetra, and the spectrum must not be overly noisy or contaminated by cosmic rays.
+
+Once a line is selected, the wavelengths are recentred with Python so as to isolate only the part of the spectrum corresponding to the selected line, as illustrated in Figure~\ref{fig:sii}. The fit is then performed with the \texttt{curve\_fit} function of \texttt{scipy.optimize}, applied only to the data of the well-isolated line. The model is a Gaussian profile superimposed on a constant continuum:
+\begin{equation}
+  G(\lambda) = H + A \exp\!\left(-\frac{(\lambda-\lambda_0)^2}{2\sigma^2}\right),
+  \label{eq:gauss}
+\end{equation}
+where $H$ is the continuum level (ADU), $A$ the amplitude of the peak above the continuum (ADU), $\lambda_0$ the central wavelength (\AA) and $\sigma$ the standard deviation (\AA). An example of a fit is shown in Figure~\ref{fig:sii}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/SII 2 (1).png}
+  \caption{Isolated spectral profile of the [S\,\textsc{ii}]\,6730 emission line in the M42 nebula after Demetra processing. The black dots are the raw data and the red dashed line is the Gaussian fit.}
+  \label{fig:sii}
+\end{figure}
+
+Once the fit is done, we obtain the following parameters, together with their uncertainties: the full width at half maximum (FWHM) [\AA], the central wavelength $\lambda_{\mathrm{obs}}$ [\AA] and the peak amplitude [ADU], which are all essential for the spectroscopic analysis. The FWHM is related to $\sigma$ by
+\begin{equation}
+  \mathrm{FWHM} = 2\sqrt{2\ln 2}\,\sigma \approx 2.355\,\sigma .
+  \label{eq:fwhm}
+\end{equation}
+From these parameters we derive:
+\begin{itemize}
+  \item the Doppler velocity:
+  \begin{equation}
+    v = c\,\frac{\lambda_{\mathrm{obs}} - \lambda_0}{\lambda_0},
+    \label{eq:doppler}
+  \end{equation}
+  where $\lambda_0$ is the rest wavelength of the line and $c$ the speed of light;
+  \item the observed velocity width (also called the line width in velocity space), $\Delta V_{\mathrm{obs}}$:
+  \begin{equation}
+    \Delta V_{\mathrm{obs}} = \frac{\mathrm{FWHM}}{\lambda_0}\,c ,
+    \label{eq:dvobs}
+  \end{equation}
+  \item the relative flux of a line with respect to $\mathrm{H}\alpha$:
+  \begin{equation}
+    F_{\mathrm{relative}}(\mathrm{line}) = \frac{F_{\mathrm{obs}}(\mathrm{line})}{F_{\mathrm{obs}}(\mathrm{H}\alpha)} \times 100 ,
+    \label{eq:rflux}
+  \end{equation}
+  where $F_{\mathrm{obs}}$ is the integrated flux of the line, obtained from the Gaussian fit.
+\end{itemize}
+
+We combine the wavelength calibration RMS with the Gaussian fitting uncertainty on the observed wavelength, $\sigma_{\lambda,\mathrm{fit}}$, obtained directly from the Python fit. Together with the instrumental broadening characterized by $\Delta V_{\mathrm{spectro}}$, this gives the corrected line width and the associated uncertainties. The total wavelength uncertainty is
+\begin{equation}
+  \sigma_{\lambda,\mathrm{tot}} = \sqrt{\sigma_{\lambda,\mathrm{fit}}^{2} + \mathrm{RMS}^{2}} .
+  \label{eq:sigtot}
+\end{equation}
+
+\OHPfinish
